@@ -1,0 +1,41 @@
+{
+  "experiment_id": "formal-rimae-bode-abc-v1",
+  "software": {
+    "asp": "3.7.0 build 3d1953916",
+    "isis": "10.0.0",
+    "gdal": "3.12.2"
+  },
+  "inputs": {
+    "left_cube": "data/interim/nac_pair/M1406988604LE_cal.cub",
+    "right_cube": "data/interim/nac_pair/M1406995626LE_cal.cub",
+    "samples": 5064
+  },
+  "outputs": {
+    "root": "outputs/formal_abc_20261203"
+  },
+  "seed": {
+    "preferred_reduce_factor": 16,
+    "minimum_reduced_width_px": 400,
+    "dem_spacing_m": 300
+  },
+  "projection": {
+    "t_srs": "+proj=eqc +lat_ts=0 +lat_0=0 +lon_0=354.81 +R=1737400 +units=m +no_defs",
+    "mapproject_tr_m": 1.0,
+    "dem_tr_m": 3.282789484367415,
+    "projwin": [-5000, 275000, 5000, 324000]
+  },
+  "ba": {
+    "prefix": "outputs/formal_abc_20261203/ba/run",
+    "options": [
+      "--datum", "D_MOON",
+      "--tri-weight", "0.1"
+    ]
+  },
+  "stereo": {
+    "algorithm": "asp_mgm",
+    "subpixel_mode": 9,
+    "processes": 8,
+    "threads": 4,
+    "extra_options": []
+  }
+}
