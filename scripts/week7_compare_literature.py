@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Week 7.5: do our suitable areas cover the candidate sites in the paper?
 
-The four landing sites proposed by Yang et al. (2026, Fig. 5) are the only
+The four landing sites proposed by Yang et al. (2026, Extended Data Table 4) are the
 independent reference we have for "where a landing site could be", so this is
 the central validation of week 7:
 

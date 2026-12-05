@@ -116,12 +116,13 @@ LunarSafeMap is an undergraduate research project for learning and reproducing p
   [docs/week7_expert_weights_CN.md](docs/week7_expert_weights_CN.md).
   The author's judgement (slope 3× roughness, 2× crater, roughness = crater)
   gives 0.550/0.210/0.240 with CR = 0.0157
-- **Validation against Yang et al. (2026) Fig. 5**: of their four candidate sites,
-  **LS3 is the safest under all four parameterisations** (80.6–86.2 percentile,
-  zero danger pixels) and **LS2 the most hazardous under all four** (0.7–1.9
-  percentile) — [scripts/week7_compare_literature.py](scripts/week7_compare_literature.py)
+- **Candidate-site comparison against Yang et al. (2026) Extended Data Table 4**:
+  after correcting the coordinates, LS4 has the highest rank percentile under
+  all four parameterisations (88.3–89.0); LS2 ranks lowest among the four
+  (64.4–69.9), but all four centre pixels are classified safe —
+  [scripts/week7_compare_literature.py](scripts/week7_compare_literature.py)
 - Our own best site, (353.76°E, 11.08°N), is the same under every parameterisation
-  and lies 26–73 km from all four paper sites; the paper also weighs scientific
+  and lies at least 32.4 km from the paper sites; the paper also weighs scientific
   value, which our safety-only model does not
 
 ### Week 8: Monte Carlo uncertainty
@@ -141,10 +142,9 @@ LunarSafeMap is an undergraduate research project for learning and reproducing p
 ### Week 9: Interpretation, failure cases and a discussion draft
 
 - Quantitative case studies — [scripts/week9_case_studies.py](scripts/week9_case_studies.py):
-  * **why LS2 disagrees with us**: inside its 5 km window the median slope is
-    **9.0°** and the median roughness **7.8 m**, 2.5–3.9× the other three paper
-    sites, with two mapped craters (nearest 1.55 km). The disagreement is a
-    reproducible terrain fact, not model noise
+  * **candidate coordinate correction**: at the exact LS2 location, its 5 km
+    window has median slope **3.16°**, median roughness **2.85 m**, and no
+    mapped craters. The old 9.0° / 7.8 m hazard claim came from a misplaced site
   * **parameter-sensitive terrain is terrain near the thresholds**: the largest
     sensitive region (7,439 km²) has median slope 6.2° / roughness 5.3 m, i.e.
     inside the perturbed threshold boxes, while the largest robustly safe region
@@ -153,6 +153,9 @@ LunarSafeMap is an undergraduate research project for learning and reproducing p
     (p95 3.8°), median roughness 1.4 m
 - Paper-style draft with methods, results, discussion, limitations, transferability
   and an English abstract: [docs/week9_discussion_CN.md](docs/week9_discussion_CN.md)
+- The older `docs/LunarSafeMap_technical_report_v1.0.docx` predates the coordinate
+  correction; its LS1–LS4 rankings and LS2 hazard case are superseded by the
+  corrected CSVs and Markdown reports.
 - Honest limitation list: only 3 of the planned 5 factors, non-perfect crater
   layer, **H1 (resolution) still untested** because the NAC strip overlaps none of
   the top candidate sites, and thresholds dominate the uncertainty

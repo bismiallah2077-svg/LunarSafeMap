@@ -43,8 +43,8 @@ doi:10.1038/s41550-026-02790-0) 提出为中国首次载人登月优先候选区
    （0.655–0.788）**，而报告的召回只有 0.533。
 2. **适宜性**（第 7 周）：等权下安全区 58.4 %；作者 AHP 权重（0.550/0.210/0.240，CR = 0.0157）
    下 70.7 %；最优候选点 **(353.76°E, 11.08°N)** 在四种参数化下完全一致。
-3. **文献验证**（第 7 周）：论文四点在四种参数化下的安全分位——
-   **LS3 80.6–86.2 %**、LS1 46.6–65.0 %、LS4 38.3–48.9 %、**LS2 0.7–1.9 %**。
+3. **文献候选点核查**（第 7 周）：按 Yang et al. (2026) Extended Data Table 4 坐标重算，
+   LS4 在四种确定性方案中分位最高（88.3–89.0 %），LS2 最低（64.4–69.9 %）；四点中心像元均为 safe。
 4. **不确定性**（第 8 周）：安全区比例 5–95 % 区间 **0.38–0.93**（宽权重）与 0.44–0.91（≈±30 %）；
    而排名稳健：最优站点在**每一次**抽样中分位 ≥ 99。
    参数主导性：坡度安全阈值 0.177 > 坡度危险阈值 0.161 > 粗糙度危险阈值 0.147 >
@@ -55,29 +55,24 @@ doi:10.1038/s41550-026-02790-0) 提出为中国首次载人登月优先候选区
 
 ## 4. 讨论
 
-### 4.1 失败案例：论文的 LS2 与我们的判定相反（而且是可解释的）
+### 4.1 坐标纠错案例：旧版 LS2 危险结论撤回
 
-这是全文最值得写的一段：**同一个候选点，论文列为候选，我们的模型判为危险**。
+旧版清单从 Fig. 5 读图，造成约 5–10 km 位置错配。用 Extended Data Table 4 精确坐标重算后，旧版“LS2 被判危险”不成立。
 
 5 km 窗口内的物理量（`outputs/week9/case_sites.csv`）：
 
 | 站点 | 坡度中位数 | 坡度 p95 | 粗糙度中位数 | 粗糙度 p95 | 窗口内已测绘坑数 | 最近坑距 |
 |---|---|---|---|---|---|---|
-| **LS2** | **9.00°** | **25.64°** | **7.79 m** | **23.16 m** | 2 | 1.55 km |
-| LS1 | 2.51° | 20.27° | 2.21 m | 17.94 m | 0 | 2.77 km |
-| LS3 | 2.85° | 7.23° | 2.56 m | 5.93 m | 0 | 5.34 km |
-| LS4 | 3.52° | 13.91° | 3.09 m | 11.83 m | 1 | 1.64 km |
+| LS2 | 3.16° | 9.28° | 2.85 m | 7.85 m | 0 | 3.86 km |
+| LS1 | 2.83° | 7.82° | 2.56 m | 6.51 m | 0 | 7.26 km |
+| LS3 | 2.44° | 7.64° | 2.21 m | 6.46 m | 0 | 5.26 km |
+| LS4 | 2.26° | 6.53° | 2.09 m | 5.43 m | 0 | 5.74 km |
 | Fresh_crater（地标） | 2.14° | 7.28° | 2.00 m | 6.04 m | 1 | 0.12 km |
 | **我们的最优区** | **1.51°** | **3.76°** | **1.42 m** | **3.07 m** | 0 | 5.42 km |
 
-**LS2 的坡度中位数（9.0°）是其他三个论文候选点的 2.5–3.6 倍，粗糙度（7.8 m）是 2.5–3.9 倍**，
-并且窗口内已有 2 个编目撞击坑、最近一个距中心仅 1.55 km。
-也就是说我们的判定与论文的分歧**不是模型噪声，而是可复核的地形事实**。
-
-可能的解释（第 9 周讨论要点）：论文选点综合了**地质样品价值、Th 丰度、玄武岩单元代表性**，
-LS2 位于 Rima Bode II 高钍玄武岩单元南侧，科学价值高；
-而我们的模型**只看工程安全性**，因此把它排到最后。**这正是"科学价值与工程安全性分离"的定量证据**，
-也说明单凭安全性模型不应否定论文的候选点，而应给出"科学价值高但工程风险也高"的标注。
+LS2 的坡度和粗糙度在四点中略高，仍远低于旧版错位位置的 9.00°/7.79 m；
+窗口内没有编目撞击坑。四点在当前三因子模型中都被判为 safe。
+这次纠错说明候选点坐标需要可追溯的表格来源；不能把旧版位置引起的危险判定归因于论文选址理念。
 
 ### 4.2 参数敏感区的地貌解释：**它们卡在阈值中间**
 
@@ -95,11 +90,12 @@ LS2 位于 Rima Bode II 高钍玄武岩单元南侧，科学价值高；
 **方法学含义**：敏感性不是随机的，它是"指标落在阈值附近"的必然结果。
 在地图上，稳健区与敏感区的边界实际上画出了**阈值在参数空间中的投影**。
 
-### 4.3 外部验证：模型独立地重现了论文的偏好
+### 4.3 文献候选点对照的证据边界
 
-论文发表时我们并不知道 LS1–LS4 的位置；我们的评价链（DEM → 地形 → 坑目录 → 加权 → 滑窗排序）
-独立地给出 **LS3 最安全、LS2 最危险**，且在 200 次参数抽样下不变（LS3 全程 79–88 分位，
-LS2 全程 ≤ 4 分位）。这说明该评价链**具备外部可重复性**，而不是只在自身参数下自洽。
+评价链（DEM → 地形 → 坑目录 → 加权 → 滑窗排序）在核正坐标后给出
+**LS4 分位最高、LS2 最低但仍处于较优的 64–70 % 区间**。
+四点是文献候选位置，不是带有安全性真值标签的独立检核样本；
+因此这里只能报告空间对照，不能据此宣称模型安全判定已获外部精度验证。
 
 ### 4.4 局限性（必须写）
 
@@ -149,8 +145,8 @@ LS2 全程 ≤ 4 分位）。这说明该评价链**具备外部可重复性**�
 > reference catalogue and of the 59 m DEM, not of the model. Suitability is a weighted sum of
 > piecewise-linear hazard layers (slope, roughness, crater proximity) and candidate sites are
 > ranked as non-overlapping 5 km windows. Against the four candidate sites of Yang et al. (2026),
-> the two independent parameterisations agree on the extremes: LS3 is the safest and LS2 the most
-> hazardous of the four under every weight and threshold combination tested. A 200-draw Monte Carlo
+> the four sites are classified safe at their centres, and LS4 has the highest rank percentile
+> under the four deterministic parameterisations. A 200-draw Monte Carlo
 > that perturbs weights, thresholds, the crater rim buffer and the crater catalogue shows that the
 > *area* of suitable terrain is highly uncertain (5–95 % interval 0.38–0.93) while the *ranking*
 > is stable (the top sites stay above the 99th percentile in every draw). Thresholds dominate the
