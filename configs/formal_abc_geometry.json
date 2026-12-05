@@ -13,10 +13,22 @@
   "outputs": {
     "root": "outputs/formal_abc_20261203"
   },
+  "execution": {
+    "command_prefix": [],
+    "environment": {
+      "ISISROOT": "/home/zwx/miniconda3/envs/asp",
+      "ISISDATA": "/home/zwx/miniconda3/envs/asp/data",
+      "PATH": "/home/zwx/miniconda3/envs/asp/bin:/home/zwx/miniconda3/envs/asp/libexec:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    }
+  },
   "seed": {
     "preferred_reduce_factor": 16,
     "minimum_reduced_width_px": 400,
-    "dem_spacing_m": 300
+    "dem_spacing_m": 300,
+    "target_resolution_m": 300,
+    "local_median_window_m": 500,
+    "spike_threshold_m": 50,
+    "smoothing_sigma_px": 1
   },
   "projection": {
     "t_srs": "+proj=eqc +lat_ts=0 +lat_0=0 +lon_0=354.81 +R=1737400 +units=m +no_defs",
@@ -34,8 +46,48 @@
   "stereo": {
     "algorithm": "asp_mgm",
     "subpixel_mode": 9,
-    "processes": 8,
-    "threads": 4,
+    "processes": 1,
+    "threads": 2,
     "extra_options": []
+  },
+  "stage_expected_products": {
+    "seed": [
+      "outputs/formal_abc_20261203/seed/coarse/run-D.tif",
+      "outputs/formal_abc_20261203/seed/coarse/run-RD.tif",
+      "outputs/formal_abc_20261203/seed/coarse/run-F.tif",
+      "outputs/formal_abc_20261203/seed/coarse/run-GoodPixelMap.tif",
+      "outputs/formal_abc_20261203/seed/coarse/run-PC.tif",
+      "outputs/formal_abc_20261203/seed/coarse/run-DEM.tif",
+      "outputs/formal_abc_20261203/seed/coarse/run-IntersectionErr.tif",
+      "outputs/formal_abc_20261203/seed/mapprojection_seed.tif",
+      "outputs/formal_abc_20261203/seed/seed_clean_mask.tif",
+      "outputs/formal_abc_20261203/seed/seed_extrapolation_mask.tif"
+    ],
+    "ba": [
+      "outputs/formal_abc_20261203/ba/run-M1406988604LE_cal.adjust",
+      "outputs/formal_abc_20261203/ba/run-M1406995626LE_cal.adjust"
+    ],
+    "A": [
+      "outputs/formal_abc_20261203/A/mapproject/left_map.tif",
+      "outputs/formal_abc_20261203/A/mapproject/right_map.tif",
+      "outputs/formal_abc_20261203/A/stereo/run-D.tif",
+      "outputs/formal_abc_20261203/A/stereo/run-RD.tif",
+      "outputs/formal_abc_20261203/A/stereo/run-F.tif",
+      "outputs/formal_abc_20261203/A/stereo/run-GoodPixelMap.tif",
+      "outputs/formal_abc_20261203/A/stereo/run-PC.tif",
+      "outputs/formal_abc_20261203/A/stereo/run-DEM.tif",
+      "outputs/formal_abc_20261203/A/stereo/run-IntersectionErr.tif"
+    ],
+    "B": [
+      "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
+      "outputs/formal_abc_20261203/B/mapproject/right_map.tif",
+      "outputs/formal_abc_20261203/B/stereo/run-D.tif",
+      "outputs/formal_abc_20261203/B/stereo/run-RD.tif",
+      "outputs/formal_abc_20261203/B/stereo/run-F.tif",
+      "outputs/formal_abc_20261203/B/stereo/run-GoodPixelMap.tif",
+      "outputs/formal_abc_20261203/B/stereo/run-PC.tif",
+      "outputs/formal_abc_20261203/B/stereo/run-DEM.tif",
+      "outputs/formal_abc_20261203/B/stereo/run-IntersectionErr.tif"
+    ]
   }
 }

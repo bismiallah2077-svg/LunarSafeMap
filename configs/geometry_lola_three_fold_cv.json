@@ -1,0 +1,21 @@
+{
+  "design": "three-fold spatially stratified complete-Orbit holdout; 8 control and 4 check Orbits per fold",
+  "folds": [
+    {
+      "fold_id": "A",
+      "config": "configs/geometry_lola_interleaved_orbit_holdout.json",
+      "experiment_dir": "outputs/geometry/lola_interleaved_orbit_holdout_20261202"
+    },
+    {
+      "fold_id": "B",
+      "config": "configs/geometry_lola_orbit_cv_fold_b.json",
+      "experiment_dir": "outputs/geometry/lola_orbit_cv_fold_b_20261202"
+    },
+    {
+      "fold_id": "C",
+      "config": "configs/geometry_lola_orbit_cv_fold_c.json",
+      "experiment_dir": "outputs/geometry/lola_orbit_cv_fold_c_20261202"
+    }
+  ],
+  "output_dir": "outputs/geometry/lola_three_fold_cv_20261202"
+}

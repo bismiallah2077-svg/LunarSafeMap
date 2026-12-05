@@ -106,11 +106,11 @@ def selftest():
             fails.append(name)
 
     gt = (353.0, 0.001953125, 0.0, 13.0, 0.0, -0.001953125)
-    r, c = to_pixel(gt, 355.76, 11.43)
+    r, c = to_pixel(gt, 355.60, 11.70)
     lon = gt[0] + gt[1] * (c + 0.5)
     lat = gt[3] + gt[5] * (r + 0.5)
-    check("pixel round trip in longitude", lon, 355.76, 0.002)
-    check("pixel round trip in latitude", lat, 11.43, 0.002)
+    check("pixel round trip in longitude", lon, 355.60, 0.002)
+    check("pixel round trip in latitude", lat, 11.70, 0.002)
 
     const = np.full((40, 40), 0.25, dtype="float32")
     classes = np.ones((40, 40), dtype="uint8")

@@ -1,0 +1,31 @@
+{
+  "nac_dem": "outputs/week4/nac_dem.tif",
+  "lola_ode_zip": "data/raw/lola/LolaRDR_9N11N_354E355E (2).zip",
+  "lola_observations": "data/interim/geometry/rimae_bode_lola_rdr.csv",
+  "lola_product_metadata": "data/interim/geometry/lola_rdr_products.csv",
+  "query_bounds_lonlat": [354, 9, 355, 11],
+  "lola_control_points": "data/interim/geometry/lola_three_fold/fold_c/control_orbits.csv",
+  "lola_check_points": "data/interim/geometry/lola_three_fold/fold_c/check_orbits.csv",
+  "lola_check_samples": "data/interim/geometry/lola_three_fold/fold_c/check_samples.csv",
+  "control_orbits": ["9059", "5583", "1237", "9927", "6104", "7147", "2975", "4192"],
+  "check_orbits": ["10796", "8364", "1932", "5061"],
+  "excluded_orbits": {
+    "2106": "excluded to keep the same audited 12-orbit population as the one-sided holdout",
+    "3149": "excluded from the audited 12 because it has zero common valid pixels in the earlier holdout"
+  },
+  "min_acquisition_utc": "2009-07-01T00:00:00Z",
+  "control_bounds_lonlat": [354.6931, 9.1316, 354.9287, 10.6328],
+  "check_bounds_lonlat": [354.6931, 9.1316, 354.9287, 10.6328],
+  "require_spatial_disjoint": false,
+  "holdout_design": "three-fold complete-orbit cross-validation, fold C of C; spatially stratified west-to-east",
+  "csv_format": "1:lon 2:lat 3:radius_m",
+  "datum": "D_MOON",
+  "max_displacement_m": 100,
+  "grid_options": ["--auto-proj-center", "--tr", "4"],
+  "reference_radius_m": 1737400,
+  "independence_basis": "Each complete Orbit is checked in exactly one fold and absent from that fold's alignment",
+  "provenance_required": [
+    "orbit_id", "product_id", "source_url", "sha256", "coordinate_frame",
+    "radius_definition", "precision_m"
+  ]
+}

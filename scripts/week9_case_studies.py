@@ -134,7 +134,7 @@ def selftest():
 
     gt = (353.0, 0.001953125, 0.0, 13.0, 0.0, -0.001953125)
     shape = (2561, 3073)
-    r, c, sl = window_slice(gt, 355.76, 11.43, 5.0, shape)
+    r, c, sl = window_slice(gt, 355.60, 11.70, 5.0, shape)
     rows = sl[0].stop - sl[0].start
     check("5 km window is 84 px on a 59.2 m grid", rows, 84, 1)
 

@@ -6,7 +6,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -92,7 +94,7 @@ def build_ba_command(config: dict) -> list[str]:
     paths = _branch_paths(config, "A")
     return [
         "bundle_adjust", inputs["left_cube"], inputs["right_cube"],
-        "--mapprojected-data", paths["left_map"], paths["right_map"], seed,
+        "--mapprojected-data", " ".join((paths["left_map"], paths["right_map"], seed)),
         *map(str, config["ba"]["options"]), "-o", config["ba"]["prefix"],
     ]
 
@@ -119,6 +121,7 @@ def build_branch_commands(config: dict, branch: str) -> list[list[str]]:
         "--subpixel-mode", str(stereo["subpixel_mode"]),
         "--processes", str(stereo["processes"]),
         "--threads-multiprocess", str(stereo["threads"]),
+        "--threads-singleprocess", str(stereo["threads"]),
         *map(str, stereo.get("extra_options", [])), *adjustment,
         paths["left_map"], paths["right_map"], inputs["left_cube"],
         inputs["right_cube"], paths["stereo"], paths["seed"],
@@ -185,16 +188,121 @@ def validate_config(config_path: Path) -> dict:
     return plan_experiment(Path(config_path))
 
 
-def run_stage(config_path: Path, stage: str) -> None:
-    manifest = validate_config(config_path)
+def _stage_commands(manifest: dict, stage: str) -> list[list[str]]:
     if stage == "seed":
-        commands = manifest["seed"]["commands"]
-    elif stage == "ba":
-        commands = [manifest["ba"]["command"]]
-    else:
-        commands = manifest["branches"][stage]["commands"]
-    for command in commands:
-        subprocess.run(command, check=True)
+        return manifest["seed"]["commands"]
+    if stage == "ba":
+        return [manifest["ba"]["command"]]
+    if stage in {"A", "B"}:
+        return manifest["branches"][stage]["commands"]
+    raise ValueError(f"Unknown stage: {stage}")
+
+
+def _write_json(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8")
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def execute_stage(config_path: Path, stage: str, *, runner=subprocess.run) -> dict:
+    """Execute one immutable stage, or skip an already-complete matching stage."""
+    manifest = validate_config(config_path)
+    config, _ = _load_config(Path(config_path))
+    output_root = Path(config["outputs"]["root"])
+    status_path = output_root / "stage_status" / f"{stage}.json"
+    previous = {}
+    if status_path.exists():
+        previous = json.loads(status_path.read_text(encoding="utf-8"))
+        if previous.get("config_sha256") != manifest["config_sha256"]:
+            raise RuntimeError(f"Stage {stage} belongs to a different config hash")
+        if previous.get("status") == "complete":
+            return {**previous, "skipped": True}
+
+    for directory in (
+        output_root / "seed" / "coarse", output_root / "ba",
+        output_root / "A" / "mapproject", output_root / "A" / "stereo",
+        output_root / "B" / "mapproject", output_root / "B" / "stereo",
+        output_root / "logs",
+    ):
+        directory.mkdir(parents=True, exist_ok=True)
+    prefix = list(map(str, config.get("execution", {}).get("command_prefix", [])))
+    environment = os.environ.copy()
+    environment.update({str(key): str(value) for key, value in
+                        config.get("execution", {}).get("environment", {}).items()})
+    commands = _stage_commands(manifest, stage)
+    started = datetime.now(timezone.utc).isoformat()
+    completed_commands = int(previous.get("completed_commands", 0))
+    running = {
+        "stage": stage, "status": "running", "skipped": False,
+        "config_sha256": manifest["config_sha256"], "started_utc": started,
+        "commands": commands, "completed_commands": completed_commands,
+    }
+    _write_json(status_path, running)
+    logs = [str(output_root / "logs" / f"{stage}-{index:02d}.log")
+            for index in range(1, completed_commands + 1)]
+    for index, command in enumerate(commands[completed_commands:],
+                                    start=completed_commands + 1):
+        log_path = output_root / "logs" / f"{stage}-{index:02d}.log"
+        try:
+            with log_path.open("w", encoding="utf-8") as log:
+                runner([*prefix, *command], check=True, text=True,
+                       stdout=log, stderr=subprocess.STDOUT, env=environment)
+        except subprocess.CalledProcessError as error:
+            failed = {
+                **running, "status": "failed", "failed_command": index,
+                "completed_commands": index - 1, "error": str(error),
+                "finished_utc": datetime.now(timezone.utc).isoformat(),
+                "logs": [*logs, str(log_path)],
+            }
+            _write_json(status_path, failed)
+            raise
+        logs.append(str(log_path))
+        running["completed_commands"] = index
+        _write_json(status_path, running)
+
+    if stage == "seed" and runner is subprocess.run:
+        from prepare_mapprojection_seed import prepare_seed_raster
+
+        seed = config["seed"]
+        prepare_seed_raster(
+            input_dem=output_root / "seed" / "coarse" / "run-DEM.tif",
+            output_dir=output_root / "seed",
+            target_crs=config["projection"]["t_srs"],
+            target_bounds=tuple(config["projection"]["projwin"]),
+            target_resolution_m=seed["target_resolution_m"],
+            local_median_window_m=seed["local_median_window_m"],
+            spike_threshold_m=seed["spike_threshold_m"],
+            smoothing_sigma_px=seed["smoothing_sigma_px"],
+        )
+
+    expected = [Path(path) for path in
+                config.get("stage_expected_products", {}).get(stage, [])]
+    missing = [str(path) for path in expected if not path.is_file()]
+    if missing:
+        raise RuntimeError(f"Stage {stage} missing required products: {missing}")
+    inventory = [
+        {"path": str(path), "bytes": path.stat().st_size, "sha256": _sha256(path)}
+        for path in expected
+    ]
+    complete = {
+        **running, "status": "complete", "skipped": False,
+        "finished_utc": datetime.now(timezone.utc).isoformat(),
+        "logs": logs, "products": inventory,
+    }
+    _write_json(status_path, complete)
+    return complete
+
+
+def run_stage(config_path: Path, stage: str) -> None:
+    execute_stage(config_path, stage)
 
 
 def main(argv=None) -> int:

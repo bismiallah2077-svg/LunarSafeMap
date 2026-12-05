@@ -99,10 +99,10 @@ H(x) = clip((x - safe) / (danger - safe), 0, 1)
 
 | 标号 | 图 | 原坐标 | 换算（东经） |
 |---|---|---|---|
-| LS1 | 5a 红星 | 11.43°N, 4.24°W | 355.76°E, 11.43°N |
-| LS2 | 5b 紫星 | 12.41°N, 3.44°W | 356.56°E, 12.41°N |
-| LS3 | 5c 蓝星 | 12.16°N, 4.22°W | 355.78°E, 12.16°N |
-| LS4 | 5d 绿星 | 10.43°N, 4.03°W | 355.97°E, 10.43°N |
+| LS1 | Extended Data Table 4 | 11.70°N, 4.40°W | 355.60°E, 11.70°N |
+| LS2 | Extended Data Table 4 | 12.68°N, 3.74°W | 356.26°E, 12.68°N |
+| LS3 | Extended Data Table 4 | 12.27°N, 4.35°W | 355.65°E, 12.27°N |
+| LS4 | Extended Data Table 4 | 10.70°N, 4.06°W | 355.94°E, 10.70°N |
 
 评价方式与候选点排序**完全同一套定义**（5 km 窗口均值，见 `scripts/week7_compare_literature.py`，
 与 `rank_sites` 共用 `window_stats_field`）。下表数字是"比研究区里多少比例的窗口更安全"

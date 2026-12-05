@@ -1,15 +1,12 @@
 # Candidate landing sites from Yang et al. 2026, Nature Astronomy 10, 644-654
 # (doi:10.1038/s41550-026-02790-0), read off their Fig. 5 by the project author:
-#   LS1 = red star   (Fig. 5a)  11.43 N, 4.24 W
-#   LS2 = purple star(Fig. 5b)  12.41 N, 3.44 W
-#   LS3 = blue star  (Fig. 5c)  12.16 N, 4.22 W
-#   LS4 = green star (Fig. 5d)  10.43 N, 4.03 W
-# Longitude is degrees EAST in this file: 4.24 W = 360 - 4.24 = 355.76 E.
+# LS1-LS4: Yang et al. (2026), Extended Data Table 4; degrees east (0-360).
+# Corrected from earlier approximate Fig. 5 readings on 2026-12-05.
 # Landmark craters come from the paper's Supplementary Table 1.
 label,lon,lat,note
 Bode_C,355.23,12.22,landmark; supplement: 12.22N 4.77W
 Fresh_crater,355.57,11.46,landmark; supplement: 11.46N 4.43W
-LS1,355.76,11.43,Fig. 5a red star (11.43N 4.24W)
-LS2,356.56,12.41,Fig. 5b purple star (12.41N 3.44W)
-LS3,355.78,12.16,Fig. 5c blue star (12.16N 4.22W)
-LS4,355.97,10.43,Fig. 5d green star (10.43N 4.03W)
+LS1,355.60,11.70,Extended Data Table 4 (11.70N 4.40W)
+LS2,356.26,12.68,Extended Data Table 4 (12.68N 3.74W)
+LS3,355.65,12.27,Extended Data Table 4 (12.27N 4.35W)
+LS4,355.94,10.70,Extended Data Table 4 (10.70N 4.06W)

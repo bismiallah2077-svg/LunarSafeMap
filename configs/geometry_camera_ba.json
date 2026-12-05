@@ -1,0 +1,39 @@
+{
+  "inputs": [
+    "examples/lronac_quick/LRONAC_example/M181058717LE_crop.cub",
+    "examples/lronac_quick/LRONAC_example/M181073012LE_crop.cub",
+    "examples/lronac_quick/LRONAC_example/M181058717LE.json",
+    "examples/lronac_quick/LRONAC_example/M181073012LE.json"
+  ],
+  "ba_options": [
+    "--datum",
+    "D_MOON",
+    "--threads",
+    "4"
+  ],
+  "stereo_options": [
+    "--alignment-method",
+    "local_epipolar",
+    "--left-image-crop-win",
+    "2259",
+    "1196",
+    "900",
+    "973",
+    "--right-image-crop-win",
+    "2432",
+    "1423",
+    "1173",
+    "1218",
+    "--stereo-algorithm",
+    "asp_mgm",
+    "--subpixel-mode",
+    "9",
+    "--threads",
+    "4"
+  ],
+  "grid_options": [
+    "--auto-proj-center",
+    "--tr",
+    "4"
+  ]
+}

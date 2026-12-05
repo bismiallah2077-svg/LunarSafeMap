@@ -181,3 +181,30 @@ python tests/test_script_index.py
 ```bash
 python tests/test_script_index.py
 ```
+
+## Geometry and accuracy experiments
+
+- `formal_abc_geometry.py` plans and validates the same-pair formal A/B stereo chain, selects the ISIS-preserving seed reduction factor, and writes an immutable command manifest before any ASP stage is executed.
+- `geometry_experiment.py` runs the ASP comparisons and writes metric tables.
+- `geometry_camera_ba.json`, `geometry_lola_orbit_holdout.json`, `geometry_lola_orbit_holdout_translation_only.json`, and `geometry_lola_interleaved_orbit_holdout.json` define the camera, primary LOLA holdout, alignment-model, and full-width interleaved-orbit experiments.
+- `geometry_sldem_spatial_holdout.json` defines the coupled SLDEM spatial diagnostic.
+- `prepare_sldem_spatial_holdout.py` creates buffered, disjoint control and check rasters.
+- `prepare_lola_orbit_holdout.py` enforces whole-orbit separation, optionally adds spatial separation for the primary experiment, and retains PDS provenance.
+- `normalize_ode_lola_rdr.py` joins ODE point UTC to unique RDR product/orbit metadata and converts radius km to m.
+- `sample_lola_check_points.py` samples the frozen aligned DEM without discarding Orbit/Product provenance.
+- `analyze_lola_holdout.py` writes the common-point model comparison, orbit-longitude table, control-tail diagnostics, and Nuth–Kääb residual fit.
+- `diagnose_lola_tail_physics.py` distinguishes pre-existing NAC gross disagreement from steep-slope transform sensitivity without deleting check points.
+- `analyze_lola_three_fold.py` validates the 8/4 complete-Orbit folds and writes transform ranges, 12-Orbit out-of-fold spectra, robust scales, coverage, and a longitude plot.
+- `geometry_safety_model.py` provides pure-array DEM aggregation, fixed-physical-window terrain metrics, native-grid horizontal shifts, fixed safety scoring, OOF semivariogram calibration, correlated vertical fields, robust batch diagnostics, and false-safe classes.
+- `geometry_safety_propagation.py` runs the preliminary branch or formal C probability branch, writes GeoTIFF/CSV products (including per-magnitude horizontal stress), and records input/output hashes in `run_manifest.json`.
+- `compare_geometry_safety_branches.py` refuses incomplete or mismatched formal A/B/C grids and writes deterministic paired transition matrices plus C-only probability-risk statistics; A/B probability products are neither required nor compared.
+- `score_sldem_spatial_holdout.py` scores the frozen transform on the held-out region.
+- `test_geometry_experiment.py` checks synthetic geometry and ASP report parsing.
+- `test_sldem_spatial_holdout.py` checks the raster split and reference resolution.
+- `test_geometry_safety_propagation.py` checks pure-array propagation, OOF calibration, miniature raster outputs, NoData/coverage semantics, deterministic seeds, and the formal A/B/C comparison gate.
+- `data/metadata/geometry_experiment_manifest.csv` records input/output hashes and provenance roles.
+- `data/metadata/lola_observation_template.csv` is the header-only canonical LOLA import contract.
+- `geometry_lola_orbit_cv_fold_b.json`, `geometry_lola_orbit_cv_fold_c.json`, and `geometry_lola_three_fold_cv.json` define and aggregate the three-fold complete-Orbit experiment.
+- `geometry_safety_propagation.json` defines the explicitly preliminary `P_current_nac` 20/60 m propagation run; it is not a formal A/B/C comparison.
+- See [the experiment protocol](geometry_protocol_CN.md).
+- See [the geometry-to-safety propagation report](geometry_safety_propagation_CN.md).

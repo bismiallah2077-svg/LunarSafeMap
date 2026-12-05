@@ -119,6 +119,8 @@ def test_mapprojected_stereo_has_required_order_and_no_hole_filling(tmp_path):
     stereo = next(command for command in commands if command[0] == "parallel_stereo")
     alignment = stereo.index("--alignment-method")
     assert stereo[alignment + 1] == "none"
+    single_threads = stereo.index("--threads-singleprocess")
+    assert stereo[single_threads + 1] == "4"
     assert stereo[-6].endswith("left_map.tif")
     assert stereo[-5].endswith("right_map.tif")
     assert stereo[-4].endswith("M1406988604LE_cal.cub")
@@ -154,6 +156,74 @@ def test_plan_refuses_to_reuse_output_root_with_different_config_hash(tmp_path):
     config_path.write_text(json.dumps(config), encoding="utf-8")
     with pytest.raises(RuntimeError, match="config hash"):
         sut.plan_experiment(config_path)
+
+
+def test_completed_stage_with_matching_hash_is_skipped(tmp_path):
+    sut = load_sut()
+    config_path = tmp_path / "config.json"
+    config_path.write_text(json.dumps(sample_config(tmp_path)), encoding="utf-8")
+    calls = []
+
+    def runner(command, **kwargs):
+        calls.append(command)
+        return sut.subprocess.CompletedProcess(command, 0)
+
+    first = sut.execute_stage(config_path, "A", runner=runner)
+    first_call_count = len(calls)
+    second = sut.execute_stage(config_path, "A", runner=runner)
+    assert first["status"] == "complete"
+    assert second["status"] == "complete"
+    assert second["skipped"] is True
+    assert len(calls) == first_call_count
+
+
+def test_stage_passes_frozen_isisdata_to_every_external_command(tmp_path):
+    sut = load_sut()
+    config = sample_config(tmp_path)
+    config["execution"] = {"environment": {"ISISDATA": "/opt/asp/data"}}
+    config_path = tmp_path / "config.json"
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+    environments = []
+
+    def runner(command, **kwargs):
+        environments.append(kwargs["env"])
+        return sut.subprocess.CompletedProcess(command, 0)
+
+    sut.execute_stage(config_path, "A", runner=runner)
+    assert environments
+    assert all(environment["ISISDATA"] == "/opt/asp/data"
+               for environment in environments)
+
+
+def test_failed_stage_resumes_after_last_successful_command(tmp_path):
+    sut = load_sut()
+    config_path = tmp_path / "config.json"
+    config_path.write_text(json.dumps(sample_config(tmp_path)), encoding="utf-8")
+    first_calls = []
+
+    def fail_on_second(command, **kwargs):
+        first_calls.append(command)
+        if len(first_calls) == 2:
+            raise sut.subprocess.CalledProcessError(1, command)
+        return sut.subprocess.CompletedProcess(command, 0)
+
+    with pytest.raises(sut.subprocess.CalledProcessError):
+        sut.execute_stage(config_path, "A", runner=fail_on_second)
+    status_path = tmp_path / "formal" / "stage_status" / "A.json"
+    failed = json.loads(status_path.read_text(encoding="utf-8"))
+    assert failed["status"] == "failed"
+    assert failed["completed_commands"] == 1
+
+    resumed_calls = []
+
+    def succeed(command, **kwargs):
+        resumed_calls.append(command)
+        return sut.subprocess.CompletedProcess(command, 0)
+
+    complete = sut.execute_stage(config_path, "A", runner=succeed)
+    assert complete["status"] == "complete"
+    assert len(resumed_calls) == 3
+
 
 
 if __name__ == "__main__":

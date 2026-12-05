@@ -30,10 +30,10 @@ doi:10.1038/s41550-026-02790-0) 提出的 Rimae Bode 载人登月候选区
 ## 仓库结构
 
 ```text
-scripts/    54 个处理脚本（按周编号，完整索引见 docs/script_index.md）
-docs/       20 篇方法/复盘文档（中文为主）
+scripts/    数据处理、几何检核与安全传播脚本（完整索引见 docs/script_index.md）
+docs/       方法、实验记录与复盘文档（中文为主）
 configs/    研究区参数、论文候选点、AHP 判断矩阵
-tests/      6 个自测脚本（含索引完整性检查）
+tests/      自测脚本（含索引完整性检查与几何传播小栅格测试）
 outputs/    各周产物（CSV / GeoJSON / PNG；大栅格不进 Git，仅登记哈希）
 data/       本地数据（原始与中间数据不入库）
 ```
@@ -64,3 +64,17 @@ python scripts/week9_case_studies.py --tag k15
 ## 引用
 
 引用方式见 [CITATION.cff](CITATION.cff)。代码采用 MIT 许可；第三方数据与软件遵循各自条款。
+
+## 摄影测量几何与精度控制
+
+[实验协议](docs/geometry_protocol_CN.md)提供原始相机与 BA 对照、LOLA 轨道隔离配准和独立检查的配置、命令和验收标准。
+相机与 BA 真实裁剪影像结果见[实验记录](docs/geometry_camera_ba_results_CN.md)。
+NAC–SLDEM 空间留区诊断见[留区实验记录](docs/geometry_sldem_spatial_holdout_results_CN.md)。
+NAC–LOLA 轨道隔离外部检查、6 自由度/纯平移对照、覆盖损失拆分及坡度—坡向回归见[LOLA 留轨实验记录](docs/geometry_lola_orbit_holdout_results_CN.md)；跨条带完整 Orbit 交错留出及横滚敏感性检验见[交错留轨实验记录](docs/geometry_lola_interleaved_orbit_holdout_results_CN.md)。
+LOLA 尾部误差的 DEM/陡坡物理归因见[上游物理归因记录](docs/geometry_lola_upstream_physical_attribution_CN.md)，12轨三折样本外检核和变换稳定性见[三折检核报告](docs/geometry_lola_three_fold_cv_results_CN.md)。
+几何误差向固定安全模型的初步传播、180 m物理粗糙度窗口、20/60 m尺度对照、潜在 false-safe 和原生网格水平压力测试见[安全传播报告](docs/geometry_safety_propagation_CN.md)。当前分支明确命名为 `P_current_nac`；正式 A/B/C 必须等待同一 Rimae Bode 像对的原相机、BA 和 BA+LOLA DEM 齐备。届时 A/B/C 只做确定性分类转移，概率风险仅对完成系统误差校正的 C 分支报告。
+
+```bash
+python scripts/geometry_safety_propagation.py \
+  --config configs/geometry_safety_propagation.json
+```

@@ -1,0 +1,20 @@
+{
+  "nac_dem": "outputs/week4/nac_dem.tif",
+  "sldem_dem": "data/interim/week4/sldem_rimae_bode.tif",
+  "prepared_dir": "data/interim/geometry/sldem_spatial_holdout",
+  "nac_control": "data/interim/geometry/sldem_spatial_holdout/nac_control.tif",
+  "nac_check": "data/interim/geometry/sldem_spatial_holdout/nac_check.tif",
+  "sldem_control": "data/interim/geometry/sldem_spatial_holdout/sldem_control.tif",
+  "sldem_check": "data/interim/geometry/sldem_spatial_holdout/sldem_check.tif",
+  "control_fraction": 0.6,
+  "buffer_m": 100,
+  "reference_resolution_m": 59.2,
+  "max_displacement_m": 400,
+  "grid_options": [
+    "--auto-proj-center",
+    "--tr",
+    "4"
+  ],
+  "scientific_label": "SLDEM spatial holdout consistency diagnostic",
+  "independent_accuracy_claim": false
+}
