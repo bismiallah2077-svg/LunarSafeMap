@@ -1,0 +1,61 @@
+{
+  "branch_id": "C",
+  "preliminary": false,
+  "dem_path": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+  "crater_hazard_path": "outputs/week7/hazard_crater.tif",
+  "oof_samples_csv": "outputs/formal_abc_20261203/B/lola-cv.Zmvp3c/summary/oof_aligned_samples.csv",
+  "output_dir": "outputs/formal_abc_20261203/safety.P9e6PS/results/C",
+  "supports_m": [
+    20.0,
+    60.0
+  ],
+  "draws": 500,
+  "seed": 20261203,
+  "convergence_probability_p95_tolerance": 0.05,
+  "convergence_safe_fraction_tolerance": 0.005,
+  "target_nmad_m": 2.608892802208366,
+  "horizontal_shift_magnitudes": [
+    0.0,
+    2.0,
+    4.3,
+    16.4
+  ],
+  "horizontal_azimuths_deg": [
+    0.0,
+    45.0,
+    90.0,
+    135.0,
+    180.0,
+    225.0,
+    270.0,
+    315.0
+  ],
+  "safety_parameters": {
+    "weights": [
+      0.5499,
+      0.2098,
+      0.2402
+    ],
+    "slope_limits_deg": [
+      5.0,
+      15.0
+    ],
+    "roughness_limits_m": [
+      1.0,
+      5.0
+    ],
+    "roughness_window_m": 180.0,
+    "class_edges": [
+      0.33,
+      0.66
+    ],
+    "crater_buffer_m": 1000.0
+  },
+  "scientific_labels": {
+    "probability": "P_safe_core: calibrated vertical-core uncertainty only",
+    "orbit_medians": "external-accuracy diagnostics only; constant vertical offsets are excluded from terrain-derivative Monte Carlo",
+    "horizontal": "stress-test fraction, not probability",
+    "false_safe": "potential false-safe, not confirmed false-safe"
+  },
+  "known_gross_error_mask_path": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/gross_4m.tif"
+}

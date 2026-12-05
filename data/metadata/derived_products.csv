@@ -63,3 +63,9 @@ Case_study_regions,outputs/week9/case_regions.csv,944,b0e60a14c8e0de418927953e6c
 Case_study_figure,outputs/week9/case_studies.png,3631714,dab46a6259a893fa25e3ee1d41f7a51faee08bd7686fd3211cedfac5e6e3898a,Suitability and P(safe) maps with corrected sites annotated
 Technical_report_v1,docs/LunarSafeMap_technical_report_v1.0.docx,11130986,bf9f8b9ca872c05f03578b48115b800d1327ddf35ac3750b0f66507f427b1cec,Technical report v1.0 (17 pages): methods, results, discussion, limitations, appendix
 NAC_DEM_preview,outputs/week4/nac_dem_preview.png,90547,32c4a1f6f400fbd230f081debdea8e718fbb260291db8b70c64a2476f0ef25c2,Preview figure of the NAC stereo DEM (3.283 m/px)
+Formal_C_class_20m,outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/deterministic_class.tif,46110,15443f3c8bdee4e79a7b3e318aa6455bce0cfdb472576ab947edd36fa8a7e311,Formal C deterministic safety class at 20 m
+Formal_C_prob_safe_20m,outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif,656084,d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39,Formal C vertical-core safety probability at 20 m
+Formal_C_potential_false_safe_20m,outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif,45081,2524da298a313a6ad36e551c7d74f414d965dd732efceca414c6d43e3439b36c,Formal C potential false-safe classes at 20 m
+Formal_C_summary_20m,outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/summary.csv,1300,84e06472209a3882a9832693ff4dbb1182291d67e80f07052b4d5da2d5e8b1fe,Formal C 20 m support summary
+Formal_C_parameters,outputs/formal_abc_20261203/safety.P9e6PS/results/safety_c.json,1555,9f49ff00740346a27df972044ce977b55db37d0d3a3c5b622d92efdf73aca2c0,Formal C parameter and provenance record
+Formal_ABC_verified_summary,outputs/formal_abc_20261203/safety.P9e6PS/results/verified_summary.json,2306,537bd58e5ee148594326721897aba46ca938a5cead4eac8ff32792eec3a7316b,Formal A B C verification summary

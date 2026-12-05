@@ -1,0 +1,93 @@
+{
+  "support_20m": {
+    "domains": {
+      "full": {
+        "common_valid_pixels": 430137,
+        "safe_area_km2": {
+          "A": 61.014,
+          "B": 60.9208,
+          "C": 61.046800000000005
+        },
+        "changed_pixels": {
+          "A_to_B": 20135,
+          "B_to_C": 45901,
+          "A_to_C": 45615
+        }
+      },
+      "gross_excluded": {
+        "common_valid_pixels": 430018,
+        "safe_area_km2": {
+          "A": 61.010400000000004,
+          "B": 60.9148,
+          "C": 61.040800000000004
+        },
+        "changed_pixels": {
+          "A_to_B": 20098,
+          "B_to_C": 45862,
+          "A_to_C": 45567
+        }
+      }
+    },
+    "c_valid_probability_pixels": 431989,
+    "c_deterministic_safe_pixels": 153511,
+    "c_safe_probability_below_0_95_pixels": 34591,
+    "risk_codes_among_deterministic_safe": {
+      "1": 1300,
+      "2": 25904,
+      "3": 7387,
+      "4": 118920
+    },
+    "monte_carlo": {
+      "batch_probability_diff_p95": "0.03599999999999992",
+      "batch_probability_diff_p99": "0.068",
+      "batch_safe_fraction_difference": "0.00017931938081761079",
+      "converged": "True"
+    }
+  },
+  "support_60m": {
+    "domains": {
+      "full": {
+        "common_valid_pixels": 47825,
+        "safe_area_km2": {
+          "A": 62.9568,
+          "B": 62.928,
+          "C": 62.913599999999995
+        },
+        "changed_pixels": {
+          "A_to_B": 515,
+          "B_to_C": 2631,
+          "A_to_C": 2684
+        }
+      },
+      "gross_excluded": {
+        "common_valid_pixels": 47776,
+        "safe_area_km2": {
+          "A": 62.9352,
+          "B": 62.9064,
+          "C": 62.8848
+        },
+        "changed_pixels": {
+          "A_to_B": 505,
+          "B_to_C": 2620,
+          "A_to_C": 2669
+        }
+      }
+    },
+    "c_valid_probability_pixels": 48016,
+    "c_deterministic_safe_pixels": 17581,
+    "c_safe_probability_below_0_95_pixels": 2294,
+    "risk_codes_among_deterministic_safe": {
+      "1": 54,
+      "2": 1704,
+      "3": 536,
+      "4": 15287
+    },
+    "monte_carlo": {
+      "batch_probability_diff_p95": "0.023999999999999994",
+      "batch_probability_diff_p99": "0.05600000000000002",
+      "batch_safe_fraction_difference": "0.00021317894035322027",
+      "converged": "True"
+    }
+  },
+  "status": "verified"
+}

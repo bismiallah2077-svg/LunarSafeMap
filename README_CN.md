@@ -29,6 +29,12 @@ doi:10.1038/s41550-026-02790-0) 提出的 Rimae Bode 载人登月候选区
 2026-12-05 前生成的 `docs/LunarSafeMap_technical_report_v1.0.docx` 使用了 Fig. 5 读图近似坐标，
 其中 LS1–LS4 的排名和 LS2 危险案例已失效；请以当前 CSV 和 Markdown 报告为准。
 
+正式 A/B/C 几何误差传播见[实验报告](docs/formal_abc_safety_results_CN.md)；
+已入库的最终 20 m 产品包括
+[C 安全概率图](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif)与
+[潜在假安全分级图](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif)。
+图层含义、NoData 与验收摘要见报告。
+
 ## 仓库结构
 
 ```text

@@ -4,6 +4,24 @@
 `outputs/formal_abc_20261203/safety.P9e6PS/results/`。
 `verified_summary.json` 记录交付检查。栅格为 GeoTIFF。
 
+## 已入库的 20 m 交付文件
+
+正式[安全概率图](../outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif)、
+[潜在假安全分级图](../outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif)和
+[确定性分类图](../outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/deterministic_class.tif)
+已选择性纳入 Git；三者共用月球等距圆柱投影、20 m 像元和 504 × 2454 网格。
+配套[参数记录](../outputs/formal_abc_20261203/safety.P9e6PS/results/safety_c.json)、
+[20 m 汇总表](../outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/summary.csv)及
+[验收摘要](../outputs/formal_abc_20261203/safety.P9e6PS/results/verified_summary.json)同步入库。
+概率图的 SHA-256 为 `d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39`；
+分级图为 `2524da298a313a6ad36e551c7d74f414d965dd732efceca414c6d43e3439b36c`。
+
+概率图的有效像元取值在 0–1，NoData 为 −9999；它表示垂直核心误差模型下的安全概率，
+不包含水平压力测试的概率。分级图只在确定性分类为安全的像元赋值：
+`1` 为概率 <0.50，`2` 为 [0.50,0.90)，`3` 为 [0.90,0.95)，
+`4` 为 ≥0.95；`0` 表示非确定性安全或无效域。因此分级 `4` 是相对稳定安全，
+并非“已确认假安全”。A/B 上游 DEM 和其他大体量中间产品仍保留在本地实验目录。
+
 ## 处理链和比较域
 
 A 使用原始相机，B 使用正式双像 BA，C 对 B 的 DEM 应用由全部 12 条 LOLA

@@ -159,6 +159,14 @@ LunarSafeMap is an undergraduate research project for learning and reproducing p
 - Honest limitation list: only 3 of the planned 5 factors, non-perfect crater
   layer, **H1 (resolution) still untested** because the NAC strip overlaps none of
   the top candidate sites, and thresholds dominate the uncertainty
+### Formal A/B/C geometry and safety propagation
+
+The [experiment report](docs/formal_abc_safety_results_CN.md) documents the
+raw-camera, bundle-adjusted, and LOLA-aligned branches. Selected final C products
+are versioned: the [20 m safety probability map](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif)
+and [potential false-safe class map](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif).
+The report defines their domains and class codes; large upstream DEMs remain local.
+
 ## Environments
 
 ### Python geospatial environment
