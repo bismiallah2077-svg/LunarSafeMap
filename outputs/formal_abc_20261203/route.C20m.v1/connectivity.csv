@@ -1,0 +1,6 @@
+policy,pixels,components,largest_pixels
+deterministic,153506,1223,29790
+soft,302956,816,110912
+strict_0.5,152206,1238,29674
+strict_0.9,126302,1308,26797
+strict_0.95,118915,1290,25769

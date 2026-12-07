@@ -35,6 +35,10 @@ doi:10.1038/s41550-026-02790-0) 提出的 Rimae Bode 载人登月候选区
 [潜在假安全分级图](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif)。
 图层含义、NoData 与验收摘要见报告。
 
+从安全区到路径的保守筛查见[路径代价实验报告](docs/geometry_route_cost_results_CN.md)。
+它在 C 分支 20 m 条带上对照确定性最短路、高置信走廊和软警戒通行，
+并输出相对代价 GeoTIFF、月球 CRS 路线 GeoPackage 与逐路径风险长度。
+
 ## 仓库结构
 
 ```text

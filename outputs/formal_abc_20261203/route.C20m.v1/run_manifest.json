@@ -1,0 +1,74 @@
+{
+  "config": {
+    "probability": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif",
+    "deterministic_class": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/deterministic_class.tif",
+    "risk_class": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif",
+    "gross_mask": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/known_gross_error_mask.tif",
+    "output_dir": "outputs/formal_abc_20261203/route.C20m.v1",
+    "alphas": [
+      0,
+      1,
+      5,
+      10,
+      20
+    ],
+    "main_alpha": 5,
+    "probability_floor": 0.01,
+    "strict_thresholds": [
+      0.5,
+      0.9,
+      0.95
+    ]
+  },
+  "input_sha256": {
+    "probability": "d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39",
+    "deterministic_class": "15443f3c8bdee4e79a7b3e318aa6455bce0cfdb472576ab947edd36fa8a7e311",
+    "risk_class": "2524da298a313a6ad36e551c7d74f414d965dd732efceca414c6d43e3439b36c",
+    "gross_mask": "5e1bd057d4dc126cdaf1cf35f2e4b899f600bc661205b1df2663403e6d8bd953"
+  },
+  "pairs": {
+    "within": [
+      [
+        932,
+        147
+      ],
+      [
+        1363,
+        165
+      ]
+    ],
+    "bridge": [
+      [
+        1363,
+        166
+      ],
+      [
+        2161,
+        417
+      ]
+    ]
+  },
+  "pair_projected_m": {
+    "within": [
+      [
+        -2090.0,
+        305410.0
+      ],
+      [
+        -1730.0,
+        296790.0
+      ]
+    ],
+    "bridge": [
+      [
+        -1710.0,
+        296790.0
+      ],
+      [
+        3310.0,
+        280830.0
+      ]
+    ]
+  },
+  "scenario_count": 42
+}
