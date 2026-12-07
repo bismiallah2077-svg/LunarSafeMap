@@ -1,0 +1,67 @@
+{
+  "config": {
+    "dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+    "route_config": "configs/geometry_route_cost.json",
+    "coverage_reason": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/coverage_loss_reason.tif",
+    "crater_hazard": "outputs/week7/hazard_crater.tif",
+    "output_dir": "outputs/formal_abc_20261203/route.C20m.v2",
+    "support_m": 20,
+    "roughness_window_m": 180,
+    "slope_limits_deg": [
+      15,
+      20
+    ],
+    "micro_roughness_limits_m": [
+      0.5,
+      1,
+      2
+    ]
+  },
+  "bridge": [
+    [
+      1363,
+      166
+    ],
+    [
+      2161,
+      417
+    ]
+  ],
+  "category_counts": {
+    "outside_envelope": 804060,
+    "inside_coverage_loss": 767,
+    "gross": 29,
+    "landing_danger": 129004,
+    "landing_passable": 302956
+  },
+  "breach_diagnostic": {
+    "route_length_m": 21645.0375080623,
+    "old_danger_exposure_m": 848.2842712474619,
+    "danger_pixel_count": 42,
+    "danger_row_min": 1421,
+    "danger_row_max": 1462,
+    "danger_col_min": 212,
+    "danger_col_max": 212,
+    "median_slope_deg": 17.658437951549026,
+    "median_raw_roughness_m": 16.3947598234966,
+    "median_micro_roughness_m": 0.9047717820083956,
+    "crater_hazard_pixels": 0,
+    "danger_without_crater_pixels": 42,
+    "penalty_multiplier": 1000,
+    "interpretation": "high-penalty diagnostic, not a safe route or proven minimum cut"
+  },
+  "input_sha256": {
+    "configs/geometry_rover_v2.json": "04f926a598455da22e654897482ba6ddeb1aabe635397fe310c3492a76f8dab0",
+    "configs/geometry_route_cost.json": "afd09429c0a6df8bc2089b7b8670b140df75ad18b127286e00f03420bd1ec1a2",
+    "outputs/formal_abc_20261203/route.C20m.v1/run_manifest.json": "40abcf326fca30d90189c8c9b4a0c8cd6bbafe3b8400b140b9f0e450207d7bcd",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif": "d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/deterministic_class.tif": "15443f3c8bdee4e79a7b3e318aa6455bce0cfdb472576ab947edd36fa8a7e311",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/known_gross_error_mask.tif": "5e1bd057d4dc126cdaf1cf35f2e4b899f600bc661205b1df2663403e6d8bd953",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/coverage_loss_reason.tif": "7dab55301b77b61c724d3610f6bd43e50f8fcaece8ced01ce815626547f9223f",
+    "outputs/week7/hazard_crater.tif": "5da1780bd3706ec3f876c90eda0992a18fb204213d60ffd8854a3ab9de18a853"
+  },
+  "original_class_disagreement_valid": 0,
+  "no_crater_class_disagreement_valid": 37741,
+  "note": "No-crater class intentionally differs from original; V2 thresholds are scenario assumptions."
+}

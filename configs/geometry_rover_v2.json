@@ -1,0 +1,11 @@
+{
+  "dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+  "route_config": "configs/geometry_route_cost.json",
+  "coverage_reason": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/coverage_loss_reason.tif",
+  "crater_hazard": "outputs/week7/hazard_crater.tif",
+  "output_dir": "outputs/formal_abc_20261203/route.C20m.v2",
+  "support_m": 20,
+  "roughness_window_m": 180,
+  "slope_limits_deg": [15, 20],
+  "micro_roughness_limits_m": [0.5, 1, 2]
+}
