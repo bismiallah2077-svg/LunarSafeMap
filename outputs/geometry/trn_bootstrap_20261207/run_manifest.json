@@ -1,0 +1,122 @@
+{
+  "label": "synthetic_cross_camera_bootstrap_not_independent_accuracy",
+  "config": {
+    "map_image": "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
+    "observation_image": "outputs/formal_abc_20261203/B/mapproject/right_map.tif",
+    "map_product_id": "M1406988604LE",
+    "observation_product_id": "M1406995626LE",
+    "map_dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+    "output_dir": "outputs/geometry/trn_bootstrap_20261207",
+    "seed": 20261207,
+    "image_size_px": 768,
+    "horizontal_fov_deg": 45,
+    "height_above_map_m": 1800,
+    "map_crop_halfwidth_m": 900,
+    "max_features": 6000,
+    "ratio_test": 0.75,
+    "ransac_reprojection_px": 5,
+    "min_inliers": 20,
+    "pixel_sigma_px": 2.0,
+    "attitude_prior_sigma_deg": 0.1,
+    "terrain_nmad_m": 2.608892802208366,
+    "terrain_correlation_length_m": 1564.3784794785565
+  },
+  "anchor_easting_m": 1118.0,
+  "anchor_northing_m": 283166.0,
+  "dem_clearance_m": 2033.1374769060749,
+  "z_reference_m": -379.677978515625,
+  "camera_focal_px": 927.0580079512686,
+  "attitude_prior_noise_deg": [
+    0.0004276163504485469,
+    0.06086994486653017,
+    -0.10847654214183673
+  ],
+  "cases": [
+    {
+      "matches_with_dem": 946,
+      "status": "success",
+      "inliers": 840,
+      "center_local_m": [
+        -3.5107073100958535,
+        -24.113114721144136,
+        1797.6810969058909
+      ],
+      "reprojection_rmse_px": 2.0539501572784276,
+      "attitude_prior_pose": {
+        "status": "success",
+        "center_local_m": [
+          -2.4257244280129,
+          -17.37131016627075,
+          1798.0989716792337
+        ],
+        "reprojection_rmse_px": 2.066688573007039,
+        "horizontal_error_m": 17.539856210740158,
+        "vertical_error_m": -1.9010283207662724,
+        "attitude_error_deg": 0.5473035542978643
+      },
+      "attitude_locked_diagnostic": {
+        "status": "success",
+        "center_local_m": [
+          -0.9350107914990557,
+          -0.020563570052811175,
+          1798.9889506981674
+        ],
+        "reprojection_rmse_px": 2.217720106792662,
+        "horizontal_error_m": 0.9352368901155511,
+        "vertical_error_m": -1.0110493018325997
+      },
+      "case": "same_dem_diagnostic",
+      "raw_ratio_matches": 946,
+      "frame_support_fraction": 1.0,
+      "horizontal_error_m": 24.367342230375034,
+      "vertical_error_m": -2.318903094109146,
+      "attitude_error_deg": 0.7475236982031787
+    },
+    {
+      "matches_with_dem": 931,
+      "status": "success",
+      "inliers": 797,
+      "center_local_m": [
+        -14.410044408081683,
+        -28.968835399060314,
+        1793.9066352764007
+      ],
+      "reprojection_rmse_px": 2.0029408133071334,
+      "attitude_prior_pose": {
+        "status": "success",
+        "center_local_m": [
+          -9.29279706428406,
+          -19.83844537491488,
+          1794.8768782136538
+        ],
+        "reprojection_rmse_px": 2.0297413129532225,
+        "horizontal_error_m": 21.907076303593048,
+        "vertical_error_m": -5.123121786346246,
+        "attitude_error_deg": 0.6522587033722913
+      },
+      "attitude_locked_diagnostic": {
+        "status": "success",
+        "center_local_m": [
+          -0.021015772836477264,
+          -0.38293363555421195,
+          1796.6283939680845
+        ],
+        "reprojection_rmse_px": 2.2415917320143866,
+        "horizontal_error_m": 0.3835098850703596,
+        "vertical_error_m": -3.371606031915462
+      },
+      "case": "correlated_truth_terrain",
+      "raw_ratio_matches": 931,
+      "frame_support_fraction": 1.0,
+      "horizontal_error_m": 32.35495022744953,
+      "vertical_error_m": -6.093364723599279,
+      "attitude_error_deg": 0.9694655451923014
+    }
+  ],
+  "input_sha256": {
+    "map_image": "745cb7ba608b9cc4bcfe75765e124a97478a47afebd9febd0f7481ea5bf91130",
+    "observation_image": "179995ec6ddb6bdcb85844afee092116bc6300c653f7ed71b8274f4dc717fc63",
+    "map_dem": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4"
+  },
+  "limits": "Two same-pair NAC images; simulated attitude prior, no measured IMU, descent image, independent illumination, absolute accuracy, or calibrated confidence interval"
+}

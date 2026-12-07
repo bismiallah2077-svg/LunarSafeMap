@@ -1,0 +1,21 @@
+{
+  "map_image": "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
+  "observation_image": "outputs/formal_abc_20261203/B/mapproject/right_map.tif",
+  "map_product_id": "M1406988604LE",
+  "observation_product_id": "M1406995626LE",
+  "map_dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+  "output_dir": "outputs/geometry/trn_bootstrap_20261207",
+  "seed": 20261207,
+  "image_size_px": 768,
+  "horizontal_fov_deg": 45,
+  "height_above_map_m": 1800,
+  "map_crop_halfwidth_m": 900,
+  "max_features": 6000,
+  "ratio_test": 0.75,
+  "ransac_reprojection_px": 5,
+  "min_inliers": 20,
+  "pixel_sigma_px": 2.0,
+  "attitude_prior_sigma_deg": 0.1,
+  "terrain_nmad_m": 2.608892802208366,
+  "terrain_correlation_length_m": 1564.3784794785565
+}
