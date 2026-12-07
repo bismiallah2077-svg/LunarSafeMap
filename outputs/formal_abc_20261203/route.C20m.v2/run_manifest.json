@@ -4,6 +4,7 @@
     "route_config": "configs/geometry_route_cost.json",
     "coverage_reason": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/coverage_loss_reason.tif",
     "crater_hazard": "outputs/week7/hazard_crater.tif",
+    "nac_map": "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
     "output_dir": "outputs/formal_abc_20261203/route.C20m.v2",
     "support_m": 20,
     "roughness_window_m": 180,
@@ -15,7 +16,8 @@
       0.5,
       1,
       2
-    ]
+    ],
+    "slope_cost_beta": 3
   },
   "bridge": [
     [
@@ -45,13 +47,29 @@
     "median_slope_deg": 17.658437951549026,
     "median_raw_roughness_m": 16.3947598234966,
     "median_micro_roughness_m": 0.9047717820083956,
+    "max_slope_deg": 18.59613770721179,
+    "slope_over_15_pixels": 36,
+    "max_micro_roughness_m": 1.4049339787013921,
+    "min_micro_roughness_m": 0.45392309644291823,
+    "plane_variance_fraction": 0.9965931187075475,
     "crater_hazard_pixels": 0,
     "danger_without_crater_pixels": 42,
     "penalty_multiplier": 1000,
-    "interpretation": "high-penalty diagnostic, not a safe route or proven minimum cut"
+    "interpretation": "high-penalty diagnostic, not a safe route or proven minimum cut",
+    "flat_slope_micro_p10_m": 0.4126714889192495,
+    "flat_slope_micro_p15_m": 0.4623076137351039,
+    "native_inspection": {
+      "centre_easting_m": -790.0,
+      "south_northing_m": 294810.0,
+      "north_northing_m": 295630.0,
+      "south_elevation_m": -489.583740234375,
+      "north_elevation_m": -739.374267578125,
+      "absolute_height_difference_m": 249.79052734375,
+      "mean_profile_slope_deg": 16.941920402068746
+    }
   },
   "input_sha256": {
-    "configs/geometry_rover_v2.json": "04f926a598455da22e654897482ba6ddeb1aabe635397fe310c3492a76f8dab0",
+    "configs/geometry_rover_v2.json": "188de92a2de24b7a3e08d65d57d48e15dda380594a49b60e35283f05d1b786ef",
     "configs/geometry_route_cost.json": "afd09429c0a6df8bc2089b7b8670b140df75ad18b127286e00f03420bd1ec1a2",
     "outputs/formal_abc_20261203/route.C20m.v1/run_manifest.json": "40abcf326fca30d90189c8c9b4a0c8cd6bbafe3b8400b140b9f0e450207d7bcd",
     "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif": "d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39",
@@ -59,7 +77,8 @@
     "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/known_gross_error_mask.tif": "5e1bd057d4dc126cdaf1cf35f2e4b899f600bc661205b1df2663403e6d8bd953",
     "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
     "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/coverage_loss_reason.tif": "7dab55301b77b61c724d3610f6bd43e50f8fcaece8ced01ce815626547f9223f",
-    "outputs/week7/hazard_crater.tif": "5da1780bd3706ec3f876c90eda0992a18fb204213d60ffd8854a3ab9de18a853"
+    "outputs/week7/hazard_crater.tif": "5da1780bd3706ec3f876c90eda0992a18fb204213d60ffd8854a3ab9de18a853",
+    "outputs/formal_abc_20261203/B/mapproject/left_map.tif": "745cb7ba608b9cc4bcfe75765e124a97478a47afebd9febd0f7481ea5bf91130"
   },
   "original_class_disagreement_valid": 0,
   "no_crater_class_disagreement_valid": 37741,

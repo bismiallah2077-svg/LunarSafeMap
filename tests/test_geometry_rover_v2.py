@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from geometry_rover_v2 import detrended_roughness, endpoint_connection
+from geometry_rover_v2 import detrended_roughness, endpoint_connection, slope_cost_density
 
 
 def test_plane_has_no_micro_roughness_but_raw_standard_deviation_does():
@@ -32,3 +32,8 @@ def test_connection_uses_four_neighbours():
     result = endpoint_connection(mask, (0, 0), (1, 1))
     assert result["components"] == 2
     assert result["connected"] is False
+
+
+def test_slope_cost_is_monotone_and_normalized_at_limit():
+    result = slope_cost_density(np.array([0., 10., 20.]), 20, 3)
+    np.testing.assert_allclose(result, [1, 1.75, 4])

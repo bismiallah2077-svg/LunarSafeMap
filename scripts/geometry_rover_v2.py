@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+from rasterio.windows import from_bounds
 from scipy import ndimage
 
 from geometry_route_cost import (_read_inputs, _write_raster, _write_routes,
@@ -72,6 +73,77 @@ def endpoint_connection(mask: np.ndarray, start: tuple[int, int],
     return {"pixels": int(mask.sum()), "components": int(count),
             "start_component": first, "goal_component": second,
             "connected": bool(first and first == second)}
+
+
+def slope_cost_density(slope_deg: np.ndarray, limit_deg: float,
+                       beta: float) -> np.ndarray:
+    """Dimensionless sensitivity cost; beta is not a calibrated energy model."""
+    if limit_deg <= 0 or beta < 0:
+        raise ValueError("positive slope limit and nonnegative beta required")
+    return 1 + beta * (np.maximum(slope_deg, 0) / limit_deg) ** 2
+
+
+def write_native_breach_inspection(out: Path, nac_path: Path, dem: np.ndarray,
+                                   dem_transform, dem_crs, centre_x: float,
+                                   south_y: float, north_y: float) -> dict:
+    """Export a fixed 4 m centerline profile and a NAC/DEM visual audit crop."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    y_values = np.arange(south_y - 110, north_y + 121, 4.0)
+    indexes = [rasterio.transform.rowcol(dem_transform, centre_x, float(y))
+               for y in y_values]
+    elevations = np.array([dem[r, c] for r, c in indexes], dtype=float)
+    if not np.all(np.isfinite(elevations)):
+        raise ValueError("native DEM profile has NoData")
+    with (out / "breach_profile_4m.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("easting_m", "northing_m", "elevation_m", "inside_breach"))
+        writer.writerows((centre_x, float(y), float(z),
+                          int(south_y <= y <= north_y))
+                         for y, z in zip(y_values, elevations))
+
+    x0, x1 = centre_x - 360, centre_x + 360
+    y0, y1 = south_y - 260, north_y + 270
+    with rasterio.open(nac_path) as source:
+        if source.crs != dem_crs:
+            raise ValueError("NAC and DEM CRS differ")
+        nac = source.read(1, window=from_bounds(x0, y0, x1, y1, source.transform)
+                          .round_offsets().round_lengths()).astype(float)
+        if source.nodata is not None:
+            nac[nac == source.nodata] = np.nan
+    r0, c0 = rasterio.transform.rowcol(dem_transform, x0, y1)
+    r1, c1 = rasterio.transform.rowcol(dem_transform, x1, y0)
+    crop = dem[r0:r1, c0:c1]
+    gy, gx = np.gradient(np.nan_to_num(crop, nan=np.nanmedian(crop)), 4, 4)
+    shade = np.clip(0.6 - 0.6*gx - 0.5*gy, 0, 1)
+    fig, axes = plt.subplots(1, 3, figsize=(13, 6),
+                             gridspec_kw={"width_ratios": [1, 1, 1.25]})
+    low, high = np.nanpercentile(nac, [2, 98])
+    axes[0].imshow(nac, cmap="gray", vmin=low, vmax=high,
+                   extent=[x0, x1, y0, y1], origin="upper")
+    axes[1].imshow(shade, cmap="gray", extent=[x0, x1, y0, y1], origin="upper")
+    for axis, title in zip(axes[:2], ("BA mapprojected NAC", "C DEM hillshade, 4 m")):
+        axis.plot([centre_x, centre_x], [south_y, north_y], color="red", lw=2)
+        axis.set(xlim=(x0, x1), ylim=(y0, y1), xlabel="Easting (m)",
+                 ylabel="Northing (m)", title=title)
+    axes[2].plot(y_values, elevations, lw=1.5)
+    axes[2].axvspan(south_y, north_y, color="red", alpha=.13)
+    axes[2].set(xlabel="Northing (m)", ylabel="Elevation (m)",
+                title="C DEM centerline profile, 4 m")
+    axes[2].grid(alpha=.3)
+    fig.tight_layout()
+    fig.savefig(out / "breach_nac_dem_profile.png", dpi=170)
+    plt.close(fig)
+    south_z = float(elevations[np.argmin(abs(y_values - south_y))])
+    north_z = float(elevations[np.argmin(abs(y_values - north_y))])
+    return {"centre_easting_m": centre_x, "south_northing_m": south_y,
+            "north_northing_m": north_y, "south_elevation_m": south_z,
+            "north_elevation_m": north_z,
+            "absolute_height_difference_m": abs(north_z - south_z),
+            "mean_profile_slope_deg": float(np.degrees(np.arctan(
+                abs(north_z - south_z) / (north_y - south_y))))}
 
 
 def run(config_path: Path) -> Path:
@@ -139,37 +211,58 @@ def run(config_path: Path) -> Path:
     rows = []
     features = []
     transform = profile["transform"]
+    def describe_path(path: list[tuple[int, int]], density: np.ndarray) -> dict:
+        def exposure(condition: np.ndarray) -> float:
+            return float(sum(
+                support*np.hypot(b[0]-a[0], b[1]-a[1]) *
+                (float(condition[a]) + float(condition[b]))/2
+                for a, b in zip(path, path[1:])))
+        cost = float(sum(
+            support*np.hypot(b[0]-a[0], b[1]-a[1]) *
+            (float(density[a]) + float(density[b]))/2
+            for a, b in zip(path, path[1:])))
+        rr, cc = np.array(path).T
+        return {"route_length_m": exposure(np.ones(p.shape, dtype=bool)),
+                "route_cost_equivalent_m": cost,
+                "route_old_landing_danger_m": exposure(cls == 3),
+                "route_danger_without_crater_m": exposure(no_crater_class == 3),
+                "route_crater_hazard_m": exposure(crater > 0),
+                "route_slope_over_7p2_m": exposure(slope_v2 > 7.2),
+                "route_slope_over_15_m": exposure(slope_v2 > 15),
+                "route_raw_rough_over_5m_m": exposure(raw_rough > 5),
+                "route_max_slope_deg": float(np.max(slope_v2[rr, cc])),
+                "route_max_micro_roughness_m": float(np.max(micro[rr, cc]))}
+
+    def add_feature(name: str, path: list[tuple[int, int]], beta: float) -> None:
+        coords = [[float((transform * (c+.5, r+.5))[0]),
+                   float((transform * (c+.5, r+.5))[1])] for r, c in path]
+        features.append({"properties": {"pair": "bridge", "policy": name, "alpha": beta},
+                         "geometry": {"coordinates": coords}})
+
     for name, mask in scenarios.items():
         row = {"scenario": name, **endpoint_connection(mask, start, goal)}
         if name.startswith("rover_") and row["connected"]:
             path = route(mask, np.ones(p.shape, dtype="float32"), start, goal, support)
             if path is None:
                 raise RuntimeError("V2 connectivity disagrees with A* route")
-            length = sum(support*np.hypot(b[0]-a[0], b[1]-a[1])
-                         for a, b in zip(path, path[1:]))
-            landing_danger_m = sum(
-                support*np.hypot(b[0]-a[0], b[1]-a[1]) *
-                (float(cls[a] == 3) + float(cls[b] == 3))/2
-                for a, b in zip(path, path[1:]))
-            def exposure(condition: np.ndarray) -> float:
-                return float(sum(
-                    support*np.hypot(b[0]-a[0], b[1]-a[1]) *
-                    (float(condition[a]) + float(condition[b]))/2
-                    for a, b in zip(path, path[1:])))
-            rr, cc = np.array(path).T
-            row.update(route_length_m=float(length),
-                       route_old_landing_danger_m=float(landing_danger_m),
-                       route_danger_without_crater_m=exposure(no_crater_class == 3),
-                       route_crater_hazard_m=exposure(crater > 0),
-                       route_slope_over_7p2_m=exposure(slope_v2 > 7.2),
-                       route_raw_rough_over_5m_m=exposure(raw_rough > 5),
-                       route_max_slope_deg=float(np.max(slope_v2[rr, cc])),
-                       route_max_micro_roughness_m=float(np.max(micro[rr, cc])))
-            coords = [[float((transform * (c+.5, r+.5))[0]),
-                       float((transform * (c+.5, r+.5))[1])] for r, c in path]
-            features.append({"properties": {"pair": "bridge", "policy": name, "alpha": 0},
-                             "geometry": {"coordinates": coords}})
-        rows.append(row)
+            row.update(describe_path(path, np.ones(p.shape, dtype="float32")))
+            add_feature(name, path, 0)
+            if name in ("rover_s20_r1", "rover_s20_r2"):
+                beta = float(config["slope_cost_beta"])
+                density = np.where(mask, slope_cost_density(slope_v2, 20, beta), 1)
+                row["route_cost_equivalent_m"] = describe_path(path, density)["route_cost_equivalent_m"]
+                rows.append(row)
+                weighted = route(mask, density, start, goal, support)
+                if weighted is None:
+                    raise RuntimeError("weighted route unexpectedly failed")
+                weighted_name = name + "_slope_weighted"
+                rows.append({"scenario": weighted_name, **endpoint_connection(mask, start, goal),
+                             **describe_path(weighted, density)})
+                add_feature(weighted_name, weighted, beta)
+            else:
+                rows.append(row)
+        else:
+            rows.append(row)
     # A diagnostic bridge may cross the old landing-danger class, but never
     # missing coverage or known gross errors. Its penalty is an analysis
     # preference, not a rover cost calibration or a globally minimal cut.
@@ -193,11 +286,29 @@ def run(config_path: Path) -> Path:
               "median_slope_deg": float(np.nanmedian(slope_v2[breach_cells[:, 0], breach_cells[:, 1]])),
               "median_raw_roughness_m": float(np.nanmedian(raw_rough[breach_cells[:, 0], breach_cells[:, 1]])),
               "median_micro_roughness_m": float(np.nanmedian(micro[breach_cells[:, 0], breach_cells[:, 1]])),
+              "max_slope_deg": float(np.nanmax(slope_v2[breach_cells[:, 0], breach_cells[:, 1]])),
+              "slope_over_15_pixels": int(np.count_nonzero(
+                  slope_v2[breach_cells[:, 0], breach_cells[:, 1]] > 15)),
+              "max_micro_roughness_m": float(np.nanmax(micro[breach_cells[:, 0], breach_cells[:, 1]])),
+              "min_micro_roughness_m": float(np.nanmin(micro[breach_cells[:, 0], breach_cells[:, 1]])),
+              "plane_variance_fraction": float(1 - np.nansum(
+                  micro[breach_cells[:, 0], breach_cells[:, 1]] ** 2) / np.nansum(
+                  raw_rough[breach_cells[:, 0], breach_cells[:, 1]] ** 2)),
               "crater_hazard_pixels": int(np.count_nonzero(crater[breach_cells[:, 0], breach_cells[:, 1]] > 0)),
               "danger_without_crater_pixels": int(np.count_nonzero(
                   no_crater_class[breach_cells[:, 0], breach_cells[:, 1]] == 3)),
               "penalty_multiplier": 1000,
               "interpretation": "high-penalty diagnostic, not a safe route or proven minimum cut"}
+    flat = valid_v2 & (slope_v2 < 5)
+    breach["flat_slope_micro_p10_m"] = float(np.percentile(micro[flat], 10))
+    breach["flat_slope_micro_p15_m"] = float(np.percentile(micro[flat], 15))
+    centre_x, north_y = transform * (breach["danger_col_min"] + .5,
+                                     breach["danger_row_min"] + .5)
+    _, south_y = transform * (breach["danger_col_max"] + .5,
+                              breach["danger_row_max"] + .5)
+    breach["native_inspection"] = write_native_breach_inspection(
+        out, ROOT / config["nac_map"], dem, dem_profile["transform"],
+        dem_profile["crs"], float(centre_x), float(south_y), float(north_y))
     diagnostic_raster = np.zeros(p.shape, dtype="uint8")
     for point in diagnostic_path:
         diagnostic_raster[point] = 2 if danger[point] else 1
@@ -230,9 +341,14 @@ def run(config_path: Path) -> Path:
               *(ROOT / route_config[key] for key in
                 ("probability", "deterministic_class", "gross_mask")),
               ROOT / config["dem"], ROOT / config["coverage_reason"],
-              ROOT / config["crater_hazard"])
-    hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-              for path in inputs}
+              ROOT / config["crater_hazard"], ROOT / config["nac_map"])
+    def file_hash(path: Path) -> str:
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        return digest.hexdigest()
+    hashes = {str(path.relative_to(ROOT)): file_hash(path) for path in inputs}
     (out / "run_manifest.json").write_text(json.dumps({
         "config": config, "bridge": bridge, "category_counts": counts,
         "breach_diagnostic": breach,
