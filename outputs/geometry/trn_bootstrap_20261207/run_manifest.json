@@ -6,6 +6,10 @@
     "map_product_id": "M1406988604LE",
     "observation_product_id": "M1406995626LE",
     "map_dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+    "alignment_transform": "outputs/formal_abc_20261203/C-production.9Rhd2s/alignment/control/run-transform.txt",
+    "moon_radius_m": 1737400,
+    "central_meridian_deg": 354.81,
+    "diagnostic_only": true,
     "output_dir": "outputs/geometry/trn_bootstrap_20261207",
     "seed": 20261207,
     "image_size_px": 768,
@@ -31,17 +35,41 @@
     0.06086994486653017,
     -0.10847654214183673
   ],
+  "mapprojection_seed_dem": "outputs/formal_abc_20261203/seed/mapprojection_seed.tif",
+  "observation_projection_seed_dem": "outputs/formal_abc_20261203/seed/mapprojection_seed.tif",
+  "B_to_C_offset_at_anchor_m": {
+    "east_m": 1.8534526191795881,
+    "north_m": -31.755736217060775,
+    "up_m": 2.427607548190281
+  },
   "cases": [
     {
       "matches_with_dem": 946,
       "status": "success",
       "inliers": 840,
+      "true_pose_diagnostic": {
+        "inlier_count": 840,
+        "true_pose_rmse_px": 2.7779177484821096,
+        "mean_du_px": 1.4834769947965927,
+        "mean_dv_px": -0.06193301115070181,
+        "spatial_bins": 62,
+        "bin_mean_vector_rms_px": 2.8619044557774997,
+        "spatial_bin_explained_residual_variance": 0.9079211833472481,
+        "vectors_csv": "same_dem_diagnostic_true_pose_vectors.csv",
+        "vectors_png": "same_dem_diagnostic_true_pose_vectors.png"
+      },
       "center_local_m": [
         -3.5107073100958535,
         -24.113114721144136,
         1797.6810969058909
       ],
+      "position_definition": "camera_optical_center_local_ENU",
+      "principal_ray_intercept_local_m": [
+        -2.7501321316238023,
+        -1.1053278777478504
+      ],
       "reprojection_rmse_px": 2.0539501572784276,
+      "spatially_thinned_inliers": 62,
       "attitude_prior_pose": {
         "status": "success",
         "center_local_m": [
@@ -49,10 +77,30 @@
           -17.37131016627075,
           1798.0989716792337
         ],
+        "principal_ray_intercept_local_m": [
+          -2.767451409725769,
+          -0.7991949904604034
+        ],
         "reprojection_rmse_px": 2.066688573007039,
         "horizontal_error_m": 17.539856210740158,
         "vertical_error_m": -1.9010283207662724,
         "attitude_error_deg": 0.5473035542978643
+      },
+      "attitude_prior_spatial_pose": {
+        "status": "success",
+        "center_local_m": [
+          -0.41728843937327253,
+          -3.485356325580414,
+          1800.7117434146617
+        ],
+        "principal_ray_intercept_local_m": [
+          -2.676169133098267,
+          -0.2231707936816032
+        ],
+        "reprojection_rmse_px": 2.4262019929218335,
+        "horizontal_error_m": 3.5102476205957305,
+        "vertical_error_m": 0.7117434146616688,
+        "attitude_error_deg": 0.18869400457321503
       },
       "attitude_locked_diagnostic": {
         "status": "success",
@@ -60,6 +108,10 @@
           -0.9350107914990557,
           -0.020563570052811175,
           1798.9889506981674
+        ],
+        "principal_ray_intercept_local_m": [
+          -2.846234675370286,
+          -0.03218076236021672
         ],
         "reprojection_rmse_px": 2.217720106792662,
         "horizontal_error_m": 0.9352368901155511,
@@ -76,12 +128,29 @@
       "matches_with_dem": 931,
       "status": "success",
       "inliers": 797,
+      "true_pose_diagnostic": {
+        "inlier_count": 797,
+        "true_pose_rmse_px": 2.621926259250572,
+        "mean_du_px": 1.0366471554333943,
+        "mean_dv_px": -0.2975707781945377,
+        "spatial_bins": 58,
+        "bin_mean_vector_rms_px": 2.541017646471591,
+        "spatial_bin_explained_residual_variance": 0.9144200822215952,
+        "vectors_csv": "correlated_truth_terrain_true_pose_vectors.csv",
+        "vectors_png": "correlated_truth_terrain_true_pose_vectors.png"
+      },
       "center_local_m": [
         -14.410044408081683,
         -28.968835399060314,
         1793.9066352764007
       ],
+      "position_definition": "camera_optical_center_local_ENU",
+      "principal_ray_intercept_local_m": [
+        -2.161836371422888,
+        -1.4512839734544514
+      ],
       "reprojection_rmse_px": 2.0029408133071334,
+      "spatially_thinned_inliers": 58,
       "attitude_prior_pose": {
         "status": "success",
         "center_local_m": [
@@ -89,10 +158,30 @@
           -19.83844537491488,
           1794.8768782136538
         ],
+        "principal_ray_intercept_local_m": [
+          -2.0712851119912923,
+          -1.1122655548462639
+        ],
         "reprojection_rmse_px": 2.0297413129532225,
         "horizontal_error_m": 21.907076303593048,
         "vertical_error_m": -5.123121786346246,
         "attitude_error_deg": 0.6522587033722913
+      },
+      "attitude_prior_spatial_pose": {
+        "status": "success",
+        "center_local_m": [
+          -1.2201337949717463,
+          -4.904696434275368,
+          1797.1527562919764
+        ],
+        "principal_ray_intercept_local_m": [
+          -1.7043586517542426,
+          -0.492832425005858
+        ],
+        "reprojection_rmse_px": 2.3934340974616055,
+        "horizontal_error_m": 5.054183770899676,
+        "vertical_error_m": -2.8472437080235977,
+        "attitude_error_deg": 0.1877428265377328
       },
       "attitude_locked_diagnostic": {
         "status": "success",
@@ -100,6 +189,10 @@
           -0.021015772836477264,
           -0.38293363555421195,
           1796.6283939680845
+        ],
+        "principal_ray_intercept_local_m": [
+          -1.929731830075411,
+          -0.3945355842763385
         ],
         "reprojection_rmse_px": 2.2415917320143866,
         "horizontal_error_m": 0.3835098850703596,
@@ -116,7 +209,8 @@
   "input_sha256": {
     "map_image": "745cb7ba608b9cc4bcfe75765e124a97478a47afebd9febd0f7481ea5bf91130",
     "observation_image": "179995ec6ddb6bdcb85844afee092116bc6300c653f7ed71b8274f4dc717fc63",
-    "map_dem": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4"
+    "map_dem": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "alignment_transform": "64d9d1f3cf1e4398faf1fcc811e8aebcdbb97165e08a98444c9e0e24cd6ae387"
   },
   "limits": "Two same-pair NAC images; simulated attitude prior, no measured IMU, descent image, independent illumination, absolute accuracy, or calibrated confidence interval"
 }

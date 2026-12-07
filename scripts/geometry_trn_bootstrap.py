@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -43,6 +44,98 @@ def select_anchor(dem: np.ndarray, transform) -> tuple[float, float, float]:
     row, col = np.unravel_index(np.argmax(clearance), clearance.shape)
     x, y = transform * (col + 0.5, row + 0.5)
     return float(x), float(y), float(clearance[row, col] * abs(transform.a))
+
+
+def alignment_offset_at_anchor(matrix: np.ndarray, x: float, y: float, z: float,
+                               radius: float, central_meridian_deg: float) -> dict:
+    """Apply the frozen ECEF B-to-C transform to one projected lunar point."""
+    latitude = y / radius
+    longitude = math.radians(central_meridian_deg) + x / radius
+    xyz = (radius + z) * np.array([math.cos(latitude) * math.cos(longitude),
+                                    math.cos(latitude) * math.sin(longitude), math.sin(latitude)])
+    aligned = matrix @ np.r_[xyz, 1.0]
+    aligned_radius = np.linalg.norm(aligned[:3])
+    aligned_latitude = math.asin(aligned[2] / aligned_radius)
+    aligned_longitude = math.atan2(aligned[1], aligned[0])
+    longitude_delta = math.atan2(math.sin(aligned_longitude - longitude),
+                                 math.cos(aligned_longitude - longitude))
+    return {"east_m": float(radius * longitude_delta),
+            "north_m": float(radius * (aligned_latitude - latitude)),
+            "up_m": float(aligned_radius - (radius + z))}
+
+
+def truth_residual_diagnostic(landmarks: np.ndarray, pixels: np.ndarray,
+                              indices: np.ndarray, camera: np.ndarray,
+                              height: float, frame: np.ndarray, output: Path) -> dict:
+    """Residual vectors at known pose; fit no pose parameters to this diagnostic."""
+    rotation = np.diag([1., -1., -1.])
+    rvec, _ = cv2.Rodrigues(rotation)
+    tvec = -rotation @ np.array([[0.], [0.], [height]])
+    expected, _ = cv2.projectPoints(landmarks[indices], rvec, tvec, camera,
+                                     np.zeros(5))
+    expected = expected.reshape(-1, 2)
+    observed = pixels[indices]
+    vectors = observed - expected
+    with output.with_suffix(".csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["landmark_east_local_m", "landmark_north_local_m",
+                         "expected_u_px", "expected_v_px", "observed_u_px",
+                         "observed_v_px", "du_px", "dv_px"])
+        for point, prediction, measurement, delta in zip(landmarks[indices], expected,
+                                                          observed, vectors):
+            writer.writerow([point[0], point[1], *prediction, *measurement, *delta])
+    image = cv2.cvtColor(frame, cv2.COLOR_GRAY2BGR)
+    for prediction, delta in zip(expected[::8], vectors[::8]):
+        start = tuple(np.rint(prediction).astype(int))
+        end = tuple(np.rint(prediction + 12 * delta).astype(int))
+        cv2.arrowedLine(image, start, end, (0, 255, 255), 1, tipLength=0.2)
+    cv2.imwrite(str(output.with_suffix(".png")), image)
+    # Spatially coherent bin means should not be mistaken for N independent noise.
+    bins = np.floor(observed / (frame.shape[0] / 8)).astype(int)
+    bins = np.clip(bins, 0, 7)
+    means = []
+    assigned = np.zeros_like(vectors)
+    for row in range(8):
+        for col in range(8):
+            inside = (bins[:, 1] == row) & (bins[:, 0] == col)
+            if inside.any():
+                cell_mean = vectors[inside].mean(axis=0)
+                means.append(cell_mean)
+                assigned[inside] = cell_mean
+    means = np.asarray(means)
+    global_mean = vectors.mean(axis=0)
+    total_variation = np.mean(np.sum((vectors - global_mean)**2, axis=1))
+    spatial_fraction = (float(np.mean(np.sum((assigned - global_mean)**2, axis=1)) /
+                              total_variation) if total_variation > 0 else 0.0)
+    return {"inlier_count": int(len(indices)),
+            "true_pose_rmse_px": float(np.sqrt(np.mean(np.sum(vectors**2, axis=1)))),
+            "mean_du_px": float(vectors[:, 0].mean()),
+            "mean_dv_px": float(vectors[:, 1].mean()),
+            "spatial_bins": int(len(means)),
+            "bin_mean_vector_rms_px": float(np.sqrt(np.mean(np.sum(means**2, axis=1)))),
+            "spatial_bin_explained_residual_variance": spatial_fraction,
+            "vectors_csv": output.with_suffix(".csv").name,
+            "vectors_png": output.with_suffix(".png").name}
+
+
+def spatially_thin(indices: np.ndarray, pixels: np.ndarray,
+                   image_size: int, grid: int = 8) -> np.ndarray:
+    """Keep the first RANSAC inlier in each fixed image cell."""
+    chosen, occupied = [], set()
+    for index in indices:
+        col, row = np.floor(pixels[index] * grid / image_size).astype(int)
+        cell = (int(np.clip(row, 0, grid - 1)), int(np.clip(col, 0, grid - 1)))
+        if cell not in occupied:
+            occupied.add(cell)
+            chosen.append(index)
+    return np.asarray(chosen, dtype=int)
+
+
+def principal_ray_ground_intercept(rotation: np.ndarray,
+                                    camera_center: np.ndarray) -> np.ndarray:
+    """Local z=0 intersection; separate from the camera optical center."""
+    direction = rotation.T @ np.array([0., 0., 1.])
+    return camera_center[:2] - camera_center[2] * direction[:2] / direction[2]
 
 
 def read_image_patch(path: Path, bounds, reference_crs):
@@ -110,7 +203,8 @@ def solve_pose(landmarks: np.ndarray, pixels: np.ndarray, camera: np.ndarray,
                reprojection_px: float, min_inliers: int, seed: int,
                attitude_prior: np.ndarray | None = None,
                attitude_sigma_deg: float = 0.1,
-               pixel_sigma_px: float = 2.0) -> dict:
+               pixel_sigma_px: float = 2.0,
+               truth_diagnostic: tuple[float, np.ndarray, Path] | None = None) -> dict:
     """Count every failed solve; free 6-DoF PnP is only the bootstrap diagnostic."""
     result = {"matches_with_dem": int(len(landmarks)), "status": "insufficient_matches"}
     if len(landmarks) < max(6, min_inliers):
@@ -129,6 +223,11 @@ def solve_pose(landmarks: np.ndarray, pixels: np.ndarray, camera: np.ndarray,
         result["status"] = "ransac_or_inliers_failed"
         return result
     indices = inliers.ravel()
+    if truth_diagnostic is not None:
+        truth_height, diagnostic_frame, diagnostic_path = truth_diagnostic
+        result["true_pose_diagnostic"] = truth_residual_diagnostic(
+            landmarks, pixels, indices, camera, truth_height,
+            diagnostic_frame, diagnostic_path)
     try:
         ok, rvec, tvec = cv2.solvePnP(landmarks[indices], pixels[indices], camera,
                                       np.zeros(5), rvec, tvec, True,
@@ -144,6 +243,8 @@ def solve_pose(landmarks: np.ndarray, pixels: np.ndarray, camera: np.ndarray,
     projected, _ = cv2.projectPoints(landmarks[indices], rvec, tvec, camera, np.zeros(5))
     residual = np.linalg.norm(projected.reshape(-1, 2) - pixels[indices], axis=1)
     result.update(status="success", center_local_m=center.tolist(),
+                  position_definition="camera_optical_center_local_ENU",
+                  principal_ray_intercept_local_m=principal_ray_ground_intercept(rotation, center).tolist(),
                   reprojection_rmse_px=float(np.sqrt(np.mean(residual**2))),
                   rotation_world_to_camera=rotation.tolist())
     if attitude_prior is not None:
@@ -151,33 +252,44 @@ def solve_pose(landmarks: np.ndarray, pixels: np.ndarray, camera: np.ndarray,
             raise ValueError("pixel and attitude prior sigmas must be positive")
         prior_radians = math.radians(attitude_sigma_deg)
 
-        def residuals(parameters):
+        def residuals(parameters, chosen):
             trial_rvec = parameters[:3].reshape(3, 1)
             trial_tvec = parameters[3:].reshape(3, 1)
-            image, _ = cv2.projectPoints(landmarks[indices], trial_rvec, trial_tvec,
+            image, _ = cv2.projectPoints(landmarks[chosen], trial_rvec, trial_tvec,
                                          camera, np.zeros(5))
-            image_error = (image.reshape(-1, 2) - pixels[indices]).ravel() / pixel_sigma_px
+            image_error = (image.reshape(-1, 2) - pixels[chosen]).ravel() / pixel_sigma_px
             trial_rotation, _ = cv2.Rodrigues(trial_rvec)
             difference, _ = cv2.Rodrigues(trial_rotation @ attitude_prior.T)
             return np.r_[image_error, difference.ravel() / prior_radians]
 
-        optimization = least_squares(residuals, np.r_[rvec.ravel(), tvec.ravel()],
-                                     max_nfev=80, method="lm")
-        if optimization.success:
-            prior_rvec = optimization.x[:3].reshape(3, 1)
-            prior_rotation, _ = cv2.Rodrigues(prior_rvec)
-            prior_tvec = optimization.x[3:].reshape(3, 1)
-            prior_center = (-prior_rotation.T @ prior_tvec).ravel()
-            prior_projection, _ = cv2.projectPoints(landmarks[indices], prior_rvec,
-                                                    prior_tvec, camera, np.zeros(5))
-            prior_error = np.linalg.norm(prior_projection.reshape(-1, 2) - pixels[indices], axis=1)
-            result["attitude_prior_pose"] = {
-                "status": "success", "center_local_m": prior_center.tolist(),
-                "reprojection_rmse_px": float(np.sqrt(np.mean(prior_error**2))),
-                "rotation_world_to_camera": prior_rotation.tolist(),
-            }
-        else:
-            result["attitude_prior_pose"] = {"status": "optimization_failed"}
+        image_size = int(round(2 * camera[0, 2] + 1))
+        sparse_indices = spatially_thin(indices, pixels, image_size)
+        result["spatially_thinned_inliers"] = int(len(sparse_indices))
+        for name, chosen in (("attitude_prior_pose", indices),
+                             ("attitude_prior_spatial_pose", sparse_indices)):
+            if len(chosen) < 6:
+                result[name] = {"status": "insufficient_spatial_inliers"}
+                continue
+            optimization = least_squares(lambda p: residuals(p, chosen),
+                                         np.r_[rvec.ravel(), tvec.ravel()],
+                                         max_nfev=80, method="lm")
+            if optimization.success:
+                prior_rvec = optimization.x[:3].reshape(3, 1)
+                prior_rotation, _ = cv2.Rodrigues(prior_rvec)
+                prior_tvec = optimization.x[3:].reshape(3, 1)
+                prior_center = (-prior_rotation.T @ prior_tvec).ravel()
+                prior_projection, _ = cv2.projectPoints(landmarks[chosen], prior_rvec,
+                                                        prior_tvec, camera, np.zeros(5))
+                prior_error = np.linalg.norm(prior_projection.reshape(-1, 2) - pixels[chosen], axis=1)
+                result[name] = {
+                    "status": "success", "center_local_m": prior_center.tolist(),
+                    "principal_ray_intercept_local_m": principal_ray_ground_intercept(
+                        prior_rotation, prior_center).tolist(),
+                    "reprojection_rmse_px": float(np.sqrt(np.mean(prior_error**2))),
+                    "rotation_world_to_camera": prior_rotation.tolist(),
+                }
+            else:
+                result[name] = {"status": "optimization_failed"}
         # A limiting diagnostic: attitude is held at the noisy prior and only
         # translation is fitted. This is not a claimed measured-IMU solution.
         fixed_rvec, _ = cv2.Rodrigues(attitude_prior)
@@ -193,6 +305,8 @@ def solve_pose(landmarks: np.ndarray, pixels: np.ndarray, camera: np.ndarray,
             fixed_pixel_error = fixed_residuals(fixed_fit.x).reshape(-1, 2)
             result["attitude_locked_diagnostic"] = {
                 "status": "success", "center_local_m": fixed_center.tolist(),
+                "principal_ray_intercept_local_m": principal_ray_ground_intercept(
+                    attitude_prior, fixed_center).tolist(),
                 "reprojection_rmse_px": float(np.sqrt(np.mean(np.sum(fixed_pixel_error**2, axis=1)))),
             }
         else:
@@ -202,6 +316,8 @@ def solve_pose(landmarks: np.ndarray, pixels: np.ndarray, camera: np.ndarray,
 
 def main(config_path: Path) -> Path:
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    if config.get("diagnostic_only") is not True:
+        raise ValueError("seed-projected B imagery with C DEM is diagnostic only")
     paths = {key: ROOT / config[key] for key in ("map_image", "observation_image", "map_dem")}
     output = ROOT / config["output_dir"]
     output.mkdir(parents=True, exist_ok=True)
@@ -209,6 +325,10 @@ def main(config_path: Path) -> Path:
         dem = dataset.read(1).astype(np.float32)
         transform, crs = dataset.transform, dataset.crs
     x0, y0, clearance = select_anchor(dem, transform)
+    with rasterio.open(paths["map_image"]) as dataset:
+        map_projection_dem = dataset.tags().get("DEM_FILE")
+    with rasterio.open(paths["observation_image"]) as dataset:
+        observation_projection_dem = dataset.tags().get("DEM_FILE")
     half = float(config["map_crop_halfwidth_m"])
     if clearance < half:
         raise ValueError(f"DEM clearance {clearance:.1f} m below crop halfwidth {half:.1f} m")
@@ -216,6 +336,13 @@ def main(config_path: Path) -> Path:
     left, _, left_transform = read_image_patch(paths["map_image"], bounds, crs)
     right, right_valid, right_transform = read_image_patch(paths["observation_image"], bounds, crs)
     z_ref = float(bilinear_dem(dem, transform, np.array([x0]), np.array([y0]))[0])
+    alignment_path = ROOT / config["alignment_transform"]
+    alignment = np.loadtxt(alignment_path)
+    if alignment.shape != (4, 4):
+        raise ValueError("alignment transform must be 4x4")
+    alignment_offset = alignment_offset_at_anchor(
+        alignment, x0, y0, z_ref, float(config["moon_radius_m"]),
+        float(config["central_meridian_deg"]))
     size = int(config["image_size_px"])
     height = float(config["height_above_map_m"])
     focal = (size / 2) / math.tan(math.radians(float(config["horizontal_fov_deg"])) / 2)
@@ -255,7 +382,8 @@ def main(config_path: Path) -> Path:
             config["max_features"], config["ratio_test"])
         result = solve_pose(landmarks, pixels, camera, config["ransac_reprojection_px"],
                             config["min_inliers"], config["seed"], attitude_prior,
-                            config["attitude_prior_sigma_deg"], config["pixel_sigma_px"])
+                            config["attitude_prior_sigma_deg"], config["pixel_sigma_px"],
+                            (height, frame, output / f"{label}_true_pose_vectors"))
         result.update(case=label, raw_ratio_matches=raw_matches,
                       frame_support_fraction=float(support.mean()))
         if result["status"] == "success":
@@ -265,7 +393,8 @@ def main(config_path: Path) -> Path:
             estimate = np.asarray(result.pop("rotation_world_to_camera"))
             cosine = np.clip((np.trace(estimate @ truth_rotation.T) - 1) / 2, -1, 1)
             result["attitude_error_deg"] = math.degrees(math.acos(cosine))
-            for key in ("attitude_prior_pose", "attitude_locked_diagnostic"):
+            for key in ("attitude_prior_pose", "attitude_prior_spatial_pose",
+                        "attitude_locked_diagnostic"):
                 prior = result.get(key, {})
                 if prior.get("status") != "success":
                     continue
@@ -281,8 +410,12 @@ def main(config_path: Path) -> Path:
                 "config": config, "anchor_easting_m": x0, "anchor_northing_m": y0,
                 "dem_clearance_m": clearance, "z_reference_m": z_ref,
                 "camera_focal_px": focal, "attitude_prior_noise_deg": prior_noise_deg.tolist(),
+                "mapprojection_seed_dem": map_projection_dem,
+                "observation_projection_seed_dem": observation_projection_dem,
+                "B_to_C_offset_at_anchor_m": alignment_offset,
                 "cases": rows,
-                "input_sha256": {key: sha256(path) for key, path in paths.items()},
+                "input_sha256": {**{key: sha256(path) for key, path in paths.items()},
+                                 "alignment_transform": sha256(alignment_path)},
                 "limits": "Two same-pair NAC images; simulated attitude prior, no measured IMU, descent image, independent illumination, absolute accuracy, or calibrated confidence interval"}
     (output / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return output
