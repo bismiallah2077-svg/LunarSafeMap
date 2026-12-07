@@ -14,8 +14,12 @@ import rasterio
 from osgeo import ogr
 from rasterio.enums import Resampling
 from rasterio.windows import from_bounds
+from scipy import ndimage
 
 from geometry_rover_v2 import ROOT
+from geometry_rover_v2 import slope_cost_density
+from geometry_rover_v2_sensitivity import neighborhood_connection
+from geometry_route_cost import route, components
 from geometry_safety_model import aggregate_dem
 
 
@@ -56,6 +60,46 @@ def _summary(values: list[float]) -> tuple[float, float]:
     return (float(np.percentile(valid, 95)), float(valid.max())) if valid.size else (float("nan"),)*2
 
 
+def solar_east_north_up(x: np.ndarray, y: np.ndarray, solar: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Approximate local Sun direction on the spherical lunar EQC map."""
+    radius = float(solar["moon_radius_m"])
+    lat = y/radius
+    lon = np.deg2rad(solar["central_meridian_deg"]) + x/radius
+    sublat = np.deg2rad(solar["subsolar_latitude_deg"])
+    delta = np.deg2rad(solar["subsolar_longitude_deg"]) - lon
+    east = np.cos(sublat)*np.sin(delta)
+    north = np.cos(lat)*np.sin(sublat) - np.sin(lat)*np.cos(sublat)*np.cos(delta)
+    up = np.sin(lat)*np.sin(sublat) + np.cos(lat)*np.cos(sublat)*np.cos(delta)
+    return east, north, up
+
+
+def cast_shadow_candidates(coords: list[tuple[float, float]], dem: np.ndarray,
+                           transform, solar: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Ray test against resolvable DEM relief; unknown if the ray leaves coverage."""
+    xy = np.asarray(coords, dtype=float)
+    east, north, up = solar_east_north_up(xy[:, 0], xy[:, 1], solar)
+    horizontal = np.hypot(east, north)
+    ue, un = east/horizontal, north/horizontal
+    elevation = np.arctan2(up, horizontal)
+    distances = np.arange(solar["trace_step_m"], solar["max_trace_m"]+1,
+                          solar["trace_step_m"], dtype=float)
+    x = xy[:, 0, None] + ue[:, None]*distances
+    y = xy[:, 1, None] + un[:, None]*distances
+    inverse = ~transform
+    col, row = inverse * (x, y)
+    base_col, base_row = inverse * (xy[:, 0], xy[:, 1])
+    base = ndimage.map_coordinates(dem, [base_row, base_col], order=1,
+                                   mode="constant", cval=np.nan)
+    terrain = ndimage.map_coordinates(dem, [row, col], order=1,
+                                      mode="constant", cval=np.nan)
+    # The spherical surface falls below the local tangent by d^2/(2R).
+    ray_height = base[:, None] + distances*np.tan(elevation[:, None])
+    obstacle = terrain - distances**2/(2*solar["moon_radius_m"]) > ray_height + 0.5
+    shadow = np.any(obstacle, axis=1)
+    unknown = ~shadow & (~np.isfinite(base) | np.any(~np.isfinite(terrain), axis=1))
+    return shadow, unknown, np.degrees(elevation)
+
+
 def run(config_path: Path) -> Path:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     out = ROOT / config["output_dir"]
@@ -67,6 +111,8 @@ def run(config_path: Path) -> Path:
     coarse, coarse_valid, coarse_pixel = aggregate_dem(
         dem, dem_valid, native_pixel, 20)
     coarse_transform = native_transform * rasterio.Affine.scale(5)
+    eroded_coverage = ndimage.binary_erosion(
+        coarse_valid, structure=np.ones((3, 3), dtype=bool), iterations=1)
     dataset = ogr.Open(str(ROOT / config["routes"]))
     if dataset is None:
         raise ValueError("cannot open route GeoPackage")
@@ -98,6 +144,8 @@ def run(config_path: Path) -> Path:
         point_rows, segment_rows = [], []
         for policy in config["policies"]:
             coords = routes[policy]
+            cast_shadow, sun_unknown, sun_elevation = cast_shadow_candidates(
+                coords, dem, native_transform, config["solar_geometry"])
             distance = 0.0
             samples = list(image.sample(coords, masked=True))
             for i, (x, y) in enumerate(coords):
@@ -118,6 +166,9 @@ def run(config_path: Path) -> Path:
                                    "pitch_4m_deg": pitch4, "cross_4m_deg": cross4,
                                    "pitch_20m_deg": pitch20, "cross_20m_deg": cross20,
                                    "nac_dn": dn, "low_dn_candidate": bool(np.isfinite(dn) and dn <= low_dn)})
+                point_rows[-1].update(terrain_cast_shadow_candidate=bool(cast_shadow[i]),
+                                      illumination_unknown=bool(sun_unknown[i]),
+                                      sun_elevation_deg=float(sun_elevation[i]))
 
             sections = sorted({r["segment"] for r in point_rows if r["policy"] == policy})
             for segment in sections:
@@ -139,6 +190,9 @@ def run(config_path: Path) -> Path:
                                      "slope_20m_gradient_valid_fraction": len(valid_slope20)/len(chunk),
                                      "nac_valid_fraction": len(valid_image)/len(chunk),
                                      "low_dn_candidate_fraction": sum(r["low_dn_candidate"] for r in chunk)/max(len(valid_image),1),
+                                     "low_dn_and_cast_shadow_vertices": sum(r["low_dn_candidate"] and r["terrain_cast_shadow_candidate"] for r in chunk),
+                                     "low_dn_and_model_lit_vertices": sum(r["low_dn_candidate"] and not r["terrain_cast_shadow_candidate"] and not r["illumination_unknown"] for r in chunk),
+                                     "illumination_unknown_fraction": sum(r["illumination_unknown"] for r in chunk)/len(chunk),
                                      "rock_below_3m": "unresolved_at_1m_GSD",
                                      "vehicle_clearance": "unassessed_no_vehicle_model"})
 
@@ -148,20 +202,72 @@ def run(config_path: Path) -> Path:
         for policy in config["policies"]:
             candidates = [r for r in segment_rows if r["policy"] == policy]
             for field in ("cross_4m_abs_p95_deg", "pitch_4m_abs_p95_deg",
-                          "low_dn_candidate_fraction"):
-                ranked = sorted(candidates, key=lambda r: (-np.nan_to_num(r[field], nan=-1), r["segment"]))
+                          "low_dn_candidate_fraction", "slope_20m_gradient_valid_fraction"):
+                ranked = sorted(candidates, key=lambda r: (
+                    np.nan_to_num(r[field], nan=2) if field == "slope_20m_gradient_valid_fraction"
+                    else -np.nan_to_num(r[field], nan=-1), r["segment"]))
                 pick = next((r for r in ranked if r not in selected), None)
                 if pick is not None:
                     selected.append(pick)
         _write_csv(out / "review_queue.csv", selected)
         _contact_sheet(image, routes, selected, point_rows, out / "review_contact_sheet.png")
 
-    inputs = [config_path, *(ROOT / config[key] for key in ("routes", "dem_4m", "nac_image"))]
+    edge_rows = []
+    mask_inputs = []
+    slope_path = ROOT / config["v2_mask_dir"] / "slope_deg.tif"
+    with rasterio.open(slope_path) as ds:
+        slope20 = ds.read(1)
+    for policy in config["policies"]:
+        base_name = policy.removesuffix("_slope_weighted")
+        mask_path = ROOT / config["v2_mask_dir"] / f"mask_{base_name}.tif"
+        mask_inputs.append(mask_path)
+        with rasterio.open(mask_path) as ds:
+            base = ds.read(1) == 1
+        tested = base & eroded_coverage
+        start = rasterio.transform.rowcol(coarse_transform, *routes[policy][0])
+        goal = rasterio.transform.rowcol(coarse_transform, *routes[policy][-1])
+        labels, _ = components(tested)
+        fixed_connected = bool(labels[start] and labels[start] == labels[goal])
+        near = neighborhood_connection(tested, start, goal, radius_pixels=2)
+        if not near["near_connected"]:
+            length = float("nan")
+            comparison_length = float("nan")
+        else:
+            a = (near["start_snap_row"], near["start_snap_col"])
+            b = (near["goal_snap_row"], near["goal_snap_col"])
+            density = np.where(tested, slope_cost_density(slope20, 20, 3), 1)
+            path = route(tested, density, a, b, coarse_pixel)
+            if path is None:
+                raise RuntimeError("eroded coverage labels disagree with route")
+            length = sum(coarse_pixel * math.dist(u, v) for u, v in zip(path, path[1:]))
+            baseline_density = np.where(base, slope_cost_density(slope20, 20, 3), 1)
+            comparison_path = route(base, baseline_density, a, b, coarse_pixel)
+            if comparison_path is None:
+                raise RuntimeError("original mask has no route for snapped anchors")
+            comparison_length = sum(coarse_pixel * math.dist(u, v)
+                                    for u, v in zip(comparison_path, comparison_path[1:]))
+        baseline_length = sum(math.dist(u, v) for u, v in
+                              zip(routes[policy], routes[policy][1:]))
+        edge_rows.append({"policy": policy, "baseline_length_m": baseline_length,
+                          "baseline_same_anchors_length_m": comparison_length,
+                          "eroded_length_m": length,
+                          "eroded_added_length_m": length-comparison_length,
+                          "baseline_passable_pixels": int(base.sum()),
+                          "eroded_passable_pixels": int(tested.sum()),
+                          "fixed_endpoints_connected": fixed_connected,
+                          "near_endpoints_connected": near["near_connected"],
+                          "start_snap_m": near["start_snap_pixels"]*coarse_pixel if near["near_connected"] else None,
+                          "goal_snap_m": near["goal_snap_pixels"]*coarse_pixel if near["near_connected"] else None})
+    _write_csv(out / "edge_erosion.csv", edge_rows)
+
+    inputs = [config_path, *(ROOT / config[key] for key in ("routes", "dem_4m", "nac_image")),
+              slope_path, *mask_inputs]
     (out / "run_manifest.json").write_text(json.dumps({
         "config": config, "low_dn_threshold": low_dn,
         "low_dn_reference_pixels": int(valid_dn.size),
         "route_vertices": len(point_rows), "segment_count": len(segment_rows),
         "selected_review_segments": len(selected),
+        "edge_erosion_pixels": int(coarse_valid.sum()-eroded_coverage.sum()),
         "input_sha256": {str(path.relative_to(ROOT)): _hash(path) for path in inputs},
         "limits": "Low DN is a shadow candidate, not confirmed shadow; no rock or clearance certification"
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -179,7 +285,7 @@ def _contact_sheet(image, routes: dict, selected: list[dict], points: list[dict]
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(2, 3, figsize=(12, 9))
+    fig, axes = plt.subplots(2, 4, figsize=(16, 9))
     for axis, item in zip(axes.flat, selected):
         chunk = [p for p in points if p["policy"] == item["policy"] and p["segment"] == item["segment"]]
         x = float(np.mean([p["easting_m"] for p in chunk]))

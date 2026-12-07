@@ -2,9 +2,19 @@
   "routes": "outputs/formal_abc_20261203/route.C20m.v2/routes.gpkg",
   "dem_4m": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
   "nac_image": "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
+  "v2_mask_dir": "outputs/formal_abc_20261203/route.C20m.v2",
   "policies": ["rover_s20_r1_slope_weighted", "rover_s20_r2_slope_weighted"],
   "segment_length_m": 200,
   "low_dn_quantile": 10,
   "overview_stride": 32,
+  "solar_geometry": {
+    "source": "ISIS campt on M1406988604LE_cal.cub sample=1200 line=10000",
+    "subsolar_longitude_deg": 42.723350241864,
+    "subsolar_latitude_deg": -0.068215627034148,
+    "central_meridian_deg": 354.81,
+    "moon_radius_m": 1737400,
+    "max_trace_m": 1000,
+    "trace_step_m": 4
+  },
   "output_dir": "outputs/formal_abc_20261203/route.C20m.v2/route_audit"
 }

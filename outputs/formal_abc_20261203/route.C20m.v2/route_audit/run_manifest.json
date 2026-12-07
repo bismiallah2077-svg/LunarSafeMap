@@ -3,6 +3,7 @@
     "routes": "outputs/formal_abc_20261203/route.C20m.v2/routes.gpkg",
     "dem_4m": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
     "nac_image": "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
+    "v2_mask_dir": "outputs/formal_abc_20261203/route.C20m.v2",
     "policies": [
       "rover_s20_r1_slope_weighted",
       "rover_s20_r2_slope_weighted"
@@ -10,18 +11,31 @@
     "segment_length_m": 200,
     "low_dn_quantile": 10,
     "overview_stride": 32,
+    "solar_geometry": {
+      "source": "ISIS campt on M1406988604LE_cal.cub sample=1200 line=10000",
+      "subsolar_longitude_deg": 42.723350241864,
+      "subsolar_latitude_deg": -0.068215627034148,
+      "central_meridian_deg": 354.81,
+      "moon_radius_m": 1737400,
+      "max_trace_m": 1000,
+      "trace_step_m": 4
+    },
     "output_dir": "outputs/formal_abc_20261203/route.C20m.v2/route_audit"
   },
   "low_dn_threshold": 0.023787833750247955,
   "low_dn_reference_pixels": 187656,
   "route_vertices": 1820,
   "segment_count": 205,
-  "selected_review_segments": 6,
+  "selected_review_segments": 8,
+  "edge_erosion_pixels": 6108,
   "input_sha256": {
-    "configs/geometry_rover_route_audit.json": "7a33a1e121a96bee6ac0036b6be567d8b0b4bebff3b1fafab5a65c4f85a246ff",
+    "configs/geometry_rover_route_audit.json": "077c7877ede6416b10dc61c8a7b89f0f862ba387360a084eda64eec2f2ec462c",
     "outputs/formal_abc_20261203/route.C20m.v2/routes.gpkg": "ea5ab551dc49821a20e2051e6ad4de0e4ace765bcd6428a568a4467c8494d83a",
     "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
-    "outputs/formal_abc_20261203/B/mapproject/left_map.tif": "745cb7ba608b9cc4bcfe75765e124a97478a47afebd9febd0f7481ea5bf91130"
+    "outputs/formal_abc_20261203/B/mapproject/left_map.tif": "745cb7ba608b9cc4bcfe75765e124a97478a47afebd9febd0f7481ea5bf91130",
+    "outputs/formal_abc_20261203/route.C20m.v2/slope_deg.tif": "95a05c9432b7674562e2434fdd9e23054ef360c3be28ea37aba9339346206b19",
+    "outputs/formal_abc_20261203/route.C20m.v2/mask_rover_s20_r1.tif": "29fcae23109eaa44b63e3f4b982e61ab47e114d8d76ede732248d747563f6880",
+    "outputs/formal_abc_20261203/route.C20m.v2/mask_rover_s20_r2.tif": "a811ea889a786d336f81df138bd84a99d5b809c6e21db47cea7d6596a27fb96f"
   },
   "limits": "Low DN is a shadow candidate, not confirmed shadow; no rock or clearance certification"
 }

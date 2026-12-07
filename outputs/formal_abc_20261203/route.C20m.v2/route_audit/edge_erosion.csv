@@ -1,0 +1,3 @@
+policy,baseline_length_m,baseline_same_anchors_length_m,eroded_length_m,eroded_added_length_m,baseline_passable_pixels,eroded_passable_pixels,fixed_endpoints_connected,near_endpoints_connected,start_snap_m,goal_snap_m
+rover_s20_r1_slope_weighted,22759.007204258876,22739.007204258876,22739.007204258876,0.0,273721,269975,False,True,0.0,20.0
+rover_s20_r2_slope_weighted,18157.34198184517,18149.05771059771,19337.686860699232,1188.629150101522,393978,388970,False,True,0.0,20.0
