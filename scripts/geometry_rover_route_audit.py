@@ -146,6 +146,9 @@ def run(config_path: Path) -> Path:
             coords = routes[policy]
             cast_shadow, sun_unknown, sun_elevation = cast_shadow_candidates(
                 coords, dem, native_transform, config["solar_geometry"])
+            solar_e, solar_n, solar_u = solar_east_north_up(
+                np.asarray([p[0] for p in coords]), np.asarray([p[1] for p in coords]),
+                config["solar_geometry"])
             distance = 0.0
             samples = list(image.sample(coords, masked=True))
             for i, (x, y) in enumerate(coords):
@@ -154,6 +157,10 @@ def run(config_path: Path) -> Path:
                 before, after = coords[max(i-1, 0)], coords[min(i+1, len(coords)-1)]
                 tangent_e, tangent_n = after[0]-before[0], after[1]-before[1]
                 four = local_gradient(dem, native_transform, x, y)
+                gx, gy = four
+                cos_incidence = ((-gx*solar_e[i] - gy*solar_n[i] + solar_u[i]) /
+                                 math.sqrt(1+gx*gx+gy*gy))
+                cosine_ratio = cos_incidence/solar_u[i]
                 twenty = local_gradient(coarse, coarse_transform, x, y)
                 pitch4, cross4 = directional_slopes(*four, tangent_e, tangent_n)
                 pitch20, cross20 = directional_slopes(*twenty, tangent_e, tangent_n)
@@ -168,7 +175,8 @@ def run(config_path: Path) -> Path:
                                    "nac_dn": dn, "low_dn_candidate": bool(np.isfinite(dn) and dn <= low_dn)})
                 point_rows[-1].update(terrain_cast_shadow_candidate=bool(cast_shadow[i]),
                                       illumination_unknown=bool(sun_unknown[i]),
-                                      sun_elevation_deg=float(sun_elevation[i]))
+                                      sun_elevation_deg=float(sun_elevation[i]),
+                                      incidence_cosine_ratio_to_flat=float(cosine_ratio))
 
             sections = sorted({r["segment"] for r in point_rows if r["policy"] == policy})
             for segment in sections:
@@ -180,6 +188,8 @@ def run(config_path: Path) -> Path:
                 valid_image = [r for r in chunk if np.isfinite(r["nac_dn"])]
                 valid_slope20 = [r for r in chunk if np.isfinite(r["pitch_20m_deg"])
                                  and np.isfinite(r["cross_20m_deg"])]
+                cosine = [r["incidence_cosine_ratio_to_flat"] for r in chunk
+                          if np.isfinite(r["incidence_cosine_ratio_to_flat"])]
                 segment_rows.append({"policy": policy, "segment": segment,
                                      "start_m": min(r["chainage_m"] for r in chunk),
                                      "end_m": max(r["chainage_m"] for r in chunk),
@@ -193,6 +203,7 @@ def run(config_path: Path) -> Path:
                                      "low_dn_and_cast_shadow_vertices": sum(r["low_dn_candidate"] and r["terrain_cast_shadow_candidate"] for r in chunk),
                                      "low_dn_and_model_lit_vertices": sum(r["low_dn_candidate"] and not r["terrain_cast_shadow_candidate"] and not r["illumination_unknown"] for r in chunk),
                                      "illumination_unknown_fraction": sum(r["illumination_unknown"] for r in chunk)/len(chunk),
+                                     "incidence_cosine_ratio_median": float(np.median(cosine)) if cosine else float("nan"),
                                      "rock_below_3m": "unresolved_at_1m_GSD",
                                      "vehicle_clearance": "unassessed_no_vehicle_model"})
 

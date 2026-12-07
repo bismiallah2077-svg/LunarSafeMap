@@ -7,6 +7,7 @@ from affine import Affine
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from geometry_rover_route_audit import directional_slopes, local_gradient, solar_east_north_up
+from geometry_safety_model import terrain_metrics
 
 
 def test_directional_slopes_rotate_with_route_heading():
@@ -37,3 +38,13 @@ def test_solar_vector_points_east_for_eastern_subsolar_meridian():
     assert e[0] == pytest.approx(1)
     assert n[0] == pytest.approx(0)
     assert u[0] == pytest.approx(0, abs=1e-12)
+
+
+def test_nearest_fill_halves_edge_normal_gradient_in_simple_planar_case():
+    row, col = np.indices((7, 7))
+    z = col.astype(float)
+    valid = col < 5
+    slope, _, good = terrain_metrics(z, valid, 1, 3)
+    assert good[3, 4]
+    assert slope[3, 4] == pytest.approx(np.degrees(np.arctan(0.5)))
+    assert np.degrees(np.arctan(1.0)) == pytest.approx(45)
