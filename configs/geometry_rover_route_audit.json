@@ -1,0 +1,10 @@
+{
+  "routes": "outputs/formal_abc_20261203/route.C20m.v2/routes.gpkg",
+  "dem_4m": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+  "nac_image": "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
+  "policies": ["rover_s20_r1_slope_weighted", "rover_s20_r2_slope_weighted"],
+  "segment_length_m": 200,
+  "low_dn_quantile": 10,
+  "overview_stride": 32,
+  "output_dir": "outputs/formal_abc_20261203/route.C20m.v2/route_audit"
+}

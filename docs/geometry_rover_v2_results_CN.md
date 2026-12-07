@@ -7,6 +7,8 @@
 两端平面直线距约 16.73 km。
 固定有效域的八组旧 AHP 因子消融与 12 组原生网格水平定位压力测试，
 见 [敏感性补充报告](geometry_rover_v2_sensitivity_CN.md)。
+坡度加权线路的 4 m 纵坡／侧坡和 1 m NAC 低 DN 分段证据见
+[路线复核报告](geometry_rover_route_audit_results_CN.md)。
 
 ## 方法与边界
 
