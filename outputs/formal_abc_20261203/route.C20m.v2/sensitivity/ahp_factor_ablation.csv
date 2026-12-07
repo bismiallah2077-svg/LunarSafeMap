@@ -1,0 +1,9 @@
+detrend,relax_slope_ramp_to_20,remove_crater,pixels,components,start_component,goal_component,connected,newly_passable_vs_baseline,lost_vs_baseline
+False,False,False,302956,816,180,514,False,0,0
+False,False,True,321591,759,1,482,False,18635,0
+False,True,False,361857,503,30,299,False,58901,0
+False,True,True,384594,387,1,212,False,81638,0
+True,False,False,400918,243,1,1,True,97962,0
+True,False,True,430008,51,1,1,True,127052,0
+True,True,False,415348,157,1,1,True,112392,0
+True,True,True,430954,35,1,1,True,127998,0

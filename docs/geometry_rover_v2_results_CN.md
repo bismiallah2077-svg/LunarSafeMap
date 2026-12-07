@@ -5,6 +5,8 @@
 `(1363,166) → (2161,417)`。代码、配置分别为
 `scripts/geometry_rover_v2.py`、`configs/geometry_rover_v2.json`。
 两端平面直线距约 16.73 km。
+固定有效域的八组旧 AHP 因子消融与 12 组原生网格水平定位压力测试，
+见 [敏感性补充报告](geometry_rover_v2_sensitivity_CN.md)。
 
 ## 方法与边界
 

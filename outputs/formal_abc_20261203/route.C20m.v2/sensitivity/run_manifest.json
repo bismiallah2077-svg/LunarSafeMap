@@ -1,0 +1,65 @@
+{
+  "config": {
+    "v2_config": "configs/geometry_rover_v2.json",
+    "output_dir": "outputs/formal_abc_20261203/route.C20m.v2/sensitivity",
+    "magnitudes_m": [
+      2.0,
+      4.3,
+      16.4
+    ],
+    "azimuths_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "slope_limit_deg": 20,
+    "micro_roughness_limits_m": [
+      1,
+      2
+    ],
+    "gross_halo_pixels": 1
+  },
+  "bridge": [
+    [
+      1363,
+      166
+    ],
+    [
+      2161,
+      417
+    ]
+  ],
+  "fixed_common_ahp_pixels": 431960,
+  "fixed_quality_halo_pixels": 146,
+  "summary": {
+    "1": {
+      "connected_trials": 7,
+      "trial_count": 12,
+      "near_connected_trials": 12,
+      "baseline": {
+        "route_length_m": 21931.55554421826,
+        "route_slope_over_15_m": 6326.173157302039
+      }
+    },
+    "2": {
+      "connected_trials": 7,
+      "trial_count": 12,
+      "near_connected_trials": 12,
+      "baseline": {
+        "route_length_m": 18039.352083112823,
+        "route_slope_over_15_m": 3637.7669529663713
+      }
+    }
+  },
+  "input_sha256": {
+    "configs/geometry_rover_v2_sensitivity.json": "50813aff33fafe77a7eda1fd815c1ee6070423da7070754386ac61c3970bf356",
+    "configs/geometry_rover_v2.json": "188de92a2de24b7a3e08d65d57d48e15dda380594a49b60e35283f05d1b786ef",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "outputs/week7/hazard_crater.tif": "5da1780bd3706ec3f876c90eda0992a18fb204213d60ffd8854a3ab9de18a853",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif": "d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/deterministic_class.tif": "15443f3c8bdee4e79a7b3e318aa6455bce0cfdb472576ab947edd36fa8a7e311",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/known_gross_error_mask.tif": "5e1bd057d4dc126cdaf1cf35f2e4b899f600bc661205b1df2663403e6d8bd953"
+  },
+  "interpretation": "Discrete deterministic position stress, not a route-success probability"
+}

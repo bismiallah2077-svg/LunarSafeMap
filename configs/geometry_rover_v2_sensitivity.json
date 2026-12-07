@@ -1,0 +1,9 @@
+{
+  "v2_config": "configs/geometry_rover_v2.json",
+  "output_dir": "outputs/formal_abc_20261203/route.C20m.v2/sensitivity",
+  "magnitudes_m": [2.0, 4.3, 16.4],
+  "azimuths_deg": [0, 90, 180, 270],
+  "slope_limit_deg": 20,
+  "micro_roughness_limits_m": [1, 2],
+  "gross_halo_pixels": 1
+}
