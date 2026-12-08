@@ -4,6 +4,8 @@
 后续输入审计发现正射底图与 C DEM 的坐标链不一致；本页首帧
 误差数字只作为诊断，不能进入 95% 区间标定。详见
 [TRN 输入与残差审计](geometry_trn_input_audit_CN.md)。
+同源 C 框架正射重制后的成对结果见
+[C 正射复核](geometry_trn_c_ortho_audit_CN.md)。
 按[下降 TRN 协议](geometry_rover_audit_trn_protocol_CN.md)，
 以 BA 后左景 `M1406988604LE` 正射影像提取 SIFT 地标，
 在 C 分支 4 m DEM 上赋予三维坐标；右景 `M1406995626LE`
