@@ -1,0 +1,72 @@
+{
+  "label": "descriptive_c_ortho_terrain_association_not_causal",
+  "valid_matches": 3198,
+  "dem_pixel_m": 4.0,
+  "terrain_fields": [
+    "elevation_m",
+    "east_gradient",
+    "north_gradient",
+    "slope_deg"
+  ],
+  "correlations": {
+    "du": {
+      "z": {
+        "global_spearman": 0.08307203222548698,
+        "within_8x8_cell_pearson": -0.11069603565856372
+      },
+      "gx": {
+        "global_spearman": 0.1099194567316135,
+        "within_8x8_cell_pearson": 0.07458130101147024
+      },
+      "gy": {
+        "global_spearman": 0.8661750447756453,
+        "within_8x8_cell_pearson": 0.4504521871108467
+      },
+      "slope": {
+        "global_spearman": 0.21387298898045715,
+        "within_8x8_cell_pearson": 0.028577181175010596
+      }
+    },
+    "dv": {
+      "z": {
+        "global_spearman": -0.23222123121592095,
+        "within_8x8_cell_pearson": -0.02175811154567206
+      },
+      "gx": {
+        "global_spearman": -0.04650406291213203,
+        "within_8x8_cell_pearson": 0.0006965938634103141
+      },
+      "gy": {
+        "global_spearman": -0.2984147159042695,
+        "within_8x8_cell_pearson": -0.05717718673625399
+      },
+      "slope": {
+        "global_spearman": -0.1116692057903343,
+        "within_8x8_cell_pearson": -0.019082572113167433
+      }
+    }
+  },
+  "west_east_four_strip_holdout": {
+    "du": {
+      "position_only_r2": 0.20101961592613027,
+      "position_plus_terrain_r2": 0.7569670252922654
+    },
+    "dv": {
+      "position_only_r2": 0.07108914100925035,
+      "position_plus_terrain_r2": 0.08205163027338458
+    }
+  },
+  "north_south_four_strip_holdout": {
+    "du": {
+      "position_only_r2": -1.6114219097001183,
+      "position_plus_terrain_r2": 0.560141014391818
+    },
+    "dv": {
+      "position_only_r2": 0.06397183022906805,
+      "position_plus_terrain_r2": -0.16327804069440832
+    }
+  },
+  "match_csv_sha256": "baa30fca6d260ac5931e49d503591f9f20ad8e87f87e03eb98fac8c1ba15b559",
+  "dem_sha256": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+  "limits": "Same stereo pair and spatially correlated features; no independent accuracy or causal attribution"
+}
