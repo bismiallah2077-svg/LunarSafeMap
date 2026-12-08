@@ -1,0 +1,18 @@
+{
+  "config": "configs/geometry_trn_c_ortho_audit.json",
+  "raw_ratio_matches": 3213,
+  "matches_with_dem": 3213,
+  "retained_matches": 3198,
+  "fixed_filter": "abs(du)<=8 px and abs(dv)<=8 px; no fitted transform",
+  "median_du_px": 1.63165283203125,
+  "median_dv_px": -0.302337646484375,
+  "vector_rmse_px": 2.9734030038310815,
+  "vector_p95_px": 6.1247209212949185,
+  "occupied_8x8_cells": 64,
+  "spatial_cell_explained_centered_variance": 0.811034026961242,
+  "sha256": {
+    "left": "12a52bde6964849e4cbce4424274e576af74da83f828ed902740bdf97cf648b2",
+    "right": "c9f0abdda668e31286828de92567ffe1874b59f6aef621375ecaf534c1bddcb8"
+  },
+  "scope": "same C grid, same stereo pair; descriptive displacement, not independent localization accuracy"
+}

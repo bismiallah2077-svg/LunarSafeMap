@@ -406,7 +406,10 @@ def main(config_path: Path) -> Path:
                     cosine = np.clip((np.trace(prior_rotation_est @ truth_rotation.T) - 1) / 2, -1, 1)
                     prior["attitude_error_deg"] = math.degrees(math.acos(cosine))
         rows.append(result)
-    manifest = {"label": "synthetic_cross_camera_bootstrap_not_independent_accuracy",
+    same_image = paths["map_image"].resolve() == paths["observation_image"].resolve()
+    manifest = {"label": ("synthetic_same_image_fixture" if same_image else
+                           "synthetic_cross_camera_bootstrap_not_independent_accuracy"),
+                "source_relation": ("same_image" if same_image else "same_stereo_pair"),
                 "config": config, "anchor_easting_m": x0, "anchor_northing_m": y0,
                 "dem_clearance_m": clearance, "z_reference_m": z_ref,
                 "camera_focal_px": focal, "attitude_prior_noise_deg": prior_noise_deg.tolist(),
