@@ -10,9 +10,9 @@
 
 | 汇总 | 数量 |
 |---|---|
-| `scripts/` 下脚本 | 45（截至第 6 周推送的 `16690df`）+ 第 7 周新增 2 |
-| `tests/` 下测试 | 4 |
-| `configs/` 下配置 | 3 |
+| `scripts/` 下脚本 | 93（截至 2026-12-09 的 `062b51c`） |
+| `tests/` 下测试 | 17 |
+| `configs/` 下配置 | 26 |
 
 ---
 
@@ -208,3 +208,58 @@ python tests/test_script_index.py
 - `geometry_safety_propagation.json` defines the explicitly preliminary `P_current_nac` 20/60 m propagation run; it is not a formal A/B/C comparison.
 - See [the experiment protocol](geometry_protocol_CN.md).
 - See [the geometry-to-safety propagation report](geometry_safety_propagation_CN.md).
+
+## 正式几何、安全传播与路线追加索引
+
+本节补齐后续实验的可执行入口。A/B/C 的正式安全图是路线与 TRN 的共同地图基准；路线文件描述着陆后巡视走廊，TRN 文件描述着陆末端相对于该地图的位置。阶段证据见[定位实验总结](geometry_trn_stage_synthesis_CN.md)。
+
+| 文件 | 作用 |
+|---|---|
+| `scripts/audit_stereo_native_quality.py` | 在立体原生网格审计交会误差与粗差掩膜 |
+| `scripts/formal_a_aligned_diagnostic.py` | 冻结 LOLA 基准下分离 A/B 刚体差异与地形变化 |
+| `scripts/prepare_mapprojection_seed.py` | 生成并检查正式立体投影种子 DEM |
+| `scripts/run_formal_safety_chain.py` | 执行正式 A/B/C 安全传播链 |
+| `scripts/verify_formal_safety_chain.py` | 核查正式产物、参数和哈希 |
+| `tests/test_formal_abc_geometry.py` | 正式立体命令与数据契约测试 |
+| `tests/test_prepare_mapprojection_seed.py` | 投影种子处理测试 |
+| `configs/formal_abc_geometry.json` | 正式 A/B/C 几何实验配置 |
+| `scripts/geometry_route_cost.py` | C20m 保守走廊与代价图实验 |
+| `scripts/geometry_rover_v2.py` | 巡视器 V2 去趋势地形与通行掩膜 |
+| `scripts/geometry_rover_v2_sensitivity.py` | V2 阈值、障碍与坡度加权路线敏感性 |
+| `scripts/geometry_rover_route_audit.py` | 路线分段的 4 m 地形与影像审计 |
+| `tests/test_geometry_route_cost.py` | 路线代价与图搜索测试 |
+| `tests/test_geometry_rover_v2.py` | V2 通行掩膜与地形指标测试 |
+| `tests/test_geometry_rover_v2_sensitivity.py` | V2 敏感性计算测试 |
+| `tests/test_geometry_rover_route_audit.py` | 路线分段审计测试 |
+| `configs/geometry_route_cost.json` | 保守安全走廊实验配置 |
+| `configs/geometry_rover_v2.json` | V2 通行性实验配置 |
+| `configs/geometry_rover_v2_sensitivity.json` | V2 阈值与路线敏感性配置 |
+| `configs/geometry_rover_route_audit.json` | 路线影像及地形审计配置 |
+
+## 下降相机 TRN 追加索引
+
+| 文件 | 作用 |
+|---|---|
+| `scripts/geometry_trn_bootstrap.py` | 下视渲染、特征匹配与 PnP 基础计算 |
+| `scripts/geometry_trn_ortho_disparity.py` | 左右正射图同网格视差测量 |
+| `scripts/geometry_trn_disparity_terrain.py` | 正射视差与地形梯度关系诊断 |
+| `scripts/geometry_trn_frame_closure.py` | B/C 相机和 DEM 变换方向闭环检查 |
+| `scripts/geometry_trn_view_proxy.py` | 合成视角与地图影像代理诊断 |
+| `scripts/geometry_trn_multiblock.py` | 相关地形扰动与留整块区间统计 |
+| `scripts/run_trn_b_ortho.sh` | B 框架正射对照执行入口 |
+| `scripts/run_trn_c_ortho.sh` | C 框架正射重建入口 |
+| `scripts/run_trn_multiblock_ortho.py` | 多地块 C 框架正射图生成 |
+| `scripts/run_trn_multiblock.py` | 多地块多高度合成位姿及覆盖率实验 |
+| `scripts/render_final_safety_route_maps.py` | 从正式 C 图和 V2 路线重绘可浏览地图 |
+| `tests/test_geometry_trn_bootstrap.py` | TRN 相机、匹配与解算基础测试 |
+| `tests/test_geometry_trn_disparity_terrain.py` | 视差地形关系测试 |
+| `tests/test_geometry_trn_multiblock.py` | 地理留出与固定校准测试 |
+| `configs/geometry_trn_bootstrap.json` | TRN 首帧基准配置 |
+| `configs/geometry_trn_c_ortho_audit.json` | C 正射输入审计配置 |
+| `configs/geometry_trn_c_self_fixture.json` | 同地形诊断 fixture 配置 |
+| `configs/geometry_trn_b_ortho_audit.json` | B 正射对照配置 |
+| `configs/geometry_trn_c_ortho_directionfix_audit.json` | 修正 C 相机方向后的正射审计配置 |
+| `configs/geometry_trn_c_ortho_directionfix_bootstrap.json` | 修正 C 相机方向后的首帧基准配置 |
+| `configs/geometry_trn_multiblock.json` | 初步三地块三高度实验配置 |
+| `configs/geometry_trn_multiblock_extension.json` | 三开发块到三新增块的固定校准检验 |
+| `configs/geometry_trn_crosslight_south.json` | 第三景 NAC 南块异光照匹配试验配置 |
