@@ -1,0 +1,304 @@
+{
+  "method": "synthetic same-pair C-frame TRN; geographic block held out in calibration",
+  "config": {
+    "dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+    "camera_adjustments": "outputs/geometry/trn_c_ortho_directionfix_20261208/cameras/run",
+    "left_cube": "data/interim/nac_pair/M1406988604LE_cal.cub",
+    "right_cube": "data/interim/nac_pair/M1406995626LE_cal.cub",
+    "output_dir": "outputs/geometry/trn_c_multiblock_20261208",
+    "moon_radius_m": 1737400,
+    "central_meridian_deg": 354.81,
+    "ortho_halfwidth_m": 1600,
+    "ortho_pixel_m": 1,
+    "image_size_px": 768,
+    "horizontal_fov_deg": 45,
+    "heights_m": [
+      1200,
+      1800,
+      3000
+    ],
+    "blocks": [
+      {
+        "id": "south",
+        "easting_m": 1118,
+        "northing_m": 283166
+      },
+      {
+        "id": "middle",
+        "easting_m": 322,
+        "northing_m": 294002
+      },
+      {
+        "id": "north",
+        "easting_m": -1066,
+        "northing_m": 313054
+      }
+    ],
+    "seed": 20261208,
+    "max_features": 6000,
+    "ratio_test": 0.75,
+    "ransac_reprojection_px": 5,
+    "min_inliers": 20,
+    "pixel_sigma_px": 2,
+    "attitude_prior_sigma_deg": 0.1,
+    "terrain_nmad_m": 2.608892802208366,
+    "terrain_correlation_length_m": 1564.3784794785565,
+    "coverage_trials_per_block_height": 50
+  },
+  "trials_per_block_height": 50,
+  "software": {
+    "numpy": "2.5.1",
+    "opencv": "4.13.0",
+    "rasterio": "1.5.0"
+  },
+  "code_sha256": {
+    "runner": "d275b402f2cb03df24f09d608027cf3807f9865de156a62490f90fecc54fc204",
+    "protocol": "eee4f18c93873899430e67cf1b88ce013ec1d9479a4e489ba9886efe1add16dc",
+    "bootstrap": "9e5584624eadc1f47017b9a0bff2fe89d21eef8816889d8f191404ea9fb8938b",
+    "terrain_field": "3fcd8facf43e6558e55b09b62a420e71724eff388c838a70e12e4fa21a8430ca"
+  },
+  "input_sha256": {
+    "config": "7af4288f2c7ed1af79c05b1d761d6b142a756d22a93ed2c452e348dc450d9949",
+    "dem": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "ortho_manifest": "90b6fb8fe2a59fe8b1eb4700b5bfe2c80d888c4faf2616d1fe8f09c5446e27df"
+  },
+  "baseline": [
+    {
+      "block": "south",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 336,
+      "matches_with_dem": 336,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 60,
+      "baseline_true_pose_rmse_px": 0.7643594879568673
+    },
+    {
+      "block": "south",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 424,
+      "matches_with_dem": 424,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.33606483631411754
+    },
+    {
+      "block": "south",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 351,
+      "matches_with_dem": 351,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 63,
+      "baseline_true_pose_rmse_px": 0.24448229968730187
+    },
+    {
+      "block": "middle",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 440,
+      "matches_with_dem": 440,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.2828359298104569
+    },
+    {
+      "block": "middle",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 516,
+      "matches_with_dem": 516,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 61,
+      "baseline_true_pose_rmse_px": 0.3455191805143035
+    },
+    {
+      "block": "middle",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 385,
+      "matches_with_dem": 385,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 62,
+      "baseline_true_pose_rmse_px": 0.3907079858985592
+    },
+    {
+      "block": "north",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 264,
+      "matches_with_dem": 264,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 59,
+      "baseline_true_pose_rmse_px": 1.0973748830034864
+    },
+    {
+      "block": "north",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 378,
+      "matches_with_dem": 378,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 63,
+      "baseline_true_pose_rmse_px": 0.7503914615559223
+    },
+    {
+      "block": "north",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 377,
+      "matches_with_dem": 377,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 59,
+      "baseline_true_pose_rmse_px": 0.5368334638801451
+    }
+  ],
+  "leave_block_out_coverage": [
+    {
+      "block": "south",
+      "height_m": 1200,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 4.795600476493722,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 2.0768945159744967,
+      "successful_error_p95_m": 3.9182151394884275,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    },
+    {
+      "block": "middle",
+      "height_m": 1200,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 6.289138242260785,
+      "success_only_coverage": 1.0,
+      "successful_error_p50_m": 1.8695481482436689,
+      "successful_error_p95_m": 3.677904637091436,
+      "success_coverage_exact_95_ci": [
+        0.9288782635358024,
+        1.0
+      ]
+    },
+    {
+      "block": "north",
+      "height_m": 1200,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 3.9632091947292274,
+      "success_only_coverage": 0.78,
+      "successful_error_p50_m": 2.9172339013048734,
+      "successful_error_p95_m": 6.141038084477257,
+      "success_coverage_exact_95_ci": [
+        0.6403881114342106,
+        0.8847341739621515
+      ]
+    },
+    {
+      "block": "south",
+      "height_m": 1800,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 6.90717412008512,
+      "success_only_coverage": 0.94,
+      "successful_error_p50_m": 3.1494047308069058,
+      "successful_error_p95_m": 7.039084624511009,
+      "success_coverage_exact_95_ci": [
+        0.8345180533962271,
+        0.9874514121646659
+      ]
+    },
+    {
+      "block": "middle",
+      "height_m": 1800,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 7.548332554969471,
+      "success_only_coverage": 1.0,
+      "successful_error_p50_m": 3.506231322701689,
+      "successful_error_p95_m": 6.62263372073512,
+      "success_coverage_exact_95_ci": [
+        0.9288782635358024,
+        1.0
+      ]
+    },
+    {
+      "block": "north",
+      "height_m": 1800,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 6.957869511883804,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 2.9215864491332555,
+      "successful_error_p95_m": 6.510242410921746,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    },
+    {
+      "block": "south",
+      "height_m": 3000,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 11.67951252202004,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 5.304605633596069,
+      "successful_error_p95_m": 10.255996215615161,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    },
+    {
+      "block": "middle",
+      "height_m": 3000,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 12.168037004749394,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 4.489588273724941,
+      "successful_error_p95_m": 9.651292853103598,
+      "success_coverage_exact_95_ci": [
+        0.8935304542885001,
+        0.9994937720169592
+      ]
+    },
+    {
+      "block": "north",
+      "height_m": 3000,
+      "calibration_successes": 100,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 10.152024867442217,
+      "success_only_coverage": 0.9,
+      "successful_error_p50_m": 5.787829605936809,
+      "successful_error_p95_m": 11.948200987521183,
+      "success_coverage_exact_95_ci": [
+        0.7818646335657977,
+        0.9667249064109775
+      ]
+    }
+  ],
+  "limits": "Synthetic correlated terrain, 0.5 px injected pixel jitter, simulated 0.1 degree attitude prior; same stereo-pair NAC texture. No independent descent image or absolute lunar-frame 95% interval."
+}

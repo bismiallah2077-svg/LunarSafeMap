@@ -1,0 +1,104 @@
+{
+  "method": "synthetic same-pair C-frame TRN; geographic block held out in calibration",
+  "config": {
+    "dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+    "camera_adjustments": "outputs/geometry/trn_c_ortho_directionfix_20261208/cameras/run",
+    "left_cube": "data/interim/nac_pair/M1406988604LE_cal.cub",
+    "right_cube": "data/raw/trn_independent/M1412863252LE_cal.cub",
+    "output_dir": "outputs/geometry/trn_crosslight_south_20261209",
+    "moon_radius_m": 1737400,
+    "central_meridian_deg": 354.81,
+    "ortho_halfwidth_m": 1300,
+    "preprojected_image_halfwidth_m": 1600,
+    "ortho_pixel_m": 1,
+    "image_size_px": 768,
+    "horizontal_fov_deg": 45,
+    "heights_m": [
+      1200,
+      1800,
+      3000
+    ],
+    "blocks": [
+      {
+        "id": "south",
+        "easting_m": 1118,
+        "northing_m": 283166
+      }
+    ],
+    "seed": 20261208,
+    "max_features": 6000,
+    "ratio_test": 0.75,
+    "ransac_reprojection_px": 5,
+    "min_inliers": 20,
+    "pixel_sigma_px": 2,
+    "attitude_prior_sigma_deg": 0.1,
+    "terrain_nmad_m": 2.608892802208366,
+    "terrain_correlation_length_m": 1564.3784794785565,
+    "coverage_trials_per_block_height": 1
+  },
+  "trials_per_block_height": 1,
+  "software": {
+    "numpy": "2.5.1",
+    "opencv": "4.13.0",
+    "rasterio": "1.5.0"
+  },
+  "code_sha256": {
+    "runner": "80b2b45ce9457cdb959841048c0e32e3742ed726d9bef18dc22c263601fbabe7",
+    "protocol": "84f2b6d3bfbd607ba627b191767f4014077886699d99382d2f536eb21b438a3b",
+    "bootstrap": "9e5584624eadc1f47017b9a0bff2fe89d21eef8816889d8f191404ea9fb8938b",
+    "terrain_field": "3fcd8facf43e6558e55b09b62a420e71724eff388c838a70e12e4fa21a8430ca"
+  },
+  "input_sha256": {
+    "config": "21f8fc79ca872d0c36f930088d0909de6aa68086cc06aca5929a0f52971c57a3",
+    "dem": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "ortho_manifest": "67d9aa209c38df9c40140a0d9c48ab7493a963ea9b4362da7a6d6c546dbb25fc"
+  },
+  "baseline": [
+    {
+      "block": "south",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 20,
+      "matches_with_dem": 20,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 0,
+      "baseline_true_pose_rmse_px": null
+    },
+    {
+      "block": "south",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 12,
+      "matches_with_dem": 12,
+      "frame_support_fraction": 0.8774312337239584,
+      "sparse_map_points": 0,
+      "baseline_true_pose_rmse_px": null
+    },
+    {
+      "block": "south",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 28,
+      "matches_with_dem": 28,
+      "frame_support_fraction": 0.7262335883246528,
+      "sparse_map_points": 0,
+      "baseline_true_pose_rmse_px": null
+    }
+  ],
+  "leave_block_out_coverage": [
+    {
+      "block": "south",
+      "height_m": 1200,
+      "status": "no_calibration_successes"
+    },
+    {
+      "block": "south",
+      "height_m": 1800,
+      "status": "no_calibration_successes"
+    },
+    {
+      "block": "south",
+      "height_m": 3000,
+      "status": "no_calibration_successes"
+    }
+  ],
+  "frozen_development_to_new_blocks": [],
+  "limits": "Synthetic correlated terrain, 0.5 px injected pixel jitter, simulated 0.1 degree attitude prior; same stereo-pair NAC texture. No independent descent image or absolute lunar-frame 95% interval."
+}

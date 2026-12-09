@@ -1,5 +1,10 @@
 # C 正射局部位移与地形坡向的关系
 
+> **已废止（2026-12-08）**：这里的 C 相机使用了与 C DEM
+> 相反方向的 `pc_align` 变换。`du` 与 `gy` 的 +0.866 相关是输入
+> 框架错配信号，不能解释为 C 产品固有的残余地形视差。详见
+> [B/C 方向复核](geometry_trn_b_c_transform_direction_CN.md)。
+
 状态：2026-12-08。输入为[左右 C 正射逐点位移](../outputs/geometry/trn_c_ortho_20261208/disparity_cross/local_disparity.csv)中的 **3,198** 个匹配点，以及 C 4 m DEM。逐点按同一投影坐标双线性采样高程、东西／南北梯度和坡度；另在 8×8 空间块内分别去掉位移和地形变量的块均值，以减弱大尺度位置趋势。完整数值和哈希见[结果 JSON](../outputs/geometry/trn_c_ortho_20261208/disparity_terrain/summary.json)。
 
 | 位移分量与地形变量 | 全域 Spearman | 块内去均值 Pearson |

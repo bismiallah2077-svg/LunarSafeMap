@@ -1,0 +1,8 @@
+{
+  "source_product_id": "M1412863252LE",
+  "raw_edr_sha256": "827be6e2e0a30626c792e11c42d4de46e14005ed6b53d5fc74ed0eec954d2e8b",
+  "left_C_1m_sha256": "2dde7e86dc1705c18e3b7f3f3cb0e30b75a3c1b092c7d1d9c3da5eec016b1da8",
+  "independent_C_1m_sha256": "26113ad5b774b7e2bb06ce0f99bf4ed42ddeaabb372aa99d0518cf51549956de",
+  "right_camera": "independent raw ISIS camera mapprojected on C DEM",
+  "reference_dem": "formal C 4 m DEM"
+}

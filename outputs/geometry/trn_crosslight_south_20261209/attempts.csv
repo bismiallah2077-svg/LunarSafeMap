@@ -1,0 +1,4 @@
+block,height_m,draw,status,horizontal_error_m,free_pnp_error_m,inliers,failure_reason
+south,1200.0,0,baseline_match_failed,,,0,
+south,1800.0,0,baseline_match_failed,,,0,
+south,3000.0,0,baseline_match_failed,,,0,

@@ -1,0 +1,683 @@
+{
+  "method": "synthetic same-pair C-frame TRN; geographic block held out in calibration",
+  "config": {
+    "dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+    "camera_adjustments": "outputs/geometry/trn_c_ortho_directionfix_20261208/cameras/run",
+    "left_cube": "data/interim/nac_pair/M1406988604LE_cal.cub",
+    "right_cube": "data/interim/nac_pair/M1406995626LE_cal.cub",
+    "output_dir": "outputs/geometry/trn_c_multiblock_extension_20261208",
+    "moon_radius_m": 1737400,
+    "central_meridian_deg": 354.81,
+    "ortho_halfwidth_m": 1300,
+    "preprojected_image_halfwidth_m": 1600,
+    "ortho_pixel_m": 1,
+    "image_size_px": 768,
+    "horizontal_fov_deg": 45,
+    "heights_m": [
+      1200,
+      1800,
+      3000
+    ],
+    "blocks": [
+      {
+        "id": "south",
+        "easting_m": 1118,
+        "northing_m": 283166
+      },
+      {
+        "id": "middle",
+        "easting_m": 322,
+        "northing_m": 294002
+      },
+      {
+        "id": "north",
+        "easting_m": -1066,
+        "northing_m": 313054
+      },
+      {
+        "id": "extra_south",
+        "easting_m": 818,
+        "northing_m": 288646
+      },
+      {
+        "id": "extra_middle",
+        "easting_m": -114,
+        "northing_m": 303334
+      },
+      {
+        "id": "extra_north",
+        "easting_m": -1506,
+        "northing_m": 319302
+      }
+    ],
+    "development_blocks": [
+      "south",
+      "middle",
+      "north"
+    ],
+    "new_evaluation_blocks": [
+      "extra_south",
+      "extra_middle",
+      "extra_north"
+    ],
+    "seed": 20261208,
+    "max_features": 6000,
+    "ratio_test": 0.75,
+    "ransac_reprojection_px": 5,
+    "min_inliers": 20,
+    "pixel_sigma_px": 2,
+    "attitude_prior_sigma_deg": 0.1,
+    "terrain_nmad_m": 2.608892802208366,
+    "terrain_correlation_length_m": 1564.3784794785565,
+    "coverage_trials_per_block_height": 50
+  },
+  "trials_per_block_height": 50,
+  "software": {
+    "numpy": "2.5.1",
+    "opencv": "4.13.0",
+    "rasterio": "1.5.0"
+  },
+  "code_sha256": {
+    "runner": "80b2b45ce9457cdb959841048c0e32e3742ed726d9bef18dc22c263601fbabe7",
+    "protocol": "84f2b6d3bfbd607ba627b191767f4014077886699d99382d2f536eb21b438a3b",
+    "bootstrap": "9e5584624eadc1f47017b9a0bff2fe89d21eef8816889d8f191404ea9fb8938b",
+    "terrain_field": "3fcd8facf43e6558e55b09b62a420e71724eff388c838a70e12e4fa21a8430ca"
+  },
+  "input_sha256": {
+    "config": "6e9d276f265a78d42b5f17c5de893dfc30608136efcf7a1eb094b62d6d237eab",
+    "dem": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "ortho_manifest": "1e19e00dabafc2fa278416896b99277819cd77c00fe4e0dec63a802717a2b193"
+  },
+  "baseline": [
+    {
+      "block": "south",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 446,
+      "matches_with_dem": 446,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 63,
+      "baseline_true_pose_rmse_px": 0.5248322429248059
+    },
+    {
+      "block": "south",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 529,
+      "matches_with_dem": 529,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.3989081927314638
+    },
+    {
+      "block": "south",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 457,
+      "matches_with_dem": 457,
+      "frame_support_fraction": 0.9992828369140625,
+      "sparse_map_points": 63,
+      "baseline_true_pose_rmse_px": 0.3758285452511071
+    },
+    {
+      "block": "middle",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 590,
+      "matches_with_dem": 590,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.2633052012739276
+    },
+    {
+      "block": "middle",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 671,
+      "matches_with_dem": 671,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.35419691417703414
+    },
+    {
+      "block": "middle",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 444,
+      "matches_with_dem": 444,
+      "frame_support_fraction": 0.9799482557508681,
+      "sparse_map_points": 62,
+      "baseline_true_pose_rmse_px": 0.35553704384857626
+    },
+    {
+      "block": "north",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 407,
+      "matches_with_dem": 407,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 63,
+      "baseline_true_pose_rmse_px": 1.1661328764080066
+    },
+    {
+      "block": "north",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 510,
+      "matches_with_dem": 510,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.7734757736088332
+    },
+    {
+      "block": "north",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 481,
+      "matches_with_dem": 481,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 63,
+      "baseline_true_pose_rmse_px": 0.5437609084915798
+    },
+    {
+      "block": "extra_south",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 546,
+      "matches_with_dem": 546,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 1.8574191503681292
+    },
+    {
+      "block": "extra_south",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 620,
+      "matches_with_dem": 620,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 63,
+      "baseline_true_pose_rmse_px": 1.2828837228374164
+    },
+    {
+      "block": "extra_south",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 407,
+      "matches_with_dem": 407,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 62,
+      "baseline_true_pose_rmse_px": 0.789701381289622
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 655,
+      "matches_with_dem": 655,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 62,
+      "baseline_true_pose_rmse_px": 0.7109629778799105
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 679,
+      "matches_with_dem": 679,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.41667665115748515
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 643,
+      "matches_with_dem": 643,
+      "frame_support_fraction": 0.9991319444444444,
+      "sparse_map_points": 62,
+      "baseline_true_pose_rmse_px": 0.39845926908900414
+    },
+    {
+      "block": "extra_north",
+      "height_m": 1200.0,
+      "raw_ratio_matches": 604,
+      "matches_with_dem": 604,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.9198527651118921
+    },
+    {
+      "block": "extra_north",
+      "height_m": 1800.0,
+      "raw_ratio_matches": 594,
+      "matches_with_dem": 594,
+      "frame_support_fraction": 1.0,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.5305247654004036
+    },
+    {
+      "block": "extra_north",
+      "height_m": 3000.0,
+      "raw_ratio_matches": 458,
+      "matches_with_dem": 458,
+      "frame_support_fraction": 0.9988674587673612,
+      "sparse_map_points": 64,
+      "baseline_true_pose_rmse_px": 0.2751504853714405
+    }
+  ],
+  "leave_block_out_coverage": [
+    {
+      "block": "south",
+      "height_m": 1200,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 5.531744154640641,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 2.1189715450564295,
+      "successful_error_p95_m": 4.26925580211237,
+      "success_coverage_exact_95_ci": [
+        0.8935304542885001,
+        0.9994937720169592
+      ]
+    },
+    {
+      "block": "middle",
+      "height_m": 1200,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 5.557305643823801,
+      "success_only_coverage": 1.0,
+      "successful_error_p50_m": 1.9967622631373674,
+      "successful_error_p95_m": 3.7844843454238024,
+      "success_coverage_exact_95_ci": [
+        0.9288782635358024,
+        1.0
+      ]
+    },
+    {
+      "block": "north",
+      "height_m": 1200,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 5.557305643823801,
+      "success_only_coverage": 1.0,
+      "successful_error_p50_m": 2.3149055341828175,
+      "successful_error_p95_m": 4.528930261998392,
+      "success_coverage_exact_95_ci": [
+        0.9288782635358024,
+        1.0
+      ]
+    },
+    {
+      "block": "extra_south",
+      "height_m": 1200,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 4.730845643153403,
+      "success_only_coverage": 0.66,
+      "successful_error_p50_m": 3.6210443667228684,
+      "successful_error_p95_m": 6.6803772358119105,
+      "success_coverage_exact_95_ci": [
+        0.5123475122784117,
+        0.7879452865646183
+      ]
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 1200,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 5.489976661407875,
+      "success_only_coverage": 0.94,
+      "successful_error_p50_m": 2.0567613285023914,
+      "successful_error_p95_m": 5.342668041084452,
+      "success_coverage_exact_95_ci": [
+        0.8345180533962271,
+        0.9874514121646659
+      ]
+    },
+    {
+      "block": "extra_north",
+      "height_m": 1200,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 5.531744154640641,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 2.7451150086745653,
+      "successful_error_p95_m": 4.753385141247224,
+      "success_coverage_exact_95_ci": [
+        0.8935304542885001,
+        0.9994937720169592
+      ]
+    },
+    {
+      "block": "south",
+      "height_m": 1800,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 7.302216916941209,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 3.3017022145320363,
+      "successful_error_p95_m": 6.722398499284666,
+      "success_coverage_exact_95_ci": [
+        0.8935304542885001,
+        0.9994937720169592
+      ]
+    },
+    {
+      "block": "middle",
+      "height_m": 1800,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 7.302216916941209,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 2.535357077082687,
+      "successful_error_p95_m": 6.220077955400796,
+      "success_coverage_exact_95_ci": [
+        0.8935304542885001,
+        0.9994937720169592
+      ]
+    },
+    {
+      "block": "north",
+      "height_m": 1800,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 7.055432056320196,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 3.3721569074966693,
+      "successful_error_p95_m": 6.442723181483391,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    },
+    {
+      "block": "extra_south",
+      "height_m": 1800,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 6.759315501229156,
+      "success_only_coverage": 0.82,
+      "successful_error_p50_m": 4.562085933808188,
+      "successful_error_p95_m": 8.838939446042513,
+      "success_coverage_exact_95_ci": [
+        0.6856305887143497,
+        0.9142379218903364
+      ]
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 1800,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 7.658235019444627,
+      "success_only_coverage": 1.0,
+      "successful_error_p50_m": 3.0696953008156873,
+      "successful_error_p95_m": 6.669641267691215,
+      "success_coverage_exact_95_ci": [
+        0.9288782635358024,
+        1.0
+      ]
+    },
+    {
+      "block": "extra_north",
+      "height_m": 1800,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 7.055432056320196,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 2.928999156984774,
+      "successful_error_p95_m": 6.097387923993773,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    },
+    {
+      "block": "south",
+      "height_m": 3000,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 11.815993694665952,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 5.07401703508477,
+      "successful_error_p95_m": 10.416599134667267,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    },
+    {
+      "block": "middle",
+      "height_m": 3000,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 11.483630109429566,
+      "success_only_coverage": 0.94,
+      "successful_error_p50_m": 5.536004861312055,
+      "successful_error_p95_m": 11.569407732518345,
+      "success_coverage_exact_95_ci": [
+        0.8345180533962271,
+        0.9874514121646659
+      ]
+    },
+    {
+      "block": "north",
+      "height_m": 3000,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 11.268024889893494,
+      "success_only_coverage": 0.92,
+      "successful_error_p50_m": 5.642352621332211,
+      "successful_error_p95_m": 12.198169117403326,
+      "success_coverage_exact_95_ci": [
+        0.8076572164040372,
+        0.9777720363450703
+      ]
+    },
+    {
+      "block": "extra_south",
+      "height_m": 3000,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 11.84209487161903,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 5.740312546035302,
+      "successful_error_p95_m": 10.625693257449273,
+      "success_coverage_exact_95_ci": [
+        0.8935304542885001,
+        0.9994937720169592
+      ]
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 3000,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 11.815993694665952,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 5.186696841819471,
+      "successful_error_p95_m": 10.913091808827,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    },
+    {
+      "block": "extra_north",
+      "height_m": 3000,
+      "calibration_successes": 250,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 11.815993694665952,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 5.432156157769409,
+      "successful_error_p95_m": 10.789127403814746,
+      "success_coverage_exact_95_ci": [
+        0.8628623743960326,
+        0.9951185665738356
+      ]
+    }
+  ],
+  "frozen_development_to_new_blocks": [
+    {
+      "block": "extra_south",
+      "height_m": 1200,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 4.498744774169929,
+      "success_only_coverage": 0.64,
+      "successful_error_p50_m": 3.6210443667228684,
+      "successful_error_p95_m": 6.6803772358119105
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 1200,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 4.498744774169929,
+      "success_only_coverage": 0.9,
+      "successful_error_p50_m": 2.0567613285023914,
+      "successful_error_p95_m": 5.342668041084452
+    },
+    {
+      "block": "extra_north",
+      "height_m": 1200,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 4.498744774169929,
+      "success_only_coverage": 0.9,
+      "successful_error_p50_m": 2.7451150086745653,
+      "successful_error_p95_m": 4.753385141247224
+    },
+    {
+      "block": "extra_south",
+      "height_m": 1800,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 6.824780933908073,
+      "success_only_coverage": 0.84,
+      "successful_error_p50_m": 4.562085933808188,
+      "successful_error_p95_m": 8.838939446042513
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 1800,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 6.824780933908073,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 3.0696953008156873,
+      "successful_error_p95_m": 6.669641267691215
+    },
+    {
+      "block": "extra_north",
+      "height_m": 1800,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 6.824780933908073,
+      "success_only_coverage": 0.96,
+      "successful_error_p50_m": 2.928999156984774,
+      "successful_error_p95_m": 6.097387923993773
+    },
+    {
+      "block": "extra_south",
+      "height_m": 3000,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 12.083559960115679,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 5.740312546035302,
+      "successful_error_p95_m": 10.625693257449273
+    },
+    {
+      "block": "extra_middle",
+      "height_m": 3000,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 12.083559960115679,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 5.186696841819471,
+      "successful_error_p95_m": 10.913091808827
+    },
+    {
+      "block": "extra_north",
+      "height_m": 3000,
+      "development_successes": 150,
+      "attempts": 50,
+      "successes": 50,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "radius_95_m": 12.083559960115679,
+      "success_only_coverage": 0.98,
+      "successful_error_p50_m": 5.432156157769409,
+      "successful_error_p95_m": 10.789127403814746
+    }
+  ],
+  "limits": "Synthetic correlated terrain, 0.5 px injected pixel jitter, simulated 0.1 degree attitude prior; same stereo-pair NAC texture. No independent descent image or absolute lunar-frame 95% interval."
+}

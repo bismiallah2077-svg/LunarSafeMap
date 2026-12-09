@@ -1,5 +1,5 @@
 {
-  "label": "descriptive_c_ortho_terrain_association_not_causal",
+  "label": "descriptive_ortho_terrain_association_not_causal",
   "valid_matches": 3198,
   "dem_pixel_m": 4.0,
   "terrain_fields": [
@@ -45,6 +45,13 @@
         "within_8x8_cell_pearson": -0.019082572113167433
       }
     }
+  },
+  "du_vs_north_gradient": {
+    "global_slope_px_per_unit_gradient": 22.719227415442813,
+    "global_intercept_px": 1.8005313572757813,
+    "within_8x8_cell_slope_px_per_unit_gradient": 11.142063600711024,
+    "mean_dv_px": -0.2826528570814532,
+    "median_dv_px": -0.302337646484375
   },
   "west_east_four_strip_holdout": {
     "du": {

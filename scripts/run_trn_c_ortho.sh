@@ -15,7 +15,9 @@ fi
 mkdir -p "$run_dir/cameras"
 
 dem=outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif
-transform=outputs/formal_abc_20261203/C-production.9Rhd2s/alignment/control/run-transform.txt
+# pc_align was called with B DEM as reference and LOLA as source.  Its
+# inverse transform maps B cameras and B DEM into the same LOLA/C frame.
+transform=outputs/formal_abc_20261203/C-production.9Rhd2s/alignment/control/run-inverse-transform.txt
 left=data/interim/nac_pair/M1406988604LE_cal.cub
 right=data/interim/nac_pair/M1406995626LE_cal.cub
 ba=outputs/formal_abc_20261203/ba/run

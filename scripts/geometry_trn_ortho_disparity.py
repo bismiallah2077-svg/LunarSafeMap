@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure local left-to-right displacement on one common C-frame ortho grid."""
+"""Measure local left-to-right displacement on one common ortho grid."""
 from __future__ import annotations
 
 import argparse
@@ -20,8 +20,14 @@ def measure(config_path: Path, output: Path) -> dict:
     right_path = ROOT / config["observation_image"]
     with rasterio.open(ROOT / config["map_dem"]) as dataset:
         dem = dataset.read(1)
+        if dataset.nodata is not None:
+            dem = np.where(dem == dataset.nodata, np.nan, dem)
         dem_transform, crs = dataset.transform, dataset.crs
-    x0, y0, clearance = select_anchor(dem, dem_transform)
+    if "anchor_easting_m" in config:
+        x0, y0 = float(config["anchor_easting_m"]), float(config["anchor_northing_m"])
+        clearance = float("inf")
+    else:
+        x0, y0, clearance = select_anchor(dem, dem_transform)
     half = float(config["map_crop_halfwidth_m"])
     if clearance < half:
         raise ValueError("DEM does not support requested image patch")
@@ -75,7 +81,7 @@ def measure(config_path: Path, output: Path) -> dict:
             float(np.mean(np.sum((assigned - delta.mean(axis=0))**2, axis=1)) / variance)
             if variance > 0 else 0.0),
         "sha256": {"left": sha256(left_path), "right": sha256(right_path)},
-        "scope": "same C grid, same stereo pair; descriptive displacement, not independent localization accuracy",
+        "scope": "same image grid, same stereo pair; descriptive displacement, not independent localization accuracy",
     }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary

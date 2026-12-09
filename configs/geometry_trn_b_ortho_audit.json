@@ -1,0 +1,10 @@
+{
+  "map_image": "outputs/geometry/trn_b_ortho_20261208/left_B_1m.tif",
+  "observation_image": "outputs/geometry/trn_b_ortho_20261208/right_B_1m.tif",
+  "map_dem": "outputs/geometry/trn_b_ortho_20261208/B_dem_4m.tif",
+  "anchor_easting_m": 1118,
+  "anchor_northing_m": 283166,
+  "map_crop_halfwidth_m": 900,
+  "max_features": 6000,
+  "ratio_test": 0.75
+}

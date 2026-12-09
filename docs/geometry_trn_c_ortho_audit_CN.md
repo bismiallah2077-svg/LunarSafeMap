@@ -1,5 +1,11 @@
 # TRN 首帧：ASP 正式 C 框架正射输入复核
 
+> **已废止（2026-12-08）**：本页所用 C 相机误用了 `pc_align`
+> 的 `run-transform.txt`。该次 `pc_align` 的第一个输入是 B DEM
+> （参考），第二个是 LOLA（源），所以 B 相机到 C/LOLA 框架应使用
+> `run-inverse-transform.txt`。本页位姿与残差数字只保留为错误输入
+> 的诊断记录；正确结果见[方向复核报告](geometry_trn_b_c_transform_direction_CN.md)。
+
 状态：2026-12-08。该实验用同一原始像对、同一 BA 调整和最终
 冻结 LOLA 配准变换，制作首帧区域的左右 **C 框架**正射影像，
 然后重复[先前 TRN 输入审计](geometry_trn_input_audit_CN.md)。

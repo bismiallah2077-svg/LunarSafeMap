@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Describe whether C-ortho cross-image displacement tracks local terrain."""
+"""Describe whether cross-image ortho displacement tracks local terrain."""
 from __future__ import annotations
 
 import argparse
@@ -47,6 +47,8 @@ def run(config_path: Path, matches_path: Path, output: Path) -> dict:
         width, height = image.width, image.height
     with rasterio.open(ROOT / config["map_dem"]) as dataset:
         dem = dataset.read(1)
+        if dataset.nodata is not None:
+            dem = np.where(dem == dataset.nodata, np.nan, dem)
         transform = dataset.transform
     pixel = abs(transform.a)
     dz_dr, dz_dc = np.gradient(dem, pixel)
@@ -87,10 +89,19 @@ def run(config_path: Path, matches_path: Path, output: Path) -> dict:
         name: {"position_only_r2": block_holdout_r2(spatial, values, north_south_strips),
                "position_plus_terrain_r2": block_holdout_r2(expanded, values, north_south_strips)}
         for name, values in (("du", du), ("dv", dv))}
-    result = {"label": "descriptive_c_ortho_terrain_association_not_causal",
+    k, intercept = np.polyfit(gy, du, 1)
+    within_k = np.dot(centered["gy"], centered["du"]) / np.dot(centered["gy"], centered["gy"])
+    result = {"label": "descriptive_ortho_terrain_association_not_causal",
               "valid_matches": int(len(u)), "dem_pixel_m": pixel,
               "terrain_fields": ["elevation_m", "east_gradient", "north_gradient", "slope_deg"],
               "correlations": correlations,
+              "du_vs_north_gradient": {
+                  "global_slope_px_per_unit_gradient": float(k),
+                  "global_intercept_px": float(intercept),
+                  "within_8x8_cell_slope_px_per_unit_gradient": float(within_k),
+                  "mean_dv_px": float(np.mean(dv)),
+                  "median_dv_px": float(np.median(dv)),
+              },
               "west_east_four_strip_holdout": holdout,
               "north_south_four_strip_holdout": north_south_holdout,
               "match_csv_sha256": sha256(matches_path),

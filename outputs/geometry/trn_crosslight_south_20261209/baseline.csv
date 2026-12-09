@@ -1,0 +1,4 @@
+block,height_m,raw_ratio_matches,matches_with_dem,frame_support_fraction,sparse_map_points,baseline_true_pose_rmse_px
+south,1200.0,20,20,1.0,0,
+south,1800.0,12,12,0.8774312337239584,0,
+south,3000.0,28,28,0.7262335883246528,0,

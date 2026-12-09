@@ -1,0 +1,22 @@
+{
+  "config": "configs/geometry_trn_multiblock.json",
+  "dem_sha256": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+  "camera_adjustments_sha256": {
+    "left": "c3f3123ab83988f1fb31d208f4b8ea73bd4577d98d8ac4b884c54b8f32906f38",
+    "right": "7308f0758a4aa047752735d98946c7d37a9aa38c8a50b4d256c45a463bf048f2"
+  },
+  "images": {
+    "south": {
+      "left": "2dde7e86dc1705c18e3b7f3f3cb0e30b75a3c1b092c7d1d9c3da5eec016b1da8",
+      "right": "885f1370f1d3e7ca1545cf8f4bf46d9c5b2b40990c4c1c3229bd492f0e735808"
+    },
+    "middle": {
+      "left": "a11f7c901b13d68eae28b5d4e556e83edec30aeb68cc3974a61e28bb3afac418",
+      "right": "842f7aea20a4eaa891918902541863d5121b77b5d993a29185a3bfcae54c3b7d"
+    },
+    "north": {
+      "left": "dc9eaf73e01e4b8dd57101a020d35061ce3abfe953151f6ce62e79928fbd16e6",
+      "right": "f3f4ea620d3b592c68cff82462d6c885f67f823829c37c87d7f3a1200db746ed"
+    }
+  }
+}

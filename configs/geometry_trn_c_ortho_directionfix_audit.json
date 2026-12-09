@@ -1,0 +1,10 @@
+{
+  "map_image": "outputs/geometry/trn_c_ortho_directionfix_20261208/left_C_1m.tif",
+  "observation_image": "outputs/geometry/trn_c_ortho_directionfix_20261208/right_C_1m.tif",
+  "map_dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+  "anchor_easting_m": 1118,
+  "anchor_northing_m": 283166,
+  "map_crop_halfwidth_m": 900,
+  "max_features": 6000,
+  "ratio_test": 0.75
+}

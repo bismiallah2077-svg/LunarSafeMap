@@ -167,6 +167,33 @@ are versioned: the [20 m safety probability map](outputs/formal_abc_20261203/saf
 and [potential false-safe class map](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif).
 The report defines their domains and class codes; large upstream DEMs remain local.
 
+### Synthetic descent TRN audit
+
+The [stage synthesis](docs/geometry_trn_stage_synthesis_CN.md) connects the
+formal C safety map, rover corridor, camera-frame correction, geographic
+holdout, and independent-image stress test, with the role of each experiment.
+
+The [B/C camera-frame correction](docs/geometry_trn_b_c_transform_direction_CN.md)
+is a prerequisite for the [three-block, three-height synthetic TRN benchmark](docs/geometry_trn_multiblock_results_CN.md).
+Nine same-pair NAC frames matched; 450 conditional pose simulations solved.
+The geographically held-out nominal 95% radius covered only **39/50 (78%)**
+at the north block at 1.2 km. The method is therefore **not calibrated for
+95% geographic generalization**. Independent descent or cross-illumination
+imagery and an external pose reference are still required for a real navigation
+accuracy claim.
+
+A [fixed-calibration test on three additional geographic blocks](docs/geometry_trn_new_block_validation_CN.md)
+confirmed the limitation: the nominal 95% radius covered **407/450 (90.4%)**
+of successful simulated poses, and only **32/50 (64%)** in the new southern
+block at 1.2 km. These are same-pair synthetic results, not independent
+descent-image or lunar-frame accuracy measurements.
+
+An [independent NAC cross-illumination pilot](docs/geometry_trn_crosslight_pilot_CN.md)
+used a third raw LROC observation over the southern strip. Its three test
+frames yielded **0 usable landmark sets out of 3** with the frozen SIFT/RANSAC
+settings. This records image-matching failure separately from conditional
+pose-solver success; it does not supply an external position reference.
+
 ## Environments
 
 ### Python geospatial environment
