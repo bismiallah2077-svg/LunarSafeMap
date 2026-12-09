@@ -7,6 +7,14 @@ import math
 import numpy as np
 
 
+def texture_provenance(config: dict) -> dict:
+    """Label the source of synthetic frame texture independently of the pose solver."""
+    product_id = config.get("independent_texture_product_id")
+    if product_id:
+        return {"kind": "independent_orbital_nac", "product_id": str(product_id)}
+    return {"kind": "same_stereo_pair"}
+
+
 def footprint_halfwidth_m(height_m: float, horizontal_fov_deg: float) -> float:
     if height_m <= 0 or not 0 < horizontal_fov_deg < 180:
         raise ValueError("height and FOV must describe a finite camera footprint")

@@ -20,7 +20,7 @@ from geometry_trn_bootstrap import (ROOT, bilinear_dem, matched_landmarks,
                                     solve_pose, spatially_thin)
 from geometry_trn_multiblock import (correlated_truth_pixels, fixed_calibration_errors,
                                      footprint_halfwidth_m, holdout_calibration_errors,
-                                     summarize_holdout)
+                                     summarize_holdout, texture_provenance)
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
@@ -186,7 +186,17 @@ def run(config_path: Path, trials_override: int | None = None,
                 result = summarize_holdout(train, test)
                 frozen_evaluation.append({"block": block, "height_m": height,
                                           "development_successes": int(len(train)), **result})
-    manifest = {"method": "synthetic same-pair C-frame TRN; geographic block held out in calibration",
+    texture = texture_provenance(config)
+    method = ("synthetic independent-orbital-NAC C-frame TRN matching pilot"
+              if texture["kind"] == "independent_orbital_nac" else
+              "synthetic same-pair C-frame TRN; geographic block held out in calibration")
+    limits = ("Synthetic descent views from an independent orbital NAC, not a real descent image; "
+              "third-image ortho uses the C DEM and is not independent pose truth. "
+              "No absolute lunar-frame 95% interval."
+              if texture["kind"] == "independent_orbital_nac" else
+              "Synthetic correlated terrain, 0.5 px injected pixel jitter, simulated 0.1 degree attitude prior; "
+              "same stereo-pair NAC texture. No independent descent image or absolute lunar-frame 95% interval.")
+    manifest = {"method": method, "texture_source": texture,
                 "config": config, "trials_per_block_height": trials,
                 "software": {"numpy": np.__version__, "opencv": cv2.__version__,
                              "rasterio": rasterio.__version__},
@@ -199,7 +209,7 @@ def run(config_path: Path, trials_override: int | None = None,
                                  "ortho_manifest": sha256(output / "ortho_manifest.json")},
                 "baseline": summaries, "leave_block_out_coverage": coverage,
                 "frozen_development_to_new_blocks": frozen_evaluation,
-                "limits": "Synthetic correlated terrain, 0.5 px injected pixel jitter, simulated 0.1 degree attitude prior; same stereo-pair NAC texture. No independent descent image or absolute lunar-frame 95% interval."}
+                "limits": limits}
     (output / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 

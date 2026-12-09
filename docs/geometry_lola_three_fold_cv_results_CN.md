@@ -1,5 +1,7 @@
 # NAC–LOLA 三折完整轨道样本外检核
 
+> **版本说明**：本报告检核旧 `P_current_nac` DEM，保留旧产品的轨道留出证据。正式 BA 后 B DEM 已重新运行三折；最终 C 的误差标定与安全图采用[正式 A/B/C 结果](formal_abc_safety_results_CN.md)。18,039 点与正式 17,920 点的关系见[版本口径表](geometry_result_version_ledger_CN.md)。
+
 ## 实验设计
 
 在完成[上游尾部物理归因](geometry_lola_upstream_physical_attribution_CN.md)后，对同一批12条 LOLA Orbit 做3折完整轨道留出。每折8条轨道控制、4条轨道检查；控制和检查共享完整空间范围，但 Orbit ID 严格不相交。每条轨道恰好一次进入检查集，因此12条轨道全部获得一次真正样本外结果。

@@ -163,6 +163,8 @@ LunarSafeMap is an undergraduate research project for learning and reproducing p
 
 The [experiment report](docs/formal_abc_safety_results_CN.md) documents the
 raw-camera, bundle-adjusted, and LOLA-aligned branches. Selected final C products
+and the [version/sample/error-model ledger](docs/geometry_result_version_ledger_CN.md)
+distinguish the formal results from the earlier `P_current_nac` diagnostic. Products
 are versioned: the [20 m safety probability map](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif)
 and [potential false-safe class map](outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/potential_false_safe_class.tif).
 The report defines their domains and class codes; large upstream DEMs remain local.

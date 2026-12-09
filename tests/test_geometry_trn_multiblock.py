@@ -8,8 +8,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from geometry_trn_multiblock import (conformal_radius, correlated_truth_pixels,
                                      fixed_calibration_errors, footprint_halfwidth_m,
-                                     holdout_calibration_errors,
+                                     holdout_calibration_errors, texture_provenance,
                                      summarize_holdout)
+
+
+def test_texture_provenance_distinguishes_third_nac_from_same_pair():
+    assert texture_provenance({})["kind"] == "same_stereo_pair"
+    third = texture_provenance({"independent_texture_product_id": "M1412863252LE"})
+    assert third == {"kind": "independent_orbital_nac", "product_id": "M1412863252LE"}
 
 
 def test_footprint_uses_fov_and_height():

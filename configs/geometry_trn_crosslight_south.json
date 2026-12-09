@@ -3,6 +3,7 @@
   "camera_adjustments": "outputs/geometry/trn_c_ortho_directionfix_20261208/cameras/run",
   "left_cube": "data/interim/nac_pair/M1406988604LE_cal.cub",
   "right_cube": "data/raw/trn_independent/M1412863252LE_cal.cub",
+  "independent_texture_product_id": "M1412863252LE",
   "output_dir": "outputs/geometry/trn_crosslight_south_20261209",
   "moon_radius_m": 1737400,
   "central_meridian_deg": 354.81,

@@ -1,5 +1,7 @@
 # 摄影测量几何误差向着陆安全结果传播
 
+> **版本说明**：这是旧 `P_current_nac` 的初步方法验证；最终安全图、误差场参数和水平压力幅值均以[正式 A/B/C 结果](formal_abc_safety_results_CN.md)为准。各阶段样本与模型的逐项对应见[版本口径表](geometry_result_version_ledger_CN.md)。
+
 ## 1. 本次结果的身份
 
 本报告记录当前 NAC DEM 上的代码路径验证，分支名固定为

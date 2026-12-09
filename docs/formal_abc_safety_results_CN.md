@@ -1,5 +1,7 @@
 # LunarSafeMap 正式 A/B/C 安全判定实验
 
+> 本报告是最终安全产品的数值口径。旧 NAC 三折与初步 `P_current_nac` 传播的样本、相关长度和压力幅值见[版本口径表](geometry_result_version_ledger_CN.md)，不与本报告混用。
+
 运行日期为 2026-12-05。正式产物位于
 `outputs/formal_abc_20261203/safety.P9e6PS/results/`。
 `verified_summary.json` 记录交付检查。栅格为 GeoTIFF。

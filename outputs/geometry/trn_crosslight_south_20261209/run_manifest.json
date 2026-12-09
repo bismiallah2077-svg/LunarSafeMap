@@ -1,10 +1,15 @@
 {
-  "method": "synthetic same-pair C-frame TRN; geographic block held out in calibration",
+  "method": "synthetic independent-orbital-NAC C-frame TRN matching pilot",
+  "texture_source": {
+    "kind": "independent_orbital_nac",
+    "product_id": "M1412863252LE"
+  },
   "config": {
     "dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
     "camera_adjustments": "outputs/geometry/trn_c_ortho_directionfix_20261208/cameras/run",
     "left_cube": "data/interim/nac_pair/M1406988604LE_cal.cub",
     "right_cube": "data/raw/trn_independent/M1412863252LE_cal.cub",
+    "independent_texture_product_id": "M1412863252LE",
     "output_dir": "outputs/geometry/trn_crosslight_south_20261209",
     "moon_radius_m": 1737400,
     "central_meridian_deg": 354.81,
@@ -43,13 +48,13 @@
     "rasterio": "1.5.0"
   },
   "code_sha256": {
-    "runner": "80b2b45ce9457cdb959841048c0e32e3742ed726d9bef18dc22c263601fbabe7",
-    "protocol": "84f2b6d3bfbd607ba627b191767f4014077886699d99382d2f536eb21b438a3b",
+    "runner": "817ee7b94eba31c4e9af041f4e595622348063c4059f32b04779f956beffab16",
+    "protocol": "895aa016f6912c4cfe8204b85fc7bf9dcfe0a3c12a093ed4e0d8178a37401fa3",
     "bootstrap": "9e5584624eadc1f47017b9a0bff2fe89d21eef8816889d8f191404ea9fb8938b",
     "terrain_field": "3fcd8facf43e6558e55b09b62a420e71724eff388c838a70e12e4fa21a8430ca"
   },
   "input_sha256": {
-    "config": "21f8fc79ca872d0c36f930088d0909de6aa68086cc06aca5929a0f52971c57a3",
+    "config": "a8905c16508aa48cdfed6739a5375c68972a2412668ae82e8d1fd1e31237b8b4",
     "dem": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
     "ortho_manifest": "67d9aa209c38df9c40140a0d9c48ab7493a963ea9b4362da7a6d6c546dbb25fc"
   },
@@ -100,5 +105,5 @@
     }
   ],
   "frozen_development_to_new_blocks": [],
-  "limits": "Synthetic correlated terrain, 0.5 px injected pixel jitter, simulated 0.1 degree attitude prior; same stereo-pair NAC texture. No independent descent image or absolute lunar-frame 95% interval."
+  "limits": "Synthetic descent views from an independent orbital NAC, not a real descent image; third-image ortho uses the C DEM and is not independent pose truth. No absolute lunar-frame 95% interval."
 }
