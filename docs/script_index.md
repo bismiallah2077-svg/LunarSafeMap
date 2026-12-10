@@ -251,6 +251,7 @@ python tests/test_script_index.py
 | `scripts/run_trn_multiblock_ortho.py` | 多地块 C 框架正射图生成 |
 | `scripts/run_trn_multiblock.py` | 多地块多高度合成位姿及覆盖率实验 |
 | `scripts/render_final_safety_route_maps.py` | 从正式 C 图和 V2 路线重绘可浏览地图 |
+| `scripts/diagnose_trn_crosslight.py` | 固定参数的同源／第三景特征与几何内点对照 |
 | `tests/test_geometry_trn_bootstrap.py` | TRN 相机、匹配与解算基础测试 |
 | `tests/test_geometry_trn_disparity_terrain.py` | 视差地形关系测试 |
 | `tests/test_geometry_trn_multiblock.py` | 地理留出与固定校准测试 |
@@ -263,3 +264,4 @@ python tests/test_script_index.py
 | `configs/geometry_trn_multiblock.json` | 初步三地块三高度实验配置 |
 | `configs/geometry_trn_multiblock_extension.json` | 三开发块到三新增块的固定校准检验 |
 | `configs/geometry_trn_crosslight_south.json` | 第三景 NAC 南块异光照匹配试验配置 |
+| `configs/geometry_trn_crosslight_diagnostic.json` | 异光照失败归因和固定参数对照配置 |

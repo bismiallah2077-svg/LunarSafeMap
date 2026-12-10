@@ -202,6 +202,9 @@ used a third raw LROC observation over the southern strip. Its three test
 frames yielded **0 usable landmark sets out of 3** with the frozen SIFT/RANSAC
 settings. This records image-matching failure separately from conditional
 pose-solver success; it does not supply an external position reference.
+[A fixed-parameter matching diagnostic](docs/geometry_trn_crosslight_diagnostic_CN.md)
+shows that relaxed descriptor ratio, CLAHE, and a wider geometric gate still
+leave the third image without a usable landmark set.
 
 ## Environments
 

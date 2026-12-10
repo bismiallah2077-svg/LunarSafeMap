@@ -1,0 +1,14 @@
+{
+  "base_config": "configs/geometry_trn_crosslight_south.json",
+  "same_pair_ortho": "outputs/geometry/trn_c_multiblock_extension_20261208/south/right_C_1m.tif",
+  "independent_ortho": "outputs/geometry/trn_crosslight_south_20261209/south/right_C_1m.tif",
+  "map_ortho": "outputs/geometry/trn_crosslight_south_20261209/south/left_C_1m.tif",
+  "output_dir": "outputs/geometry/trn_crosslight_diagnostic_20261210",
+  "min_inliers": 20,
+  "variants": [
+    {"id": "original", "clahe": false, "ratio": 0.75, "ransac_px": 5.0},
+    {"id": "ratio_085", "clahe": false, "ratio": 0.85, "ransac_px": 5.0},
+    {"id": "clahe_ratio_085", "clahe": true, "ratio": 0.85, "ransac_px": 5.0},
+    {"id": "clahe_ratio_085_geom_12", "clahe": true, "ratio": 0.85, "ransac_px": 12.0}
+  ]
+}
