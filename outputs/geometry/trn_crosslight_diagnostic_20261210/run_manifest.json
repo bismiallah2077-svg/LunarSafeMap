@@ -57,6 +57,9 @@
       "ratio_matches": 446,
       "dem_matches": 446,
       "ransac_inliers": 419,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 419,
       "spatial_points": 63,
       "status": "usable"
     },
@@ -70,6 +73,9 @@
       "ratio_matches": 767,
       "dem_matches": 767,
       "ransac_inliers": 451,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 451,
       "spatial_points": 63,
       "status": "usable"
     },
@@ -83,6 +89,9 @@
       "ratio_matches": 739,
       "dem_matches": 739,
       "ransac_inliers": 511,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 511,
       "spatial_points": 63,
       "status": "usable"
     },
@@ -96,6 +105,9 @@
       "ratio_matches": 739,
       "dem_matches": 739,
       "ransac_inliers": 512,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 512,
       "spatial_points": 63,
       "status": "usable"
     },
@@ -109,6 +121,9 @@
       "ratio_matches": 529,
       "dem_matches": 529,
       "ransac_inliers": 500,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 500,
       "spatial_points": 64,
       "status": "usable"
     },
@@ -122,6 +137,9 @@
       "ratio_matches": 773,
       "dem_matches": 773,
       "ransac_inliers": 531,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 531,
       "spatial_points": 64,
       "status": "usable"
     },
@@ -135,6 +153,9 @@
       "ratio_matches": 718,
       "dem_matches": 718,
       "ransac_inliers": 518,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 518,
       "spatial_points": 64,
       "status": "usable"
     },
@@ -148,6 +169,9 @@
       "ratio_matches": 718,
       "dem_matches": 718,
       "ransac_inliers": 518,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 518,
       "spatial_points": 64,
       "status": "usable"
     },
@@ -161,6 +185,9 @@
       "ratio_matches": 457,
       "dem_matches": 457,
       "ransac_inliers": 436,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 436,
       "spatial_points": 63,
       "status": "usable"
     },
@@ -174,6 +201,9 @@
       "ratio_matches": 727,
       "dem_matches": 727,
       "ransac_inliers": 448,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 448,
       "spatial_points": 63,
       "status": "usable"
     },
@@ -187,6 +217,9 @@
       "ratio_matches": 684,
       "dem_matches": 684,
       "ransac_inliers": 474,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 474,
       "spatial_points": 64,
       "status": "usable"
     },
@@ -200,6 +233,9 @@
       "ratio_matches": 684,
       "dem_matches": 684,
       "ransac_inliers": 474,
+      "ransac_attempted": true,
+      "ransac_ok": true,
+      "ransac_returned_count": 474,
       "spatial_points": 64,
       "status": "usable"
     },
@@ -213,6 +249,9 @@
       "ratio_matches": 20,
       "dem_matches": 20,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -226,6 +265,9 @@
       "ratio_matches": 263,
       "dem_matches": 263,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -239,6 +281,9 @@
       "ratio_matches": 218,
       "dem_matches": 218,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -252,6 +297,9 @@
       "ratio_matches": 218,
       "dem_matches": 218,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -265,6 +313,9 @@
       "ratio_matches": 12,
       "dem_matches": 12,
       "ransac_inliers": 0,
+      "ransac_attempted": false,
+      "ransac_ok": null,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_dem_matches"
     },
@@ -278,6 +329,9 @@
       "ratio_matches": 245,
       "dem_matches": 245,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -291,6 +345,9 @@
       "ratio_matches": 230,
       "dem_matches": 230,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -304,6 +361,9 @@
       "ratio_matches": 230,
       "dem_matches": 230,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -317,6 +377,9 @@
       "ratio_matches": 28,
       "dem_matches": 28,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -330,6 +393,9 @@
       "ratio_matches": 286,
       "dem_matches": 286,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -343,6 +409,9 @@
       "ratio_matches": 240,
       "dem_matches": 240,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     },
@@ -356,6 +425,9 @@
       "ratio_matches": 240,
       "dem_matches": 240,
       "ransac_inliers": 0,
+      "ransac_attempted": true,
+      "ransac_ok": false,
+      "ransac_returned_count": null,
       "spatial_points": 0,
       "status": "insufficient_ransac_inliers"
     }

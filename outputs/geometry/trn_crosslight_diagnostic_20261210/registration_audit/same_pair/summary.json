@@ -1,0 +1,37 @@
+{
+  "candidate_count": 767,
+  "finite_count": 767,
+  "histogram_bin_px": 8,
+  "top_bins": [
+    {
+      "du_bin": -1,
+      "dv_bin": -1,
+      "count": 185
+    },
+    {
+      "du_bin": 0,
+      "dv_bin": -1,
+      "count": 128
+    },
+    {
+      "du_bin": -1,
+      "dv_bin": 0,
+      "count": 82
+    },
+    {
+      "du_bin": 0,
+      "dv_bin": 0,
+      "count": 57
+    },
+    {
+      "du_bin": -112,
+      "dv_bin": 43,
+      "count": 2
+    }
+  ],
+  "within_20px_of_nominal": 452,
+  "sun_campt_files": [
+    "campt_left.pvl",
+    "campt_third.pvl"
+  ]
+}

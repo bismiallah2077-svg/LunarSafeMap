@@ -27,7 +27,9 @@ def match_frame(map_image, map_valid, frame, support, map_transform,
     frame_kp, frame_desc = sift.detectAndCompute(right, support)
     result = {"map_keypoints": len(map_kp), "frame_keypoints": len(frame_kp),
               "ratio_matches": 0, "dem_matches": 0, "ransac_inliers": 0,
-              "spatial_points": 0, "status": "no_descriptors"}
+              "ransac_attempted": False, "ransac_ok": None,
+              "ransac_returned_count": None, "spatial_points": 0,
+              "status": "no_descriptors"}
     if map_desc is None or frame_desc is None or len(frame_desc) < 2:
         return result
     neighbors = cv2.BFMatcher(cv2.NORM_L2).knnMatch(map_desc, frame_desc, k=2)
@@ -49,6 +51,7 @@ def match_frame(map_image, map_valid, frame, support, map_transform,
         result["status"] = "insufficient_dem_matches"
         return result
     cv2.setRNGSeed(seed)
+    result["ransac_attempted"] = True
     try:
         ok, _, _, inliers = cv2.solvePnPRansac(
             points.astype(np.float64), frame_pixels.astype(np.float64),
@@ -58,6 +61,8 @@ def match_frame(map_image, map_valid, frame, support, map_transform,
     except cv2.error:
         result["status"] = "ransac_error"
         return result
+    result["ransac_ok"] = bool(ok)
+    result["ransac_returned_count"] = len(inliers) if inliers is not None else None
     result["ransac_inliers"] = len(inliers) if inliers is not None else 0
     if not ok or inliers is None or len(inliers) < min_inliers:
         result["status"] = "insufficient_ransac_inliers"

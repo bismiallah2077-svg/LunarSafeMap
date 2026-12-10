@@ -1,0 +1,64 @@
+Group = GroundPoint
+  Filename                   = data/raw/trn_independent/M1412863252LE_cal.cub
+  Sample                     = 4363.5946292068
+  Line                       = 20918.362450788
+  PixelValue                 = 0.015363481
+  RightAscension             = 3.0482936535217 <DEGREE>
+  Declination                = -7.6295189064962 <DEGREE>
+  PlanetocentricLatitude     = 9.338 <DEGREE>
+  PlanetographicLatitude     = 9.338 <DEGREE>
+  PositiveEast360Longitude   = 354.847 <DEGREE>
+  PositiveEast180Longitude   = -5.1529999999999 <DEGREE>
+  PositiveWest360Longitude   = 5.153 <DEGREE>
+  PositiveWest180Longitude   = 5.153 <DEGREE>
+  BodyFixedCoordinate        = (1707.0807983323, -153.94470355473,
+                                281.84697725326) <km>
+  LocalRadius                = 1737026.6383605 <meters>
+  SampleResolution           = 0.82804153440366 <meters/pixel>
+  LineResolution             = 0.82804153440366 <meters/pixel>
+  ObliqueDetectorResolution  = 0.82873248476535 <meters>
+  ObliquePixelResolution     = 0.82873248476535 <meters/pix>
+  ObliqueLineResolution      = 0.82873248476535 <meters>
+  ObliqueSampleResolution    = 0.82873248476535 <meters>
+
+  # Spacecraft Information
+  SpacecraftPosition         = (1788.489184901, -160.35911620386,
+                                295.28630476567) <km>
+  SpacecraftAzimuth          = 5.5076738720582 <DEGREE>
+  SlantDistance              = 82.759202718829 <km>
+  TargetCenterDistance       = 1819.7809242982 <km>
+  SubSpacecraftLatitude      = 9.3383751830952 <DEGREE>
+  SubSpacecraftLongitude     = 354.87645913745 <DEGREE>
+  SpacecraftAltitude         = 82.778781658298 <km>
+  OffNadirAngle              = 0.6101849098043 <DEGREE>
+  SubSpacecraftGroundAzimuth = 89.258155257433 <DEGREE>
+
+  # Sun Information
+  SunPosition                = (57309637.682739, -140859930.75162,
+                                3825374.1472864) <km>
+  SubSolarAzimuth            = 187.77775642874 <DEGREE>
+  SolarDistance              = 1.0168552748355 <AU>
+  SubSolarLatitude           = 1.4409719044021 <DEGREE>
+  SubSolarLongitude          = 292.13922015198 <DEGREE>
+  SubSolarGroundAzimuth      = 266.80684144096 <DEGREE>
+
+  # Illumination and Other
+  Phase                      = 63.484861365779 <DEGREE>
+  Incidence                  = 62.846186910828 <DEGREE>
+  Emission                   = 0.63925611872103 <DEGREE>
+  NorthAzimuth               = 95.249947791173 <DEGREE>
+
+  # Time
+  EphemerisTime              = 711496065.66017 <seconds>
+  UTC                        = 2022-07-19T09:46:36.4765639
+  LocalSolarTime             = 16.180518653216 <hour>
+  SolarLongitude             = 73.644858189276 <DEGREE>
+
+  # Look Direction Unit Vectors in Body Fixed, J2000, and Camera Coordinate Systems.
+  LookDirectionBodyFixed     = (-0.98367775580698, 0.077506923271311,
+                                -0.1623907311873)
+  LookDirectionJ2000         = (0.98974486305901, 0.052706914368975,
+                                -0.13276704118862)
+  LookDirectionCamera        = (-2.44249065417534e-15, 0.018109883204003,
+                                0.99983600261759)
+End_Group

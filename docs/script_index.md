@@ -252,6 +252,7 @@ python tests/test_script_index.py
 | `scripts/run_trn_multiblock.py` | 多地块多高度合成位姿及覆盖率实验 |
 | `scripts/render_final_safety_route_maps.py` | 从正式 C 图和 V2 路线重绘可浏览地图 |
 | `scripts/diagnose_trn_crosslight.py` | 固定参数的同源／第三景特征与几何内点对照 |
+| `scripts/audit_trn_crosslight_registration.py` | 第三景候选位移、同源正控及目视坑中心配准审计 |
 | `tests/test_geometry_trn_bootstrap.py` | TRN 相机、匹配与解算基础测试 |
 | `tests/test_geometry_trn_disparity_terrain.py` | 视差地形关系测试 |
 | `tests/test_geometry_trn_multiblock.py` | 地理留出与固定校准测试 |

@@ -1,0 +1,54 @@
+{
+  "candidate_count": 263,
+  "finite_count": 263,
+  "histogram_bin_px": 8,
+  "top_bins": [
+    {
+      "du_bin": -119,
+      "dv_bin": -15,
+      "count": 3
+    },
+    {
+      "du_bin": -130,
+      "dv_bin": -74,
+      "count": 2
+    },
+    {
+      "du_bin": -130,
+      "dv_bin": -73,
+      "count": 2
+    },
+    {
+      "du_bin": -114,
+      "dv_bin": -107,
+      "count": 2
+    },
+    {
+      "du_bin": -101,
+      "dv_bin": -88,
+      "count": 2
+    }
+  ],
+  "within_20px_of_nominal": 0,
+  "sun_campt_files": [
+    "campt_left.pvl",
+    "campt_third.pvl"
+  ],
+  "manual_crater_ties": {
+    "count": 6,
+    "median_third_minus_left_col_row_m": [
+      -14.0,
+      -28.5
+    ],
+    "median_offset_norm_m": 31.752952618614856,
+    "range_col_m": [
+      -24.0,
+      4.0
+    ],
+    "range_row_m": [
+      -31.0,
+      -23.0
+    ],
+    "selection_uncertainty": "visual centers, approximately 5-10 m per image"
+  }
+}
