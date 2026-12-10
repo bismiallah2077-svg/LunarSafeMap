@@ -10,7 +10,8 @@
     "roughness_window_m": 180,
     "v2_slope_neighborhood": "strict_center",
     "slope_limits_deg": [
-      15
+      15,
+      20
     ],
     "micro_roughness_limits_m": [
       1,
@@ -25,7 +26,7 @@
       "tested_obstacle_height_m": 0.1,
       "source_url": "https://science.nasa.gov/mission/viper/rover-and-instruments/",
       "mobility_requirements_url": "https://ntrs.nasa.gov/api/citations/20220000441/downloads/viper-mobility-2022-01-27.pdf",
-      "interpretation": "15 deg total-terrain-slope screen; 180 m micro-roughness 1/2 m remains an experimental sensitivity parameter; 20 m DEM cannot test 10 cm obstacles or 25 cm clearance"
+      "interpretation": "15 deg total-terrain-slope screen uses the public VIPER reference; 20 deg is a non-VIPER edge-fix sensitivity control; 180 m micro-roughness 1/2 m remains an experimental sensitivity parameter; 20 m DEM cannot test 10 cm obstacles or 25 cm clearance"
     }
   },
   "bridge": [
@@ -78,7 +79,7 @@
     }
   },
   "input_sha256": {
-    "configs/geometry_rover_v2_viper_reference.json": "cfcd6e2ee8775fe6e76a79bfee46a9bef9ce54575fdb55343b2f111f1e12ff46",
+    "configs/geometry_rover_v2_viper_reference.json": "37e9160f7f2b8dd78b10f11395405e4debbde578b9b9448f0b316397204ba7f6",
     "configs/geometry_route_cost.json": "afd09429c0a6df8bc2089b7b8670b140df75ad18b127286e00f03420bd1ec1a2",
     "outputs/formal_abc_20261203/route.C20m.v1/run_manifest.json": "40abcf326fca30d90189c8c9b4a0c8cd6bbafe3b8400b140b9f0e450207d7bcd",
     "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif": "d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39",
