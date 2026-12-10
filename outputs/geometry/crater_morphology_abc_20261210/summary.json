@@ -1,0 +1,18 @@
+{
+  "catalogue_candidates_center_valid_C": 4,
+  "candidate_rows": [
+    255,
+    303,
+    339,
+    386
+  ],
+  "measured_branch_scale_rows": 18,
+  "profile_rule": "8 fixed azimuths, sample step equals 4/20 m support; floor median within 0.25R, rim p90 over 0.75-1.25R, wall slope p90 over 0.25-1.0R; >=4 valid profiles",
+  "caveat": "fixed SLDEM-derived catalogue centers and diameters; not independently refined crater rims",
+  "input_sha256": {
+    "outputs/week6/craters_detected.csv": "a68c4a0af9aa60a5cff872ab3271957e36981d310e8deaac7ba921f279ab5f6b",
+    "outputs/formal_abc_20261203/A/stereo/run-DEM.tif": "08f7343f75bc8040c5263a383d74dbed360dfe9135f4baa08ea80b4987ed19aa",
+    "outputs/formal_abc_20261203/B/stereo/run-DEM.tif": "862651c1cfc2e798d7815adb827de843a232c86d38a5303d71797a138de67668",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4"
+  }
+}

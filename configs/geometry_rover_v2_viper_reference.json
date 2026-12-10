@@ -1,0 +1,24 @@
+{
+  "dem": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+  "route_config": "configs/geometry_route_cost.json",
+  "coverage_reason": "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/coverage_loss_reason.tif",
+  "crater_hazard": "outputs/week7/hazard_crater.tif",
+  "nac_map": "outputs/formal_abc_20261203/B/mapproject/left_map.tif",
+  "output_dir": "outputs/formal_abc_20261203/route.C20m.v2_viper_reference",
+  "support_m": 20,
+  "roughness_window_m": 180,
+  "v2_slope_neighborhood": "strict_center",
+  "slope_limits_deg": [15],
+  "micro_roughness_limits_m": [1, 2],
+  "slope_cost_beta": 3,
+  "endpoint_relocation_max_pixels": 2,
+  "vehicle_reference": {
+    "name": "NASA VIPER public mobility reference",
+    "slope_limit_deg": 15,
+    "minimum_ground_clearance_m": 0.25,
+    "tested_obstacle_height_m": 0.10,
+    "source_url": "https://science.nasa.gov/mission/viper/rover-and-instruments/",
+    "mobility_requirements_url": "https://ntrs.nasa.gov/api/citations/20220000441/downloads/viper-mobility-2022-01-27.pdf",
+    "interpretation": "15 deg total-terrain-slope screen; 180 m micro-roughness 1/2 m remains an experimental sensitivity parameter; 20 m DEM cannot test 10 cm obstacles or 25 cm clearance"
+  }
+}

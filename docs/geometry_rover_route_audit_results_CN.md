@@ -1,5 +1,7 @@
 # 坡度加权 V2 线路的 NAC／4 m DEM 分段审计
 
+本页保留原 V2 口径；后续严格边缘坡度与 VIPER 参考场景的重算见[几何敏感性拓展](geometry_sensitivity_extensions_CN.md)。
+
 运行于 2026-12-07。方法接口见
 [巡视走廊与下降 TRN 协议](geometry_rover_audit_trn_protocol_CN.md)。
 输入为 C 的 4 m DEM、BA 后左景 1 m NAC 正射影像，以及 V2 的

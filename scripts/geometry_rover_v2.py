@@ -75,6 +75,23 @@ def endpoint_connection(mask: np.ndarray, start: tuple[int, int],
             "connected": bool(first and first == second)}
 
 
+def nearest_valid_endpoint(mask: np.ndarray, point: tuple[int, int],
+                           radius: int) -> tuple[int, int]:
+    """Move an excluded boundary endpoint to the nearest valid cell, deterministically."""
+    if mask[point] or radius <= 0:
+        return point
+    row, col = point
+    candidates = [(dr*dr + dc*dc, row+dr, col+dc)
+                  for dr in range(-radius, radius+1)
+                  for dc in range(-radius, radius+1)
+                  if 0 <= row+dr < mask.shape[0] and 0 <= col+dc < mask.shape[1]
+                  and mask[row+dr, col+dc]]
+    if not candidates:
+        return point
+    _, moved_row, moved_col = min(candidates)
+    return moved_row, moved_col
+
+
 def slope_cost_density(slope_deg: np.ndarray, limit_deg: float,
                        beta: float) -> np.ndarray:
     """Dimensionless sensitivity cost; beta is not a calibrated energy model."""
@@ -193,7 +210,8 @@ def run(config_path: Path) -> Path:
     micro, micro_good = detrended_roughness(
         aggregated, dem_good, support, config["roughness_window_m"])
     slope_v2, _, slope_good = terrain_metrics(
-        aggregated, dem_good, support, config["roughness_window_m"])
+        aggregated, dem_good, support, config["roughness_window_m"],
+        slope_neighborhood=config.get("v2_slope_neighborhood", "legacy_nearest"))
     valid_v2 = gross_good & micro_good & slope_good
 
     scenarios = {"landing_soft": baseline,
@@ -240,9 +258,17 @@ def run(config_path: Path) -> Path:
                          "geometry": {"coordinates": coords}})
 
     for name, mask in scenarios.items():
-        row = {"scenario": name, **endpoint_connection(mask, start, goal)}
+        radius = int(config.get("endpoint_relocation_max_pixels", 0)) if name.startswith("rover_") else 0
+        local_start = nearest_valid_endpoint(mask, start, radius)
+        local_goal = nearest_valid_endpoint(mask, goal, radius)
+        row = {"scenario": name, **endpoint_connection(mask, local_start, local_goal)}
+        if "endpoint_relocation_max_pixels" in config:
+            row.update(start_relocation_m=float(support*np.linalg.norm(
+                           np.subtract(local_start, start))),
+                       goal_relocation_m=float(support*np.linalg.norm(
+                           np.subtract(local_goal, goal))))
         if name.startswith("rover_") and row["connected"]:
-            path = route(mask, np.ones(p.shape, dtype="float32"), start, goal, support)
+            path = route(mask, np.ones(p.shape, dtype="float32"), local_start, local_goal, support)
             if path is None:
                 raise RuntimeError("V2 connectivity disagrees with A* route")
             row.update(describe_path(path, np.ones(p.shape, dtype="float32")))
@@ -252,11 +278,15 @@ def run(config_path: Path) -> Path:
                 density = np.where(mask, slope_cost_density(slope_v2, 20, beta), 1)
                 row["route_cost_equivalent_m"] = describe_path(path, density)["route_cost_equivalent_m"]
                 rows.append(row)
-                weighted = route(mask, density, start, goal, support)
+                weighted = route(mask, density, local_start, local_goal, support)
                 if weighted is None:
                     raise RuntimeError("weighted route unexpectedly failed")
                 weighted_name = name + "_slope_weighted"
-                rows.append({"scenario": weighted_name, **endpoint_connection(mask, start, goal),
+                rows.append({"scenario": weighted_name,
+                             **endpoint_connection(mask, local_start, local_goal),
+                             **({key: row[key] for key in
+                                ("start_relocation_m", "goal_relocation_m")}
+                               if "endpoint_relocation_max_pixels" in config else {}),
                              **describe_path(weighted, density)})
                 add_feature(weighted_name, weighted, beta)
             else:

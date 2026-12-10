@@ -203,6 +203,7 @@ def terrain_metrics(
     valid: np.ndarray,
     pixel_m: float,
     roughness_window_m: float | None = None,
+    slope_neighborhood: str = "legacy_nearest",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Return slope and raw local elevation standard deviation.
 
@@ -218,11 +219,22 @@ def terrain_metrics(
         empty = np.full(z.shape, np.nan, dtype="float64")
         return empty.copy(), empty, mask
 
-    nearest_indices = ndimage.distance_transform_edt(
-        ~mask, return_distances=False, return_indices=True
-    )
-    filled = z[tuple(nearest_indices)]
-    gy, gx = np.gradient(filled, pixel_m, pixel_m)
+    if slope_neighborhood == "legacy_nearest":
+        nearest_indices = ndimage.distance_transform_edt(
+            ~mask, return_distances=False, return_indices=True
+        )
+        gradients = z[tuple(nearest_indices)]
+        slope_support = mask
+    elif slope_neighborhood == "strict_center":
+        gradients = np.where(mask, z, 0.0)
+        slope_support = np.zeros_like(mask)
+        slope_support[1:-1, 1:-1] = (
+            mask[1:-1, 1:-1] & mask[:-2, 1:-1] & mask[2:, 1:-1]
+            & mask[1:-1, :-2] & mask[1:-1, 2:]
+        )
+    else:
+        raise ValueError("unknown slope neighborhood")
+    gy, gx = np.gradient(gradients, pixel_m, pixel_m)
     slope = np.degrees(np.arctan(np.hypot(gx, gy)))
 
     window_pixels = (
@@ -244,7 +256,7 @@ def terrain_metrics(
     mean = first / np.maximum(count, 1.0)
     variance = np.maximum(second / np.maximum(count, 1.0) - mean * mean, 0.0)
     roughness = np.sqrt(variance)
-    good = mask & (count > 0.5 * window_area)
+    good = mask & slope_support & (count > 0.5 * window_area)
     return np.where(good, slope, np.nan), np.where(good, roughness, np.nan), good
 
 

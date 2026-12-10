@@ -1,0 +1,24 @@
+{
+  "domain": "C branch 20 m; same DEM, fixed crater hazard and class edge; gross mask excluded",
+  "common_pixels": 431960,
+  "pixel_area_m2": 400.0,
+  "fixed_class_mismatch_pixels": 0,
+  "draws": 500,
+  "seed": 20261210,
+  "ahp_prior": "Week 8 Dirichlet weights concentration 15; discrete slope and roughness thresholds; crater catalogue and buffer fixed",
+  "mean_geometry_flip_probability": 0.037437605036853214,
+  "mean_ahp_flip_probability": 0.1290607899427414,
+  "mean_flip_probability_difference_ahp_minus_geometry": 0.09162319257081408,
+  "geometry_transition_fraction_05_to_95": 0.1553685526437633,
+  "ahp_transition_fraction_05_to_95": 0.5107278451708491,
+  "ahp_flip_exceeds_geometry_by_0p1_fraction": 0.3666844152236318,
+  "geometry_flip_exceeds_ahp_by_0p1_fraction": 0.0019098990647282155,
+  "input_sha256": {
+    "configs/geometry_rover_v2.json": "188de92a2de24b7a3e08d65d57d48e15dda380594a49b60e35283f05d1b786ef",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "outputs/week7/hazard_crater.tif": "5da1780bd3706ec3f876c90eda0992a18fb204213d60ffd8854a3ab9de18a853",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/prob_safe_core.tif": "d8fc0827b185af67eade24bae05e0b46f39cd9237186f0a1ad99e06f30d15a39",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/deterministic_class.tif": "15443f3c8bdee4e79a7b3e318aa6455bce0cfdb472576ab947edd36fa8a7e311",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/support_20m/known_gross_error_mask.tif": "5e1bd057d4dc126cdaf1cf35f2e4b899f600bc661205b1df2663403e6d8bd953"
+  }
+}

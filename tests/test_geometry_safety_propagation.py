@@ -67,6 +67,20 @@ class GeometrySafetyArrayModelTest(unittest.TestCase):
         self.assertEqual(roughness_window_pixels(20.0, 180.0), 9)
         self.assertEqual(roughness_window_pixels(59.0, 180.0), 3)
 
+    def test_strict_slope_excludes_half_gradient_at_nodata_edge(self):
+        z = np.tile(np.arange(5, dtype=float) * 20, (5, 1))
+        valid = np.ones(z.shape, dtype=bool)
+        valid[:, -1] = False
+        legacy, _, legacy_good = terrain_metrics(z, valid, 20)
+        strict, _, strict_good = terrain_metrics(
+            z, valid, 20, slope_neighborhood="strict_center")
+        self.assertTrue(legacy_good[2, 3])
+        self.assertAlmostEqual(legacy[2, 3], np.degrees(np.arctan(0.5)))
+        self.assertFalse(strict_good[2, 3])
+        self.assertTrue(np.isnan(strict[2, 3]))
+        self.assertTrue(strict_good[2, 2])
+        self.assertAlmostEqual(strict[2, 2], 45.0)
+
     def test_coverage_loss_separates_row_span_exterior_from_internal_holes(self):
         footprint_valid = np.array(
             [

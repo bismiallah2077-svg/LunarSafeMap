@@ -1,0 +1,15 @@
+metric,value
+domain,"C branch 20 m; same DEM, fixed crater hazard and class edge; gross mask excluded"
+common_pixels,431960
+pixel_area_m2,400.0
+fixed_class_mismatch_pixels,0
+draws,500
+seed,20261210
+ahp_prior,Week 8 Dirichlet weights concentration 15; discrete slope and roughness thresholds; crater catalogue and buffer fixed
+mean_geometry_flip_probability,0.037437605036853214
+mean_ahp_flip_probability,0.1290607899427414
+mean_flip_probability_difference_ahp_minus_geometry,0.09162319257081408
+geometry_transition_fraction_05_to_95,0.1553685526437633
+ahp_transition_fraction_05_to_95,0.5107278451708491
+ahp_flip_exceeds_geometry_by_0p1_fraction,0.3666844152236318
+geometry_flip_exceeds_ahp_by_0p1_fraction,0.0019098990647282155

@@ -266,3 +266,7 @@ python tests/test_script_index.py
 | `configs/geometry_trn_multiblock_extension.json` | 三开发块到三新增块的固定校准检验 |
 | `configs/geometry_trn_crosslight_south.json` | 第三景 NAC 南块异光照匹配试验配置 |
 | `configs/geometry_trn_crosslight_diagnostic.json` | 异光照失败归因和固定参数对照配置 |
+| `scripts/compare_geometry_ahp_uncertainty.py` | 同一 C 20 m 网格上的几何与 AHP 参数敏感性对比 |
+| `scripts/compare_crater_morphology_abc.py` | A/B/C 坑深、坑壁坡度与深径比的 4/20 m 剖面对比 |
+| `configs/geometry_rover_v2_viper_reference.json` | 严格边缘坡度与 VIPER 公开坡度参考场景 |
+| `tests/test_compare_crater_morphology_abc.py` | 坑形剖面解析几何及缺失覆盖测试 |

@@ -206,6 +206,14 @@ pose-solver success; it does not supply an external position reference.
 shows that relaxed descriptor ratio, CLAHE, and a wider geometric gate still
 leave the third image without a usable landmark set.
 
+### Geometry sensitivity extensions
+
+The [three linked sensitivity experiments](docs/geometry_sensitivity_extensions_CN.md)
+compare C geometry error with AHP weight and threshold choices on one 20 m
+domain, rerun the rover V2 bridge with strict boundary slopes and a public
+VIPER slope reference, and measure three covered crater profiles across
+A/B/C at 4 m and 20 m support. They reuse the existing imagery and DEMs.
+
 ## Environments
 
 ### Python geospatial environment
