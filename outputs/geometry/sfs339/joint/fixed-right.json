@@ -1,0 +1,14 @@
+[
+  "/home/zwx/miniconda3/envs/asp/bin/sfs",
+  "-i",
+  "outputs/geometry/sfs339/joint/fixed-DEM-final.tif",
+  "-o",
+  "outputs/geometry/sfs339/joint/fixed-right",
+  "--bundle-adjust-prefix",
+  "outputs/geometry/sfs339/joint/cam",
+  "--save-sim-intensity-only",
+  "--save-meas-intensity-only",
+  "--threads",
+  "2",
+  "data/interim/nac_pair/M1406995626LE_cal.cub"
+]

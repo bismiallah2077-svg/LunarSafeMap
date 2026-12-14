@@ -1,0 +1,9 @@
+{
+  "seed": 20261214,
+  "bootstrap": 2000,
+  "inputs": {
+    "paired.csv": "1facbb8d2d4b2304f805e7d55b49bc219348c94f733eceb2ee389b012da720e3",
+    "scales.csv": "f6356ea59da0ee8beae150e27a22f3cedf048163ffd608666d72064d1f725dcc",
+    "review.csv": "13243d7a0f7e5e494ef5daeb43c2e955687c9258e6fdc307f3ab7f7930e80027"
+  }
+}

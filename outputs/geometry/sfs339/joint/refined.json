@@ -1,0 +1,14 @@
+[
+  "/home/zwx/miniconda3/envs/asp/bin/sfs",
+  "-i",
+  "outputs/geometry/sfs339/S1.tif",
+  "-o",
+  "outputs/geometry/sfs339/joint/refined",
+  "--bundle-adjust-prefix",
+  "outputs/geometry/sfs339/joint/cam",
+  "--save-sim-intensity-only",
+  "--save-meas-intensity-only",
+  "--threads",
+  "2",
+  "data/raw/trn_independent/M1412863252LE_cal.cub"
+]

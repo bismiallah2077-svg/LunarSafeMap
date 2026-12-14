@@ -1,0 +1,21 @@
+[
+  "/home/zwx/miniconda3/envs/asp/bin/sfs",
+  "-i",
+  "outputs/geometry/sfs339/S1.tif",
+  "-o",
+  "outputs/geometry/sfs339/joint/fixed",
+  "--threads",
+  "4",
+  "--use-approx-camera-models",
+  "--crop-input-images",
+  "--bundle-adjust-prefix",
+  "outputs/geometry/sfs339/joint/cam",
+  "-n",
+  "25",
+  "--smoothness-weight",
+  "0.02",
+  "--initial-dem-constraint-weight",
+  "0.01",
+  "data/interim/nac_pair/M1406988604LE_cal.cub",
+  "data/raw/trn_independent/M1412863252LE_cal.cub"
+]

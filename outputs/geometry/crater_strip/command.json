@@ -1,0 +1,19 @@
+[
+  "/home/zwx/miniconda3/envs/asp/bin/mapproject",
+  "--threads",
+  "4",
+  "--tr",
+  "1",
+  "--t_srs",
+  "+proj=eqc +lat_ts=0 +lat_0=0 +lon_0=354.81 +R=1737400 +units=m +no_defs",
+  "--t_projwin",
+  "-5040",
+  "274980",
+  "5040",
+  "324060",
+  "--bundle-adjust-prefix",
+  "outputs/geometry/trn_c_ortho_directionfix_20261208/cameras/run",
+  "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif",
+  "data/interim/nac_pair/M1406988604LE_cal.cub",
+  "outputs/geometry/crater_strip/left.tif"
+]

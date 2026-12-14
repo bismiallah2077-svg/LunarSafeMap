@@ -4,6 +4,16 @@ LunarSafeMap is an undergraduate research project for learning and reproducing p
 
 ## Current Progress
 
+### Stereo, shape from shading and crater measurements
+
+The [rim profile check](docs/crater_frame_check_CN.md) led to a [512 m SfS pilot](docs/sfs_rim_pilot_CN.md), a [weight sweep](docs/sfs339_scan_CN.md) and a [cross-illumination test](docs/sfs339_joint_CN.md). Fitting relative albedo improved brightness prediction. The control elevations did not establish an independent height gain, so the crater measurements retain the 4 m stereo DEM.
+
+The [small-crater pilot](docs/nac_crater_pilot_CN.md), [synthetic scale tests](docs/crater_scale_model_CN.md) and [joint depth and diameter recovery](docs/crater_joint_CN.md) lead to a [65-crater strip study](docs/crater_strip_CN.md). At 10% tolerance the [stability model](docs/crater_stability_CN.md) reaches 90% predicted agreement with the 4 m reference at 16.01 pixels across a crater. The [sensitivity analysis](docs/crater_robustness_CN.md) shows how this estimate depends on tolerance and sample selection.
+
+![Relative depth-to-diameter stability and sampling thresholds](outputs/geometry/crater_strip/robustness/robustness.png)
+
+To reproduce the statistical analysis from the included tables, run `python scripts/crater_stability.py` and `python scripts/crater_robustness.py` from the repository root with NumPy, SciPy and Matplotlib. Rebuilding the upstream terrain and imagery requires the local NAC, ISIS and ASP products.
+
 ### Week 1-2: Environment & Planetary Data
 
 - WSL2 Ubuntu 24.04 + conda environments (`asp`, `lunarsafe`)

@@ -268,5 +268,26 @@ python tests/test_script_index.py
 | `configs/geometry_trn_crosslight_diagnostic.json` | 异光照失败归因和固定参数对照配置 |
 | `scripts/compare_geometry_ahp_uncertainty.py` | 同一 C 20 m 网格上的几何与 AHP 参数敏感性对比 |
 | `scripts/compare_crater_morphology_abc.py` | A/B/C 坑深、坑壁坡度与深径比的 4/20 m 剖面对比 |
+| `scripts/crater_frame_check.py` | B/C 同名剖面与固定坐标坑深对照，见[实验记录](crater_frame_check_CN.md) |
+| `scripts/sfs_rim_pilot.py` | 339 号坑东缘立体基准、插值与单景、双景 SfS |
+| `scripts/sfs_rim_metrics.py` | 坑缘内部高程、坡度与参与拟合的影像残差 |
+| `scripts/sfs339_scan.py` | 339 号坑双景 SfS 八组参数扫描 |
+| `scripts/sfs339_registration.py` | S1 正演与第三景分块相关配准 |
+| `scripts/sfs339_forward.py` | 第三景相机局部修正与跨光照正演 |
+| `scripts/sfs339_eval.py` | 正交分解、控制点复核与留出评价，见[报告](sfs339_scan_CN.md) |
+| `scripts/sfs339_joint.py` | 局部配准与跨光照反照率对照 |
+| `scripts/sfs339_joint_metrics.py` | 右景和控制点复核，见[报告](sfs339_joint_CN.md) |
+| `scripts/nac_crater_pilot.py` | 南侧地形候选、NAC 影像复核与[小坑量测](nac_crater_pilot_CN.md) |
+| `scripts/crater_scale_model.py` | [固定坑径的深径比误差模型](crater_scale_model_CN.md)与合成检验 |
+| `scripts/crater_joint.py` | 联合量测坑径与坑深，生成[可靠性判据图](crater_joint_CN.md) |
+| `scripts/crater_joint_check.py` | 验证误差场增量、复测 C02、汇总离散直径门槛 |
+| `scripts/crater_strip_ortho.py` | 本地左景全条带 C 正射 |
+| `scripts/crater_strip_scan.py` | 七尺度地形候选筛查 |
+| `scripts/crater_strip_review.py` | NAC 明暗模板排序与复核图 |
+| `scripts/crater_strip_scale.py` | 多尺度多格网相位坑形量测 |
+| `scripts/crater_strip_summary.py` | [真实条带样本配对统计](crater_strip_CN.md) |
+| `scripts/crater_stability.py` | [深径比连续稳定性模型](crater_stability_CN.md)、逐坑与空间分块验证 |
+| `scripts/crater_robustness.py` | [深径比模型稳健性复核](crater_robustness_CN.md)、容差与选样对照 |
+| `tests/test_crater_robustness.py` | 相位门槛、概率曲线反解与同坑留出测试 |
 | `configs/geometry_rover_v2_viper_reference.json` | 严格边缘坡度与 VIPER 公开坡度参考场景 |
 | `tests/test_compare_crater_morphology_abc.py` | 坑形剖面解析几何及缺失覆盖测试 |

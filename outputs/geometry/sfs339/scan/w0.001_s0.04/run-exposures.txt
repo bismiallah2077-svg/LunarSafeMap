@@ -1,0 +1,2 @@
+data/interim/nac_pair/M1406988604LE_cal.cub 0.069381826147064812
+data/interim/nac_pair/M1406995626LE_cal.cub 0.059483177570801474
