@@ -1,0 +1,57 @@
+{
+  "rules": {
+    "seed": 20261214,
+    "sizes": [
+      4,
+      8,
+      16,
+      24
+    ],
+    "pct": [
+      5,
+      10,
+      20,
+      40,
+      60
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "radii": [
+      1,
+      3,
+      6,
+      9
+    ],
+    "budget_per_km2": 50,
+    "min_recovery": 0.8,
+    "train": [
+      48,
+      1328,
+      48,
+      1840
+    ],
+    "test": [
+      1424,
+      1744,
+      48,
+      1840
+    ],
+    "guard": 27,
+    "nms": 3,
+    "bootstrap": 2000
+  },
+  "sha256": {
+    "outputs/geometry/impact_light_02A_v1/run01/mask.tif": "f138cd19d220ad162e3ef05a0cb09ebb17751b977f7ce026a4f1e7a32edc49e8",
+    "outputs/geometry/impact_light_02A_v1/run01/summary.json": "71f559741248b07533c6b449d72677fd9d1f1600abdaef65eb1de98caed276bc",
+    "outputs/geometry/impact_light_02A_v1/run01/same_day.tif": "9094948c20a36dbf2c594db24b300b99241a8b3b53368f036121e2684e08894c",
+    "outputs/geometry/impact_light_02A_v1/run01/cross_date.tif": "ee966673a044e59df5cc8813f4e48f96e780fb53303e043ab177aa00e2fbc15b",
+    "/home/zwx/projects/LunarSafeMap/scripts/impact_inject.py": "6e279a783a6ac232892f225cea2692d8f1d254acbf08ce7414c5c0e1c3ce70f1",
+    "/home/zwx/projects/LunarSafeMap/scripts/impact_light.py": "53a7d10610dbcaa9bb700260a9d21ac84e6fe63549a88e4a4911d4f894a4dbf0"
+  },
+  "head": "8b25d08b8f80cebaf5013f0c1d1d027fb65e573a",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
+  "numpy": "2.5.1",
+  "scipy": "1.18.0"
+}

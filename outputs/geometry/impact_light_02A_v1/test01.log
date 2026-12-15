@@ -1,0 +1,15 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_impact_light.py::test_saved_support_and_metrics
+tests/test_impact_light.py::test_saved_support_and_metrics
+tests/test_impact_light.py::test_saved_support_and_metrics
+tests/test_impact_light.py::test_saved_support_and_metrics
+tests/test_impact_light.py::test_saved_support_and_metrics
+tests/test_impact_light.py::test_saved_support_and_metrics
+tests/test_impact_light.py::test_saved_support_and_metrics
+tests/test_impact_light.py::test_saved_support_and_metrics
+  /home/zwx/projects/LunarSafeMap/tests/test_impact_light.py:84: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    a = ds.read(k)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

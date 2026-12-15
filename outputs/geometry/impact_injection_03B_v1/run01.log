@@ -1,0 +1,11 @@
+/home/zwx/projects/LunarSafeMap/scripts/impact_inject_clean.py:18: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  valid = ds.read(1).astype(bool)
+cross_date_gain 4 12 0.8116633296012878
+cross_date_terrain_gain 4 20 0.8116633296012878
+cross_date_gain 8 0 0.6558380126953125
+cross_date_terrain_gain 8 0 0.6558380126953125
+cross_date_gain 16 0 0.650833785533905
+cross_date_terrain_gain 16 0 0.650833785533905
+cross_date_gain 24 90 0.799437403678894
+cross_date_terrain_gain 24 101 0.799437403678894

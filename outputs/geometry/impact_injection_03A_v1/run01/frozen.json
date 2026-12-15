@@ -1,0 +1,9 @@
+{
+  "train_px": 2105801,
+  "thresholds": {
+    "same_day_gain": 0.10364474356174469,
+    "same_day_terrain_gain": 0.10378661751747131,
+    "cross_date_gain": 0.7863174080848694,
+    "cross_date_terrain_gain": 0.7764853835105896
+  }
+}

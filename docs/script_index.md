@@ -289,5 +289,98 @@ python tests/test_script_index.py
 | `scripts/crater_stability.py` | [深径比连续稳定性模型](crater_stability_CN.md)、逐坑与空间分块验证 |
 | `scripts/crater_robustness.py` | [深径比模型稳健性复核](crater_robustness_CN.md)、容差与选样对照 |
 | `tests/test_crater_robustness.py` | 相位门槛、概率曲线反解与同坑留出测试 |
+| `scripts/impact_pair_audit.py` | [新生撞击坑研究的南块跨期影像可比性与位移留出检验](impact_pair_audit_CN.md) |
+| `scripts/impact_light.py` | [02-A 南块光照校正](impact_light_CN.md)、遮挡掩膜、留区残差和位移敏感性 |
+| `scripts/impact_light_plot.py` | 生成 02-A 逐窗配对表、误差比较图和残差分布图 |
+| `tests/test_impact_light.py` | 冻结位移、光照方向、遮挡缺测、分区与留区隔离、栅格复算 |
+| `scripts/impact_inject.py` | [03-A 合成光学扰动](impact_injection_CN.md)、空间留出、检出与背景峰统计 |
+| `scripts/impact_inject_plot.py` | 03-A 两路径同日与跨期检出率图 |
+| `scripts/impact_inject_clean.py` | 03-B 冻结阈值的零背景尺度响应诊断 |
+| `tests/test_impact_inject.py` | 03-A 掩膜支持、注入、定位匹配与存盘结果核验 |
+| `scripts/impact_midas_map.py` | [MIDAS 单事件](impact_midas_CN.md) LOLA 正射 |
+| `scripts/impact_midas_register.py` | [MIDAS 单事件](impact_midas_CN.md) 仿射留出与变化峰 |
+| `scripts/impact_midas_measure.py` | [MIDAS 单事件](impact_midas_CN.md) 光学坑径及面积 |
+| `scripts/impact_midas_check.py` | [MIDAS 单事件](impact_midas_CN.md) 分类计数与参数复核 |
+| `scripts/impact_midas_intensity.py` | [05-B 强度与覆盖](impact_intensity_CN.md)，逐环核验及参数敏感性 |
+| `scripts/impact_midas_background.py` | 按扇区复核背景阈值和方向排序 |
+| `scripts/impact_midas_epochs.py` | [05-C 四期配准与留窗核验](impact_temporal_CN.md) |
+| `scripts/impact_midas_temporal.py` | 六对时间组合、方向强度与敏感性图 |
+| `scripts/impact_midas_spatial.py` | 时相间局部亮暗纹理相关性复核 |
+| `scripts/impact_midas_terrain.py` | [阶段 05](impact_stage05_CN.md) 9 月事件地形光照检验 |
+| `scripts/impact_march_native.py` | [阶段 05](impact_stage05_CN.md) 3 月事件原生条带与光度产品匹配 |
+| `scripts/impact_compare_events.py` | [阶段 05](impact_stage05_CN.md) 双事件统一光学量测 |
+| `scripts/impact_compare_check.py` | [阶段 05](impact_stage05_CN.md) 阈值对照与计数核验 |
 | `configs/geometry_rover_v2_viper_reference.json` | 严格边缘坡度与 VIPER 公开坡度参考场景 |
 | `tests/test_compare_crater_morphology_abc.py` | 坑形剖面解析几何及缺失覆盖测试 |
+
+| `scripts/impact_catalog_screen.py` | [06-A](impact_progress_CN.md) LROC 目录完整性核验、分层抽样和制图 |
+
+| `scripts/impact_geometry_screen.py` | [06-B](impact_progress_CN.md) 几何筛选 |
+
+| `scripts/impact_strip_fetch.py` | [06-B](impact_progress_CN.md) 裁片下载 |
+
+| `scripts/impact_strip_register.py` | [06-B](impact_progress_CN.md) 仿射试验 |
+
+| `scripts/impact_strip_projective.py` | [06-B](impact_progress_CN.md) 投影试验 |
+
+| `scripts/impact_strip_valid.py` | [06-B](impact_progress_CN.md) 掩膜配准 |
+
+| `scripts/impact_strip_quality.py` | [06-B](impact_progress_CN.md) 留出复核及图表 |
+
+| `scripts/impact_strip_local.py` | [06-B2](impact_progress_CN.md) v1 尺寸失败 |
+
+| `scripts/impact_strip_local_v2.py` | [06-B2](impact_progress_CN.md) 局部位移 |
+
+| `scripts/impact_local_check.py` | [06-B2](impact_progress_CN.md) 误差复算与绘图 |
+
+| `scripts/impact_center_review.py` | [06-C](impact_progress_CN.md) 候选复核和初测 |
+
+| `scripts/impact_review59.py` | [06-C](impact_progress_CN.md) 候选复核和初测 |
+
+| `scripts/impact_candidate_measure.py` | [06-C](impact_progress_CN.md) 候选复核和初测 |
+
+| `scripts/impact_candidate_shift.py` | [06-C](impact_progress_CN.md) 候选复核和初测 |
+
+| `scripts/impact_scale_control.py` | [06-C 尺度与背景对照](impact_theory_CN.md) |
+
+| `scripts/impact_radial_split.py` | [06-C](impact_progress_CN.md) 径向分区、亮暗贡献与回算 |
+
+| `scripts/impact_scale_fit.py` | [06-D](impact_stage06_CN.md) 尺度拟合与留出验证 |
+
+| `scripts/impact_scale_verify.py` | [06-D](impact_stage06_CN.md) 尺度拟合与留出验证 |
+
+| `scripts/impact_terrain_match.py` | [07](impact_stage07_CN.md) 坡面匹配 |
+
+| `scripts/impact_mechanism_controls.py` | [07](impact_stage07_CN.md) 同景和尺度对照 |
+
+| `scripts/impact_phase_fetch.py` | [07](impact_stage07_CN.md) 相位条带下载 |
+
+| `scripts/impact_march_response.py` | [07](impact_stage07_CN.md) 光度响应 |
+
+| `scripts/impact_attribution_check.py` | [07](impact_stage07_CN.md) 基线与样本复核 |
+
+## 撞击研究补强 2026-12-15
+
+|脚本|用途|
+|---|---|
+| `scripts/impact_extra_screen.py` | [补强](impact_supplement_CN.md) 扩样筛查 |
+| `scripts/impact_extra_fetch.py` | [补强](impact_supplement_CN.md) 条带下载 |
+| `scripts/impact_extra_register.py` | [补强](impact_supplement_CN.md) 影像配准 |
+| `scripts/impact_extra_review.py` | [补强](impact_supplement_CN.md) 候选图 |
+| `scripts/impact_internal_audit.py` | [补强](impact_supplement_CN.md) 内区质检 |
+| `scripts/impact_recenter.py` | [补强](impact_supplement_CN.md) 原组重配准 |
+| `scripts/impact_extra_center.py` | [补强](impact_supplement_CN.md) 新组重配准 |
+| `scripts/impact_retry_pair.py` | [补强](impact_supplement_CN.md) 扩大检索 |
+| `scripts/impact_extra_asp.py` | [补强](impact_supplement_CN.md) 精细正射 |
+| `scripts/impact_extra_asp_register.py` | [补强](impact_supplement_CN.md) 正射留出 |
+| `scripts/impact_external_check.py` | [补强](impact_supplement_CN.md) 外测评分 |
+| `scripts/impact_background_check.py` | [补强](impact_supplement_CN.md) 背景敏感性 |
+| `scripts/impact_radial_placebo.py` | [补强](impact_supplement_CN.md) 小窗选峰 |
+| `scripts/impact_wide_placebo.py` | [补强](impact_supplement_CN.md) 大窗选峰 |
+| `scripts/impact_supplement_check.py` | [补强](impact_supplement_CN.md) 汇总核验 |
+
+| `scripts/impact_mechanisms.py` | [阶段08](impact_stage08_CN.md) 机制检验 |
+
+| `scripts/impact_direction_check.py` | [阶段08](impact_stage08_CN.md) 机制检验 |
+
+| `scripts/impact_epoch_validation.py` | [阶段08](impact_stage08_CN.md) 机制检验 |

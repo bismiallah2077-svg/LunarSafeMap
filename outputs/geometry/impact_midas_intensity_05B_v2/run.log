@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/zwx/projects/LunarSafeMap/scripts/impact_midas_intensity.py", line 47, in <module>
+    assert m["n"]==int(row["area"]) and m["hits"]==int(row["bright"])+int(row["dark"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

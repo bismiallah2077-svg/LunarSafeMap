@@ -1,0 +1,60 @@
+{
+  "inputs": {
+    "left": "M1406988604LE",
+    "right": "M1406995626LE",
+    "independent": "M1412863252LE"
+  },
+  "grid_m": 1,
+  "search_radius_px": 48,
+  "tile_px": 256,
+  "overlap_km2": 6.93325,
+  "triple_km2": 6.93325,
+  "same_day": {
+    "tiles": 89,
+    "median_xy": [
+      0.0,
+      0.0
+    ],
+    "north_train": 40,
+    "fixed_xy": [
+      0,
+      0
+    ],
+    "south_test": 35,
+    "south_raw_fixed": [
+      0.9751175890871442,
+      0.9751175890871435
+    ],
+    "median_raw": 0.9749078257247862,
+    "median_peak": 0.9751576166581809,
+    "edge_hits": 0,
+    "distance_to_median_p50_p90": [
+      0.0,
+      1.0
+    ]
+  },
+  "cross_date": {
+    "tiles": 89,
+    "median_xy": [
+      -9.0,
+      -31.0
+    ],
+    "north_train": 40,
+    "fixed_xy": [
+      -9,
+      -31
+    ],
+    "south_test": 35,
+    "south_raw_fixed": [
+      -0.0018375033393796894,
+      -0.6132169516859581
+    ],
+    "median_raw": -0.0011081687815404273,
+    "median_peak": -0.6965131659091205,
+    "edge_hits": 0,
+    "distance_to_median_p50_p90": [
+      1.0,
+      2.0
+    ]
+  }
+}

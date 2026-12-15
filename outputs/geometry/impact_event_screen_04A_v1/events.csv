@@ -1,0 +1,3 @@
+local_id,priority,impact_date,lat_deg,lon_east_deg,location_role,diameter_approx_m,before,before_date,before_inc_deg,before_m_px,after,after_date,after_inc_deg,after_m_px,delta_inc_deg,diameter_px_coarser,dtm,dtm_m,dtm_stereo_date,dtm_role,event_source
+MIDAS-20130911,1,2013-09-11,-17.167,339.599,LROC_reported_site,34,M1119014742L,2013-03-27,24,0.82,M1149637354L,2014-03-16,23,0.91,1,37.36,SEPTIMPACT,5,2014-04-13,post_only,https://lroc.im-ldi.com/images/810
+MSFC-20130317,2,2013-03-17,20.7135,335.6698,flash_search_hint,18,M183689789L,2012-02-12,41,1.35,M1129645568L,2013-07-28,47,1.14,6,13.33,MARCH17,5,2014-07-17,post_only,https://science.nasa.gov/svs/march-17-2013-lunar-impact-forms-a-new-crater/

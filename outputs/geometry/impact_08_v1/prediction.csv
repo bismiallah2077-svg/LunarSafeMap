@@ -1,0 +1,379 @@
+ref,common,refit,record,model,error,strict
+500,False,False,11,Flat,0.3227836470736934,True
+500,False,False,19,Flat,1.055207682421378,True
+500,False,False,24,Flat,0.4550858798787331,False
+500,False,False,33,Flat,0.5175018678375761,True
+500,False,False,44,Flat,0.44027349890592143,True
+500,False,False,73,Flat,0.48111541906590527,True
+500,False,False,153,Flat,1.017978945317581,False
+500,False,False,163,Flat,1.0915699907495486,False
+500,False,False,213,Flat,0.6006282139147628,True
+500,False,False,11,Power,0.06607667812130792,True
+500,False,False,19,Power,0.7525738504989109,True
+500,False,False,24,Power,0.15245204795626596,False
+500,False,False,33,Power,0.21486803591510895,True
+500,False,False,44,Power,0.1376396669834543,True
+500,False,False,73,Power,0.1784815871434381,True
+500,False,False,153,Power,0.7153451133951139,False
+500,False,False,163,Power,0.7889361588270813,False
+500,False,False,213,Power,0.29799438199229566,True
+500,False,False,11,Exponential,0.047449419676358386,True
+500,False,False,19,Exponential,0.7675948173303264,True
+500,False,False,24,Exponential,0.16747301478768137,False
+500,False,False,33,Exponential,0.22988900274652438,True
+500,False,False,44,Exponential,0.1526606338148698,True
+500,False,False,73,Exponential,0.19350255397485353,True
+500,False,False,153,Exponential,0.7303660802265294,False
+500,False,False,163,Exponential,0.8039571256584969,False
+500,False,False,213,Exponential,0.3130153488237111,True
+500,False,False,11,Inverse cube,1.5602467076531819,True
+500,False,False,19,Inverse cube,0.827822672305497,True
+500,False,False,24,Inverse cube,1.427944474848142,False
+500,False,False,33,Inverse cube,1.3655284868892992,True
+500,False,False,44,Inverse cube,1.4427568558209536,True
+500,False,False,73,Inverse cube,1.40191493566097,True
+500,False,False,153,Inverse cube,0.8650514094092939,False
+500,False,False,163,Inverse cube,0.7914603639773267,False
+500,False,False,213,Inverse cube,1.2824021408121122,True
+500,False,False,11,Broken power,0.054091248601342436,True
+500,False,False,19,Broken power,0.7606509090747767,True
+500,False,False,24,Broken power,0.1605291065321318,False
+500,False,False,33,Broken power,0.22294509449097477,True
+500,False,False,44,Broken power,0.14571672555932014,True
+500,False,False,73,Broken power,0.18655864571930392,True
+500,False,False,153,Broken power,0.7234221719709796,False
+500,False,False,163,Broken power,0.7970132174029473,False
+500,False,False,213,Broken power,0.30607144056816155,True
+500,False,False,11,Cube + floor,0.11526392041237565,True
+500,False,False,19,Cube + floor,0.7909531317546676,True
+500,False,False,24,Cube + floor,0.19832292607371257,False
+500,False,False,33,Cube + floor,0.2532473171708656,True
+500,False,False,44,Cube + floor,0.17601894823921102,True
+500,False,False,73,Cube + floor,0.21686086839919475,True
+500,False,False,153,Cube + floor,0.7537243946508704,False
+500,False,False,163,Cube + floor,0.8273154400828381,False
+500,False,False,213,Cube + floor,0.33637366324805235,True
+500,False,True,11,Flat,0.3261050639034933,True
+500,False,True,19,Flat,1.0580725633977168,True
+500,False,True,24,Flat,0.443293639464209,False
+500,False,True,33,Flat,0.5143809820970828,True
+500,False,True,44,Flat,0.4327608068829705,True
+500,False,True,73,Flat,0.48093085457897705,True
+500,False,True,153,Flat,1.0177841954676619,False
+500,False,True,163,Flat,1.2749766212663667,False
+500,False,True,213,Flat,0.6136044636081935,True
+500,False,True,11,Power,0.06814638624221604,True
+500,False,True,19,Power,0.7513875498923115,True
+500,False,True,24,Power,0.1366086259588036,False
+500,False,True,33,Power,0.20769596859167735,True
+500,False,True,44,Power,0.12607579337756505,True
+500,False,True,73,Power,0.17424584107357163,True
+500,False,True,153,Power,0.7110991819622564,False
+500,False,True,163,Power,0.9682916077609613,False
+500,False,True,213,Power,0.30691945010278815,True
+500,False,True,11,Exponential,0.04909983615415555,True
+500,False,True,19,Exponential,0.7661064295991046,True
+500,False,True,24,Exponential,0.15132750566559663,False
+500,False,True,33,Exponential,0.22241484829847039,True
+500,False,True,44,Exponential,0.1407946730843581,True
+500,False,True,73,Exponential,0.18896472078036466,True
+500,False,True,153,Exponential,0.7258180616690494,False
+500,False,True,163,Exponential,0.9830104874677547,False
+500,False,True,213,Exponential,0.32163832980958124,True
+500,False,True,11,Inverse cube,1.556925290823382,True
+500,False,True,19,Inverse cube,0.8249577913291581,True
+500,False,True,24,Inverse cube,1.4397367152626661,False
+500,False,True,33,Inverse cube,1.3686493726297924,True
+500,False,True,44,Inverse cube,1.4502695478439047,True
+500,False,True,73,Inverse cube,1.402099500147898,True
+500,False,True,153,Inverse cube,0.8652461592592132,False
+500,False,True,163,Inverse cube,0.6080537334605084,False
+500,False,True,213,Inverse cube,1.2694258911186813,True
+500,False,True,11,Broken power,0.053412109410351676,True
+500,False,True,19,Broken power,0.7613138880236611,True
+500,False,True,24,Broken power,0.14653496409015326,False
+500,False,True,33,Broken power,0.21762230672302704,True
+500,False,True,44,Broken power,0.13600213150891474,True
+500,False,True,73,Broken power,0.18417217920492132,True
+500,False,True,153,Broken power,0.7210255200936061,False
+500,False,True,163,Broken power,0.9782179458923111,False
+500,False,True,213,Broken power,0.31684578823413784,True
+500,False,True,11,Cube + floor,0.11815896842593859,True
+500,False,True,19,Cube + floor,0.7921852074225,True
+500,False,True,24,Cube + floor,0.18806307264175892,False
+500,False,True,33,Cube + floor,0.24849362612186585,True
+500,False,True,44,Cube + floor,0.1668734509077536,True
+500,False,True,73,Cube + floor,0.21504349860376015,True
+500,False,True,153,Cube + floor,0.7518968394924449,False
+500,False,True,163,Cube + floor,1.00908926529115,False
+500,False,True,213,Cube + floor,0.34771710763297664,True
+500,True,False,11,Flat,0.3302319876029665,True
+500,True,False,19,Flat,1.0269283451701172,True
+500,True,False,24,Flat,0.4413386062210618,False
+500,True,False,33,Flat,0.52053328690309,True
+500,True,False,44,Flat,0.4879664641840387,True
+500,True,False,73,Flat,0.47163090642476874,True
+500,True,False,153,Flat,1.0354819689836288,False
+500,True,False,163,Flat,1.1136572096972583,False
+500,True,False,213,Flat,0.6076954579353028,True
+500,True,False,11,Power,0.0679074761107901,True
+500,True,False,19,Power,0.7221113514162879,True
+500,True,False,24,Power,0.1365216124672324,False
+500,True,False,33,Power,0.21571629314926036,True
+500,True,False,44,Power,0.18314947043020932,True
+500,True,False,73,Power,0.16681391267093934,True
+500,True,False,153,Power,0.7306649752297992,False
+500,True,False,163,Power,0.808840215943429,False
+500,True,False,213,Power,0.3028784641814734,True
+500,True,False,11,Exponential,0.05033469761794013,True
+500,True,False,19,Exponential,0.7376672288074991,True
+500,True,False,24,Exponential,0.15207748985844372,False
+500,True,False,33,Exponential,0.23127217054047167,True
+500,True,False,44,Exponential,0.1987053478214206,True
+500,True,False,73,Exponential,0.18236979006215057,True
+500,True,False,153,Exponential,0.7462208526210105,False
+500,True,False,163,Exponential,0.8243960933346403,False
+500,True,False,213,Exponential,0.31843434157268463,True
+500,True,False,11,Inverse cube,1.5527983671239085,True
+500,True,False,19,Inverse cube,0.856102009556758,True
+500,True,False,24,Inverse cube,1.4416917485058134,False
+500,True,False,33,Inverse cube,1.362497067823785,True
+500,True,False,44,Inverse cube,1.3950638905428365,True
+500,True,False,73,Inverse cube,1.4113994483021062,True
+500,True,False,153,Inverse cube,0.8475483857432463,False
+500,True,False,163,Inverse cube,0.7693731450296167,False
+500,True,False,213,Inverse cube,1.2753348967915723,True
+500,True,False,11,Broken power,0.05725886969312307,True
+500,True,False,19,Broken power,0.7292986119253332,True
+500,True,False,24,Broken power,0.14370887297627785,False
+500,True,False,33,Broken power,0.22290355365830586,True
+500,True,False,44,Broken power,0.1903367309392547,True
+500,True,False,73,Broken power,0.17400117317998479,True
+500,True,False,153,Broken power,0.7378522357388447,False
+500,True,False,163,Broken power,0.8160274764524744,False
+500,True,False,213,Broken power,0.3100657246905188,True
+500,True,False,11,Cube + floor,0.11719351833300566,True
+500,True,False,19,Cube + floor,0.7588677691592545,True
+500,True,False,24,Cube + floor,0.18320500114009375,False
+500,True,False,33,Cube + floor,0.25247271089222706,True
+500,True,False,44,Cube + floor,0.21990588817317594,True
+500,True,False,73,Cube + floor,0.20357033041390596,True
+500,True,False,153,Cube + floor,0.7674213929727659,False
+500,True,False,163,Cube + floor,0.8455966336863957,False
+500,True,False,213,Cube + floor,0.3396348819244401,True
+850,False,False,11,Flat,0.30790792401295436,True
+850,False,False,19,Flat,1.0648977094462764,True
+850,False,False,24,Flat,0.4937367601783622,False
+850,False,False,33,Flat,0.481253091450482,True
+850,False,False,44,Flat,0.4331759022096931,True
+850,False,False,73,Flat,0.4969666051330788,True
+850,False,False,153,Flat,1.0030590007768703,False
+850,False,False,163,Flat,1.051845941497066,False
+850,False,False,213,Flat,0.5530957012689864,True
+850,False,False,11,Power,0.06400067283543605,True
+850,False,False,19,Power,0.7730712714754672,True
+850,False,False,24,Power,0.2019103222075528,False
+850,False,False,33,Power,0.1894266534796725,True
+850,False,False,44,Power,0.14134946423888373,True
+850,False,False,73,Power,0.20514016716226938,True
+850,False,False,153,Power,0.7112325628060608,False
+850,False,False,163,Power,0.7600195035262565,False
+850,False,False,213,Power,0.26126926329817707,True
+850,False,False,11,Exponential,0.04610211674048998,True
+850,False,False,19,Exponential,0.787718775314834,True
+850,False,False,24,Exponential,0.21655782604691973,False
+850,False,False,33,Exponential,0.2040741573190394,True
+850,False,False,44,Exponential,0.15599696807825067,True
+850,False,False,73,Exponential,0.2197876710016362,True
+850,False,False,153,Exponential,0.7258800666454278,False
+850,False,False,163,Exponential,0.7746670073656233,False
+850,False,False,213,Exponential,0.27591676713754393,True
+850,False,False,11,Inverse cube,1.5751224307139207,True
+850,False,False,19,Inverse cube,0.8181326452805985,True
+850,False,False,24,Inverse cube,1.389293594548513,False
+850,False,False,33,Inverse cube,1.401777263276393,True
+850,False,False,44,Inverse cube,1.449854452517182,True
+850,False,False,73,Inverse cube,1.3860637495937962,True
+850,False,False,153,Inverse cube,0.8799713539500048,False
+850,False,False,163,Inverse cube,0.8311844132298093,False
+850,False,False,213,Inverse cube,1.3299346534578886,True
+850,False,False,11,Broken power,0.05305337543144222,True
+850,False,False,19,Broken power,0.7804267007403508,True
+850,False,False,24,Broken power,0.20926575147243645,False
+850,False,False,33,Broken power,0.19678208274455614,True
+850,False,False,44,Broken power,0.14870489350376734,True
+850,False,False,73,Broken power,0.21249559642715296,True
+850,False,False,153,Broken power,0.7185879920709445,False
+850,False,False,163,Broken power,0.7673749327911401,False
+850,False,False,213,Broken power,0.2686246925630606,True
+850,False,False,11,Cube + floor,0.11144467636688704,True
+850,False,False,19,Cube + floor,0.8089309029895381,True
+850,False,False,24,Cube + floor,0.23911827198024818,False
+850,False,False,33,Cube + floor,0.22528628499374345,True
+850,False,False,44,Cube + floor,0.1772090957529546,True
+850,False,False,73,Cube + floor,0.24099979867634022,True
+850,False,False,153,Cube + floor,0.7470921943201319,False
+850,False,False,163,Cube + floor,0.7958791350403273,False
+850,False,False,213,Cube + floor,0.2971288948122479,True
+850,False,True,11,Flat,0.31083783811326504,True
+850,False,True,19,Flat,1.068798299258135,True
+850,False,True,24,Flat,0.4794409267658522,False
+850,False,True,33,Flat,0.47825678688786216,True
+850,False,True,44,Flat,0.42546634562474367,True
+850,False,True,73,Flat,0.4966732332904242,True
+850,False,True,153,Flat,1.0024417537562103,False
+850,False,True,163,Flat,1.2052816793744603,False
+850,False,True,213,Flat,0.5639244306890152,True
+850,False,True,11,Power,0.0660552522333946,True
+850,False,True,19,Power,0.7731022198651297,True
+850,False,True,24,Power,0.18374484737284705,False
+850,False,True,33,Power,0.18256070749485687,True
+850,False,True,44,Power,0.12977026623173848,True
+850,False,True,73,Power,0.20097715389741885,True
+850,False,True,153,Power,0.7067456743632049,False
+850,False,True,163,Power,0.909585599981455,False
+850,False,True,213,Power,0.26822835129600986,True
+850,False,True,11,Exponential,0.047766135040190276,True
+850,False,True,19,Exponential,0.7874906972477547,True
+850,False,True,24,Exponential,0.19813332475547205,False
+850,False,True,33,Exponential,0.1969491848774819,True
+850,False,True,44,Exponential,0.1441587436143635,True
+850,False,True,73,Exponential,0.21536563128004396,True
+850,False,True,153,Exponential,0.72113415174583,False
+850,False,True,163,Exponential,0.9239740773640802,False
+850,False,True,213,Exponential,0.28261682867863497,True
+850,False,True,11,Inverse cube,1.57219251661361,True
+850,False,True,19,Inverse cube,0.81423205546874,True
+850,False,True,24,Inverse cube,1.4035894279610226,False
+850,False,True,33,Inverse cube,1.404773567839013,True
+850,False,True,44,Inverse cube,1.4575640091021314,True
+850,False,True,73,Inverse cube,1.3863571214364512,True
+850,False,True,153,Inverse cube,0.880588600970665,False
+850,False,True,163,Inverse cube,0.6777486753524148,False
+850,False,True,213,Inverse cube,1.31910592403786,True
+850,False,True,11,Broken power,0.05257558158869432,True
+850,False,True,19,Broken power,0.7821568773715378,True
+850,False,True,24,Broken power,0.19279950487925515,False
+850,False,True,33,Broken power,0.191615365001265,True
+850,False,True,44,Broken power,0.13882492373814662,True
+850,False,True,73,Broken power,0.210031811403827,True
+850,False,True,153,Broken power,0.715800331869613,False
+850,False,True,163,Broken power,0.9186402574878633,False
+850,False,True,213,Broken power,0.2772830088024181,True
+850,False,True,11,Cube + floor,0.1142770109002136,True
+850,False,True,19,Cube + floor,0.8111636614365806,True
+850,False,True,24,Cube + floor,0.226649848246986,False
+850,False,True,33,Cube + floor,0.22062214906630764,True
+850,False,True,44,Cube + floor,0.16783170780318923,True
+850,False,True,73,Cube + floor,0.23903859546886966,True
+850,False,True,153,Cube + floor,0.7448071159346555,False
+850,False,True,163,Cube + floor,0.9476470415529059,False
+850,False,True,213,Cube + floor,0.30628979286746066,True
+1100,False,False,11,Flat,0.3076490563215015,True
+1100,False,False,19,Flat,1.086574959420896,True
+1100,False,False,24,Flat,0.5273683187281833,False
+1100,False,False,33,Flat,0.47150298802227003,True
+1100,False,False,44,Flat,0.44893844179223513,True
+1100,False,False,73,Flat,0.5125429505935849,True
+1100,False,False,153,Flat,1.0408205064071347,False
+1100,False,False,163,Flat,1.0157122414655457,False
+1100,False,False,213,Flat,0.522791090214892,True
+1100,False,False,11,Power,0.06673952394964829,True
+1100,False,False,19,Power,0.8059635746919082,True
+1100,False,False,24,Power,0.2467569339991956,False
+1100,False,False,33,Power,0.19089160329328236,True
+1100,False,False,44,Power,0.16832705706324744,True
+1100,False,False,73,Power,0.23193156586459726,True
+1100,False,False,153,Power,0.7602091216781469,False
+1100,False,False,163,Power,0.7351008567365582,False
+1100,False,False,213,Power,0.24217970548590426,True
+1100,False,False,11,Exponential,0.0507020335849683,True
+1100,False,False,19,Exponential,0.8205300834237942,True
+1100,False,False,24,Exponential,0.2613234427310815,False
+1100,False,False,33,Exponential,0.2054581120251682,True
+1100,False,False,44,Exponential,0.18289356579513324,True
+1100,False,False,73,Exponential,0.2464980745964831,True
+1100,False,False,153,Exponential,0.774775630410033,False
+1100,False,False,163,Exponential,0.749667365468444,False
+1100,False,False,213,Exponential,0.25674621421779015,True
+1100,False,False,11,Inverse cube,1.5753812984053734,True
+1100,False,False,19,Inverse cube,0.7964553953059793,True
+1100,False,False,24,Inverse cube,1.355662035998692,False
+1100,False,False,33,Inverse cube,1.411527366704605,True
+1100,False,False,44,Inverse cube,1.4340919129346401,True
+1100,False,False,73,Inverse cube,1.3704874041332902,True
+1100,False,False,153,Inverse cube,0.8422098483197403,False
+1100,False,False,163,Inverse cube,0.8673181132613292,False
+1100,False,False,213,Inverse cube,1.3602392645119832,True
+1100,False,False,11,Broken power,0.05793029246548897,True
+1100,False,False,19,Broken power,0.811867883243234,True
+1100,False,False,24,Broken power,0.25266124255052147,False
+1100,False,False,33,Broken power,0.19679591184460818,True
+1100,False,False,44,Broken power,0.17423136561457322,True
+1100,False,False,73,Broken power,0.2378358744159231,True
+1100,False,False,153,Broken power,0.7661134302294729,False
+1100,False,False,163,Broken power,0.7410051652878838,False
+1100,False,False,213,Broken power,0.24808401403723015,True
+1100,False,False,11,Cube + floor,0.11225403709244425,True
+1100,False,False,19,Cube + floor,0.8382566793272096,True
+1100,False,False,24,Cube + floor,0.279050038634497,False
+1100,False,False,33,Cube + floor,0.22318470792858372,True
+1100,False,False,44,Cube + floor,0.20062016169854882,True
+1100,False,False,73,Cube + floor,0.2642246704998987,True
+1100,False,False,153,Cube + floor,0.7925022263134484,False
+1100,False,False,163,Cube + floor,0.7673939613718596,False
+1100,False,False,213,Cube + floor,0.2744728101212057,True
+1100,False,True,11,Flat,0.31052816551999257,True
+1100,False,True,19,Flat,1.0899959880108825,True
+1100,False,True,24,Flat,0.5134370566721332,False
+1100,False,True,33,Flat,0.4685669474838728,True
+1100,False,True,44,Flat,0.4418124547908156,True
+1100,False,True,73,Flat,0.512446423487028,True
+1100,False,True,153,Flat,1.039096997532477,False
+1100,False,True,163,Flat,1.1562304149900455,False
+1100,False,True,213,Flat,0.532079059691905,True
+1100,False,True,11,Power,0.06868255379760095,True
+1100,False,True,19,Power,0.8051375806232869,True
+1100,False,True,24,Power,0.22857864928453756,False
+1100,False,True,33,Power,0.18370854009627716,True
+1100,False,True,44,Power,0.15695404740321994,True
+1100,False,True,73,Power,0.22758801609943233,True
+1100,False,True,153,Power,0.7542385901448815,False
+1100,False,True,163,Power,0.8713720076024503,False
+1100,False,True,213,Power,0.24722065230430953,True
+1100,False,True,11,Exponential,0.05126097177083432,True
+1100,False,True,19,Exponential,0.819566981372197,True
+1100,False,True,24,Exponential,0.24300805003344775,False
+1100,False,True,33,Exponential,0.19813794084518732,True
+1100,False,True,44,Exponential,0.1713834481521301,True
+1100,False,True,73,Exponential,0.24201741684834252,True
+1100,False,True,153,Exponential,0.7686679908937917,False
+1100,False,True,163,Exponential,0.8858014083513602,False
+1100,False,True,213,Exponential,0.26165005305321964,True
+1100,False,True,11,Inverse cube,1.5725021892068825,True
+1100,False,True,19,Inverse cube,0.7930343667159926,True
+1100,False,True,24,Inverse cube,1.3695932980547418,False
+1100,False,True,33,Inverse cube,1.4144634072430025,True
+1100,False,True,44,Inverse cube,1.4412178999360596,True
+1100,False,True,73,Inverse cube,1.3705839312398471,True
+1100,False,True,153,Inverse cube,0.8439333571943979,False
+1100,False,True,163,Inverse cube,0.7267999397368294,False
+1100,False,True,213,Inverse cube,1.35095129503497,True
+1100,False,True,11,Broken power,0.057781090241489086,True
+1100,False,True,19,Broken power,0.8124452697328327,True
+1100,False,True,24,Broken power,0.23588633839408332,False
+1100,False,True,33,Broken power,0.19101622920582287,True
+1100,False,True,44,Broken power,0.16426173651276568,True
+1100,False,True,73,Broken power,0.2348957052089781,True
+1100,False,True,153,Broken power,0.7615462792544273,False
+1100,False,True,163,Broken power,0.878679696711996,False
+1100,False,True,213,Broken power,0.2545283414138552,True
+1100,False,True,11,Cube + floor,0.11500155334285994,True
+1100,False,True,19,Cube + floor,0.8394062267757648,True
+1100,False,True,24,Cube + floor,0.26284729543701557,False
+1100,False,True,33,Cube + floor,0.21797718624875514,True
+1100,False,True,44,Cube + floor,0.1912226935556979,True
+1100,False,True,73,Cube + floor,0.26185666225191034,True
+1100,False,True,153,Cube + floor,0.7885072362973595,False
+1100,False,True,163,Cube + floor,0.9056406537549281,False
+1100,False,True,213,Cube + floor,0.28148929845678755,True

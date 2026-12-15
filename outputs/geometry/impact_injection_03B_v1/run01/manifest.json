@@ -1,0 +1,8 @@
+{
+  "outputs/geometry/impact_injection_03A_v1/run01/plan.json": "69bed18d4d23b3691e632c599b4d8a29551c8fe8efe4e62edb5d9823a4953969",
+  "outputs/geometry/impact_injection_03A_v1/run01/frozen.json": "bcd65f72a4a02eee7a20e51e67c0deb6571a89a01bbdd47bb26588397a8f7ca9",
+  "outputs/geometry/impact_injection_03A_v1/run01/support.tif": "a47dfb3b590115b4bb4bb6a8eb6fdf5a05e430ad021026fcf3f2276155b8689e",
+  "outputs/geometry/impact_injection_03A_v1/run01/sites.csv": "23c89730e70f83722a6603acbd40038cbc074d5598941da1d58aff26d231ebe9",
+  "outputs/geometry/impact_injection_03A_v1/run01/recovery.csv": "1686b40717f81789425b20f1e1c07fdeff8c9940773ed7a4707409bb1e7f71df",
+  "/home/zwx/projects/LunarSafeMap/scripts/impact_inject_clean.py": "d023bd92e25e1067c0d82e0b095d9cff9f4b1620ea5bbdbd30fedb06a6fe5306"
+}

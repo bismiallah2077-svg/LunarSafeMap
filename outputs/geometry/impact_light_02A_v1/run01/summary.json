@@ -1,0 +1,124 @@
+{
+  "head": "8b25d08b8f80cebaf5013f0c1d1d027fb65e573a",
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
+  "scipy": "1.18.0",
+  "numpy": "2.5.1",
+  "rasterio": "1.5.0",
+  "sha256": {
+    "outputs/geometry/trn_c_multiblock_extension_20261208/south/left_C_1m.tif": "2dde7e86dc1705c18e3b7f3f3cb0e30b75a3c1b092c7d1d9c3da5eec016b1da8",
+    "outputs/geometry/trn_c_multiblock_extension_20261208/south/right_C_1m.tif": "885f1370f1d3e7ca1545cf8f4bf46d9c5b2b40990c4c1c3229bd492f0e735808",
+    "outputs/geometry/trn_c_multiblock_extension_20261208/south/independent_C_1m.tif": "26113ad5b774b7e2bb06ce0f99bf4ed42ddeaabb372aa99d0518cf51549956de",
+    "outputs/formal_abc_20261203/safety.P9e6PS/results/C/dem_4m.tif": "00fbd225480fd723a012eae31642b03d6d4618a9e2014939a198f31f261da4c4",
+    "outputs/geometry/impact_pair_audit/summary.json": "97b77b2a7436ea442ca617da10fcc96bd916dedae6db387f0a76314e8ce68a5b",
+    "outputs/geometry/impact_pair_audit/tiles.csv": "6ed66f697c2ca80e5a54e1b865960439bd7e176293d5ce8a5d52fda0d273eec8",
+    "outputs/geometry/trn_crosslight_diagnostic_20261210/campt_left.pvl": "041799e15a39dd3a2e0f053235f4602ad2a3c7195ff9df6aaf36d285d28f209c",
+    "outputs/geometry/impact_light_02A_v1/campt_right.pvl": "07294e4f2bf6a7796ec2929c9da0db5104ebbf8419810b18bb77fdacfb5fbdeb",
+    "outputs/geometry/trn_crosslight_diagnostic_20261210/campt_third.pvl": "5855a876f787cb4fa93be100049c036b215a5d07a5fed693de1589a8d2b08fd8",
+    "/home/zwx/projects/LunarSafeMap/scripts/impact_light.py": "53a7d10610dbcaa9bb700260a9d21ac84e6fe63549a88e4a4911d4f894a4dbf0"
+  },
+  "inputs": {
+    "left": "M1406988604LE",
+    "right": "M1406995626LE",
+    "independent": "M1412863252LE"
+  },
+  "cameras": [
+    {
+      "sun_az": 98.43723715572,
+      "sun_el": 41.428082219956,
+      "view_az": 93.375644621401,
+      "view_el": 85.3234480130532
+    },
+    {
+      "sun_az": 98.725773054341,
+      "sun_el": 42.395172509479,
+      "view_az": 263.54226573915,
+      "view_el": 71.530912560289
+    },
+    {
+      "sun_az": 266.80684144096,
+      "sun_el": 27.153813089171997,
+      "view_az": 89.258155257433,
+      "view_el": 89.36074388127896
+    }
+  ],
+  "fixed_xy": [
+    [
+      0,
+      0
+    ],
+    [
+      -9,
+      -31
+    ]
+  ],
+  "original_triple_px": 6933250,
+  "flags": {
+    "image_missing": 1,
+    "nonpositive": 2,
+    "dem_missing": 4,
+    "ray_unknown": 8,
+    "shadow": 16,
+    "view_blocked": 32,
+    "low_cos": 64,
+    "edge_2px": 128,
+    "usable": 256
+  },
+  "counts": {
+    "full": {
+      "total": 10243200,
+      "image_missing": 3373061,
+      "nonpositive": 73,
+      "dem_missing": 0,
+      "ray_unknown": 0,
+      "shadow": 1047,
+      "view_blocked": 0,
+      "low_cos": 1389,
+      "edge_2px": 23321,
+      "usable": 6845546
+    },
+    "north": {
+      "total": 2621440,
+      "image_missing": 0,
+      "nonpositive": 50,
+      "dem_missing": 0,
+      "ray_unknown": 0,
+      "shadow": 344,
+      "view_blocked": 0,
+      "low_cos": 265,
+      "edge_2px": 533,
+      "usable": 2620437
+    },
+    "south": {
+      "total": 2293760,
+      "image_missing": 0,
+      "nonpositive": 20,
+      "dem_missing": 0,
+      "ray_unknown": 0,
+      "shadow": 171,
+      "view_blocked": 0,
+      "low_cos": 222,
+      "edge_2px": 608,
+      "usable": 2292813
+    },
+    "gap": {
+      "total": 917504,
+      "image_missing": 0,
+      "nonpositive": 1,
+      "dem_missing": 0,
+      "ray_unknown": 0,
+      "shadow": 333,
+      "view_blocked": 0,
+      "low_cos": 175,
+      "edge_2px": 280,
+      "usable": 916763
+    }
+  },
+  "same_day": {
+    "gain": 0.829807460308075,
+    "terrain_gain": 0.8147079944610596
+  },
+  "cross_date": {
+    "gain": 0.5841956734657288,
+    "terrain_gain": 0.8969519734382629
+  }
+}
