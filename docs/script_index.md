@@ -384,3 +384,30 @@ python tests/test_script_index.py
 | `scripts/impact_direction_check.py` | [阶段08](impact_stage08_CN.md) 机制检验 |
 
 | `scripts/impact_epoch_validation.py` | [阶段08](impact_stage08_CN.md) 机制检验 |
+
+| `scripts/impact_outer09.py` | [09 轻量复核](impact_progress_CN.md) 七组基线评分断言及留一分析，绘图需 reportlab、pypdfium2 |
+| `scripts/impact_shape10.py` | [10-A](impact_quantitative/shape10/report.md) 空间形态、旋转扇区与历史基线断言 |
+| `scripts/impact_mc10b.py` | [10-B](impact_quantitative/mc10b/report.md) CDR 行下载、覆盖与分相机留出验证 |
+| `scripts/impact_mc10c.py` | [10-C](impact_quantitative/mc10c/report.md) 相机初始化、核心区正射和匹配检查 |
+| `scripts/impact_mc10d.py` | [10-D 至 F](impact_quantitative/mc10d/report.md) 正射、配准及量测复核 |
+| `scripts/impact_mc10d_compare.py` | [10-D 至 F](impact_quantitative/mc10d/report.md) 正射、配准及量测复核 |
+| `scripts/impact_mc10d_map.py` | [10-D 至 F](impact_quantitative/mc10d/report.md) 正射、配准及量测复核 |
+| `scripts/impact_mc10d_measure.py` | [10-D 至 F](impact_quantitative/mc10d/report.md) 正射、配准及量测复核 |
+| `scripts/impact_mc10d_stress.py` | [10-D 至 F](impact_quantitative/mc10d/report.md) 正射、配准及量测复核 |
+| `scripts/impact_mc10g_compare.py` | [10-G](impact_quantitative/mc10g/report.md) 反向照明检验 |
+| `scripts/impact_mc10g_fetch.py` | [10-G](impact_quantitative/mc10g/report.md) 反向照明检验 |
+| `scripts/impact_mc10g_register.py` | [10-G](impact_quantitative/mc10g/report.md) 反向照明检验 |
+| `scripts/impact_mc10h.py` | [10-H](impact_quantitative/mc10h/report.md) McGetchin 相机与背景敏感性，含 10-G 回归断言及空间留出 |
+| `scripts/impact_mc10i.py` | [10-I](impact_quantitative/mc10i/report.md) McGetchin 地形与方向检验，含 旧中心回归断言及空间留出 |
+| `scripts/impact_mc10j.py` | [10-J](impact_quantitative/mc10j/report.md) McGetchin 强度与衰减误差分解，含 10-I 保持率回归、删环与情景分解 |
+| `scripts/impact_physics_annulus.py` | [物理反演](impact_quantitative/physics_annulus/report.md) McGetchin 上坡环带诊断，含 10-J 回归及两事件对照 |
+| `scripts/impact_physics_scaling.py` | [撞击尺度律](impact_quantitative/physics_scaling/report.md) McGetchin 尺度律反演，含 回代和解析逆解检查 |
+| `scripts/impact_physics_ballistics.py` | [抛射物弹道](impact_quantitative/physics_ballistics/report.md) McGetchin 地形首次落点与亮带对照，含 平地解析、步长及旋转检验 |
+| `scripts/impact_physics_deposition.py` | [物质沉积](impact_quantitative/physics_deposition/report.md) McGetchin 沉积面密度与光学响应，含 落点回归、守恒和留出对照 |
+| `scripts/impact_physics_mixing.py` | [月壤混合](impact_quantitative/physics_mixing/report.md) McGetchin 与 MIDAS 混合模型留出检验，含 600 格回归和空间留出 |
+| `scripts/impact_physics_photometry.py` | [月表光度](impact_quantitative/physics_photometry/report.md) 两事件盘面函数与混合预测，含 混合模块回归和空间留出 |
+| `scripts/impact_physics_inversion.py` | [联合反演](impact_quantitative/physics_inversion/report.md) McGetchin 共享参数与时空留出，含 光度复核与质量退化检验 |
+| `scripts/impact_physics_contribution.py` | [多因素贡献分解](impact_quantitative/physics_contribution/report.md) 全因子方差分解、分期光学对照、弹道与反演复核及方差闭合测试 |
+| `scripts/impact_physics_validation.py` | [贡献分解五项验证](impact_quantitative/physics_validation/report.md) 时间冻结迁移、消融、参数分布、分块重采样、观测误差及闭合测试 |
+| `scripts/impact_physics_camera.py` | [相机辐射一致性](impact_quantitative/physics_camera/report.md) 径向与分块留出、历史基准复核、同片相对变化测试 |
+`scripts/impact_shadow.py` 复用 10-G、10-D、物理光度和官方 3 m DTM。运行 `python scripts/impact_shadow.py`，内置原模型回归、同域检查、留区配准、样本量及 66 行汇总和 1080 行分格检查，实测通过。[报告](impact_quantitative/shadow/report.md)
